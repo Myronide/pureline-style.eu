@@ -1,6 +1,6 @@
 # Estilo de código HTML
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las reglas [compartidas](../README.md#shared-rules) con este perfil. HTML es la estructura de un documento. Pureline HTML utiliza elementos **semantic**, mantiene la presentación en CSS y mantiene el comportamiento en JavaScript. Pureline HTML se dirige a documentos **HTML Living Standard** y las plantillas de marco que los producen (Astro, las plantillas JSX excluidas: ver los perfiles del marco).
 
@@ -33,11 +33,11 @@ El margen de beneficio. Use una asociación `for` y `id` explícita cuando neces
 Separados.
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005 — Imágenes y medios tienen alternativas de texto

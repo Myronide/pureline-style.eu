@@ -1,6 +1,6 @@
 # Code-Stil der Geschwindigkeit
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -53,10 +53,10 @@ Wert gehört zum Erfolgspfad.
 ```text
 − if let                              │ ✓ Pureline
 if let user = users[id] {             │ guard let user = users[id] else {
-    return user.name                  │     return "Gast"
+    return user.name                  │     return "Guest"
 }                                     │ }
                                       │
-return "Gast"                         │ return user.name
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Optionale sind sicher verpackt

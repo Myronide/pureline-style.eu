@@ -1,8 +1,10 @@
 # Bijwerkingen en onveranderlijkheid
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Bijwerkingen
+
+### PL-STATE-001 — Keep Important Side Effects Visible
 
 Belangrijke bijwerkingen moeten zichtbaar blijven.
 
@@ -30,10 +32,19 @@ Pureline vereist niet elke interne handeling bloot te stellen. Het vereist het v
 
 ## Onveranderlijkheid
 
+### PL-STATE-002 — Prefer Immutable Values by Default
+
 Standaard voorkeur onveranderlijke waarden.
 
 Mutation moet opzettelijk, lokaal en gemakkelijk te identificeren zijn.
 
-Voorkeursvoorbeelden zijn onder meer Java records, TypeScript alleen-lezen data, `const` in JavaScript, onveranderlijke waarde objecten, en kortstondige veranderlijke lokale staat.
+Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `val` in Kotlin, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
+
+```ts
+interface SessionSummary {
+    readonly id: string;
+    readonly active: boolean;
+}
+```
 
 Vermijd gedeelde veranderlijke toestand waar dat praktisch is.

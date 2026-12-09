@@ -1,6 +1,6 @@
 # Style de code Novus
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. Novus est un langage auto-hosting qui compile vers portable C, avec des valeurs dactylographiées dynamiquement, des tachygraphies statiques optionnelles, des composants de serveur `.nvh` et du contenu de Markdown `.nvmd` via [nvh-markdown](https://github.com/ezTxmMC/nvh-markdown). Le profil suit les exemples de Novus, la bibliothèque standard et les règles que le serveur de langue Novus vérifie lorsque les diagnostics de style Pureline sont activés (`novus.pureline.enabled`). [Cohésion sur taille](../core/structure.md) s'applique tout au long.
 

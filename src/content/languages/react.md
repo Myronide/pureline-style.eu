@@ -1,6 +1,6 @@
 # React Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules), the [JavaScript profile](javascript.md), and the [TypeScript profile](typescript.md) together with this profile. The React profile targets **React 19 with TypeScript in strict mode**, bundled with Vite, and routed with react-router. Components are functions. Pureline reads a component as a small pipeline: props in, guards, derived values, markup out.
 
@@ -159,3 +159,9 @@ Side effects belong in event handlers and effects ([PL-REACT-005](#pl-react-005-
 ### PL-REACT-014 — Routing Is a Boundary
 
 Routes map URLs to screens. Keep route definitions in one place. A route component fetches or receives its data at the boundary and passes plain props down into presentational components. Presentational components do not read the URL themselves.
+
+### PL-REACT-015 — Tooling
+
+- Run `tsc --noEmit` in strict mode, ESLint with `eslint-plugin-react-hooks` (or Biome's equivalent rules), and Prettier or Biome formatting checks in CI.
+- Treat `rules-of-hooks` violations as build errors and keep `exhaustive-deps` warnings intentional with a documented reason when suppressed.
+- Test user-visible component behaviour (loading, error, empty, and interaction paths) rather than internal state details.

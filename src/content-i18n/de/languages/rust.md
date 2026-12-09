@@ -1,6 +1,6 @@
 # Stil für Rust-Code
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -48,8 +48,8 @@ session.start()
                                               │
 fn display_name(user: Option<&User>) -> &str { │ fn display_name(user: Option<&User>) -> &str {
     match user {                              │     let Some(user) = user else {
-        Some(user) => user.name.as_str(),     │         return "Gast";
-        None => "Gast",                       │     };
+        Some(user) => user.name.as_str(),     │         return "Guest";
+        None => "Guest",                      │     };
     }                                         │
 }                                             │     user.name.as_str()
                                               │ }

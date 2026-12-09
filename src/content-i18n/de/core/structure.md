@@ -1,6 +1,6 @@
 # Klassen, Module und Ordnerdichte
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Klassen und Module
 
@@ -55,16 +55,36 @@ Wenn die Grenze überschritten wird, teilen Sie das Paket oder die Mappe durch V
 
 #### Standardgrenzen
 
-|Sprache|Pureline Standardeinstellung|
+| Language / Profile |Pureline Standardeinstellung|
 |---|---|
 |Java|Maximal 8 Produktions-Top-Level-Typen/Quelldateien pro Paket|
 |Emerald|Maximal 8 Produktion `.ems` Quelldateien pro Quell-/Namespace-Ordner|
 |Emvus|Maximal 8 Produktion `.ev` Quelldateien pro Paket/Quelle Ordner|
+|Geh.|Maximal 12 nicht getestete, nicht generierte `.go`-Dateien pro Paketverzeichnis|
 |JavaScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
 |TypScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
-|Geh.|Maximal 12 nicht getestete, nicht generierte `.go`-Dateien pro Paketverzeichnis|
+| React | Maximum 10 hand-maintained source files per feature/component folder |
+| Angular | Maximum 10 hand-maintained source files per feature folder |
+| Vue | Maximum 10 hand-maintained source files per feature folder |
+| Astro | Maximum 10 component files per `src/components/` folder |
+| CSS | Maximum 10 stylesheets per stylesheet folder |
 |Kristall|Maximal 10 `.cr`-Dateien pro Quell-/Namensraum-Ordner|
 |Rost|Maximal 10 handgepflegte Produktion `.rs`-Dateien pro Feature/Source-Ordner|
+| Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
+| Python | Maximum 10 hand-maintained modules per package |
+| QML | Maximum 10 QML component files per component folder |
+| C# | Maximum 10 hand-maintained source files per namespace folder |
+| GDScript | Maximum 10 hand-maintained script files per folder |
+| C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
+| C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
+| Lua | Maximum 10 hand-maintained Lua modules per folder |
+| Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
+| Flutter | Maximum 10 hand-maintained source files per feature folder |
+| V | Maximum 10 hand-maintained `.v` source files per module folder |
+| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
+| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
+
+HTML pages follow the site's route or template layout rather than a per-folder module count.
 
 Diese Dateien zählen nicht zum Limit:
 
@@ -128,9 +148,9 @@ Ein Projekt kann diese Schwellenwerte über eine zukünftige Pureline-Konfigurat
 
 ## Kohäsion über die Größe
 
-### PL-STRUCT-003 — Kohäsion über die Größe (Seniorenlinie vor777))
+### PL-STRUCT-003 — Cohesion over Size
 
-> **Cohesion over Size — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Cohesion over Size.**
 
 Die bevorzugte maximale Klassengröße ist **guidance, nie ein hartes Limit**. Halten Sie stark verwandte Logik zusammen, wenn es den Code zu trennen würde schwerer zu lesen, zu pflegen, zu testen, oder Grund darüber. Eine größere zusammenhängende Klasse ist mehreren künstlichen Klassen vorzuziehen, die durch unnötige Delegation verbunden sind.
 
@@ -158,4 +178,4 @@ Split by **real Verantwortungsgrenzen**, nicht nach Linienzahl. Zu den Indikator
 
 **Tooling-Regel:** Pureline Checker und IDE-Inspektionen können eine Informations-Größenanzeige mit einem Kohäsions-Überprüfungsvorschlag, insbesondere über 600 Zeilen, zeigen. Sie dürfen die Anzahl der Zeilen nicht als ausreichenden Beweis für eine Verletzung behandeln, Klassen automatisch extrahieren oder Unterdrückungen nur verlangen, um eine zusammenhängende Klasse intakt zu halten.
 
-Dieses Prinzip gilt für **all Pureline Sprachprofile**, einschließlich Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald und Emvus. Language-specific syntax and idioms continue to take precedence.
+This principle applies to **all Pureline language profiles**. Language-specific syntax and idioms continue to take precedence.

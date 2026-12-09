@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Code as Highlighted } from "../components/Code";
 import { Icon } from "../components/Icon";
 import { LanguageLogo } from "../components/LanguageLogo";
-import { docPath, INDEX_SLUG, languageDocs, repoUrl, ruleCount, shortTitle } from "../content";
+import { docPath, INDEX_SLUG, languageDocs, repoUrl, ruleCount, shortTitle, specVersion } from "../content";
 import { useI18n } from "../i18n/context";
 
 const principles = [
@@ -70,7 +70,7 @@ export function Home() {
         <div>
           <p className="mb-6 flex items-center gap-3 text-sm text-muted">
             <span className="brand-gradient h-px w-8 rounded-full" aria-hidden />
-            {t("home.meta")}
+            {t("home.meta", { version: specVersion })}
           </p>
           <h1 className="display text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.02]">
             {t("home.title")}

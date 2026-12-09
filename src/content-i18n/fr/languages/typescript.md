@@ -1,6 +1,6 @@
 # Style de code de type script
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. Les règles linguistiques et les exceptions explicites de profil ont priorité sur les préférences syntaxiques entre langues. [Cohésion sur taille](../core/structure.md) s'applique tout au long.
 
@@ -145,3 +145,9 @@ session/state/
 session/transport/
 session/storage/
 ```
+
+### PL-TS-008 — Outillage
+
+- Run `tsc --noEmit` in CI with `strict: true` enabled for new and actively maintained projects.
+- Pair type checking with `typescript-eslint` (or Biome) and Prettier (or Biome) for formatting.
+- Never use `@ts-ignore` without explanation; prefer fixing the type or, when truly unavoidable, use `@ts-expect-error` with a specific reason.

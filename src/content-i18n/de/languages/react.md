@@ -1,6 +1,6 @@
 # Codestil reagieren
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules), das [JavaScript profile](javascript.md) und das [TypeScript profile](typescript.md) zusammen mit diesem Profil an. Das React-Profil zielt auf **React 19 mit TypeScript im strengen Modus**, gebündelt mit Vite und mit React-Router geroutet. Komponenten sind Funktionen. Pureline liest eine Komponente als kleine Pipeline: Requisiten in, Wachen, abgeleitete Werte, Markup..
 
@@ -159,3 +159,9 @@ Nebenwirkungen gehören zu den Fällen, die mit den Verantwortlichen und Wirkung
 ### PL-REACT-014 — Routing ist ein boundary
 
 Routen Karte URLs zu Bildschirmen... Behalten Sie die Routendefinitionen an einem Ort.. Eine Route-Komponente holt oder empfängt ihre Daten an der Grenze und führt einfache Requisiten in Präsentationskomponenten hinab. Präsentationskomponenten lesen die URL nicht selbst.
+
+### PL-REACT-015 — Werkzeugbau
+
+- Run `tsc --noEmit` in strict mode, ESLint with `eslint-plugin-react-hooks` (or Biome's equivalent rules), and Prettier or Biome formatting checks in CI.
+- Treat `rules-of-hooks` violations as build errors and keep `exhaustive-deps` warnings intentional with a documented reason when suppressed.
+- Test user-visible component behaviour (loading, error, empty, and interaction paths) rather than internal state details.

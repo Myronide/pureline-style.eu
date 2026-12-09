@@ -1,6 +1,6 @@
 # Estilo de código de cristal
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las [reglas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas nativas del idioma y las excepciones explícitas del perfil tienen precedencia sobre las preferencias de sintaxis del idioma. [Cohesión sobre Tamaño](../core/structure.md) se aplica en todo momento.
 
@@ -138,3 +138,9 @@ Una carpeta de Crystal o de espacio de nombres puede contener como máximo **10 
 Especificaciones, archivos generados, enlaces y archivos de sólo metadatos no cuentan.
 
 Cuando se supere el límite, dividir el espacio de nombres por responsabilidad mientras se preserva la estructura de Cristales de la región.
+
+### PL-CR-009 — Herramientas
+
+- Use `crystal tool format --check` in CI as the formatting authority; do not fight the canonical Crystal formatter.
+- Run Ameba for static analysis and `crystal spec` for automated tests in CI.
+- Keep lint exceptions narrow and documented with a reason.

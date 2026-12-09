@@ -1,6 +1,6 @@
 # Core Principles
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Pureline Core
 
@@ -30,3 +30,6 @@ These rules apply to all supported languages where the language allows them natu
 | PL-CORE-020 | Optimize hot paths deliberately, not accidentally |
 | PL-CORE-021 | Keep packages and source folders small enough to scan at a glance |
 | PL-CORE-022 | Cohesion over Size: prefer one coherent responsibility over arbitrary class line limits |
+| PL-CORE-023 | Canonical language formatters take precedence over manual line wrapping |
+| PL-CORE-024 | Test observable behaviour across normal, invalid, and failure paths |
+| PL-CORE-025 | Validate untrusted input at system boundaries and keep secrets out of code and logs |

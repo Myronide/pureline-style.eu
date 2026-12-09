@@ -1,6 +1,6 @@
 # Estilo de código de Python
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las [reglas compartidas](../README.md#shared-rules) junto con este perfil. Python está basado en la indentación, por lo que las reglas de ortodoncia del [perfil de JavaScript](javascript.md) no se aplican. Pureline Python sigue **PEP 8**, **PEP 484 tipo hints**, y la formatter que el proyecto utiliza ([ruff](https://docs.astral.sh/ruff/) o negro). [Cohesión sobre el tamaño](../core/structure.md) se aplica en todo momento.
 
@@ -22,10 +22,10 @@ Validar primero, volver o elevar temprano, y mantener el camino acertado en la s
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 Se permite un protector de una línea cuando el cuerpo es un solo `return` o `raise`. No utilice cuerpos de una línea para declaraciones con efectos secundarios.

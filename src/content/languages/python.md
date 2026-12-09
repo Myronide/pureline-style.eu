@@ -1,6 +1,6 @@
 # Python Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) together with this profile. Python is indentation-based, so the brace rules of the [JavaScript profile](javascript.md) do not apply. Pureline Python follows **PEP 8**, **PEP 484 type hints**, and the formatter the project uses ([ruff](https://docs.astral.sh/ruff/) or black). [Cohesion over Size](../core/structure.md) applies throughout.
 
@@ -22,10 +22,10 @@ Validate first, return or raise early, and keep the successful path at the base 
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 A one-line guard is allowed when the body is a single `return` or `raise`. Do not use one-line bodies for statements with side effects.

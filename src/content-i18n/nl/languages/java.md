@@ -1,6 +1,6 @@
 # Java Code Stijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Taal-native regels en expliciete profiel uitzonderingen hebben voorrang op de taaloverschrijdende syntax voorkeuren. [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Vermijd generieke dumpinggronden zoals `util/`, `manager/`, `misc/` of `helper/` tenzij het pakket een echt en nauw doel heeft.
+
+A Java package holds at most **8 production top-level types/source files** by default (`PL-STRUCT-002`). Tests, generated sources, `package-info.java`, and `module-info.java` do not count. Split along real responsibility boundaries rather than arbitrary file counts.
 
 ### PL-JAVA-002. Naamgeving
 
@@ -173,3 +175,9 @@ Streams worden aangemoedigd wanneer ze de leesbaarheid verbeteren. Gebruik een l
 ### PL-JAVA-010. Levenscyclussymmetrie
 
 Alles wat geopend, geregistreerd, gestart, toegewezen of ingeschreven is, moet een even duidelijk sluit-, uitschrijf-, stop-, release- of afmeldpad hebben.
+
+### PL-JAVA-011. Gereedschape
+
+- Enforce formatting automatically in CI with the project's agreed formatter (such as Spotless with Palantir or google-java-format). Pureline does not demand manual formatting that the formatter would undo.
+- Run static analysis (Checkstyle, SpotBugs, or Error Prone) in CI and treat new warnings intentionally rather than silencing them with blanket `@SuppressWarnings`.
+- Test normal, invalid, and failure paths with JUnit 5, keeping tests focused on observable behaviour.

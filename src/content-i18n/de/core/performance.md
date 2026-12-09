@@ -1,12 +1,14 @@
 # Leistung
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Leistung
 
+### PL-PERF-001 — Optimize Hot Paths Deliberately
+
 Pureline prioritizes Lesbarkeit standardmäßig, aber leistungssensible Pfade sollten bewusst geschrieben werden.
 
-Auf heißen Wegen:
+Measure or profile before trading clarity for low-level complexity. Auf heißen Wegen:
 
 - unnötige Zuweisungen vermeiden
 - wiederholte Reflexion vermeiden

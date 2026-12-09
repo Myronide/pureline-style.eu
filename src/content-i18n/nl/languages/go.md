@@ -1,6 +1,6 @@
 # Ga Codestijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Taal-native regels en expliciete profiel uitzonderingen hebben voorrang op de taaloverschrijdende syntax voorkeuren. [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 
@@ -138,3 +138,13 @@ Een langlevende goroutine moet een duidelijke behandeling hebben voor annulering
 ### PL-GO-009. Vermijd premature Interface Abstractie
 
 Maak geen interface omdat een concreet type theoretisch later een andere implementatie kan hebben. Ontsluitingen creëren als er een echte behoefte aan consumenten bestaat.
+
+### PL-GO-010 — Package and Folder Density
+
+A Go package directory holds at most **12 non-test, non-generated `.go` files** by default (`PL-STRUCT-002`). `_test.go` files, generated code, and bindings do not count. When a package grows beyond that threshold, split along real responsibility boundaries rather than creating tiny, artificial packages.
+
+### PL-GO-011. Gereedschape
+
+- Use `gofmt` (or `goimports`) as the formatting authority; Pureline does not require manual formatting that `gofmt` would undo.
+- Run `go vet`, `golangci-lint`, and `go test -race ./...` in CI.
+- Document every `//nolint:<linter>` directive with a concrete reason and avoid blanket suppressions.

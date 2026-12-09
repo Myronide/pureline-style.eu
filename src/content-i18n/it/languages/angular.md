@@ -1,6 +1,6 @@
 # Stile del codice angolare
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules), the [JavaScript profile](javascript.md), and the [TypeScript profile](typescript.md) together with this profile. Il profilo angolare si rivolge a **Angular 17 o versioni successive** con TypeScript in modalità rigorosa. Un componente si legge come una piccola pipeline: inputs in, guards in the template, derived values, markup out.
 

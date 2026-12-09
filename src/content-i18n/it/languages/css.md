@@ -1,6 +1,6 @@
 # CSS Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile, and the [HTML profile](html.md) for the markup it styles. CSS is declarative: a rule states what an element looks like, not how the browser should compute it. Pureline CSS utilizza il linguaggio moderno: proprietà personalizzate, strati a cascata, nidificazione, proprietà logiche e query dei container. Tailwind CSS utilities follow the same principles when a project uses them.
 

@@ -1,6 +1,6 @@
 # Astro Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile, and the [TypeScript profile](typescript.md) for the frontmatter script. Astro renders HTML on the server or at build time and ships JavaScript only where it is needed. Pureline Astro keeps that model visible: static by default, interactive where declared. Pureline is compatible with Astro 5 and later.
 
@@ -53,13 +53,13 @@ Mantieni una breve espressione di formattazione nel modello quando viene usato u
 and reads clearly at the point of use.
 
 ```text
-Named frontmatter value                         │ ✓ Pureline
----                                             │ ---
-const { title } = Astro.props;                  │ const { title } = Astro.props;
-const displayTitle = title.trim() || "Profil";  │ ---
----                                             │
-                                                │ <h1>{title.trim() || "Profil"}</h1>
-<h1>{displayTitle}</h1>                         │
+Named frontmatter value                          │ ✓ Pureline
+---                                              │ ---
+const { title } = Astro.props;                   │ const { title } = Astro.props;
+const displayTitle = title.trim() || "Profile";  │ ---
+---                                              │
+                                                 │ <h1>{title.trim() || "Profile"}</h1>
+<h1>{displayTitle}</h1>                          │
 ```
 
 ### PL-AS-005 — Styles Are Scoped

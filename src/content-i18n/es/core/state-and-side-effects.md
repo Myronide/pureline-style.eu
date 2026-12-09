@@ -1,8 +1,10 @@
 # Efectos secundarios e inmutabilidad
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Efectos secundarios
+
+### PL-STATE-001 — Keep Important Side Effects Visible
 
 Los efectos secundarios importantes deben permanecer visibles.
 
@@ -30,10 +32,19 @@ Pureline no requiere exponer todas las operaciones internas. Requiere evitar com
 
 ## Inmutabilidad
 
+### PL-STATE-002 — Prefer Immutable Values by Default
+
 Prefiere valores inmutables por defecto.
 
 La mutación debe ser intencional, local y fácil de identificar.
 
-Ejemplos preferidos incluyen registros Java, datos de sólo lectura TypeScript, `const` en JavaScript, objetos de valor inmutables y estado local mutable de corta duración.
+Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `val` in Kotlin, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
+
+```ts
+interface SessionSummary {
+    readonly id: string;
+    readonly active: boolean;
+}
+```
 
 Evite el estado mutable compartido cuando sea práctico.

@@ -1,6 +1,6 @@
 # QML Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) toe met dit profiel. QML is declaratief: een bestand beschrijft een objectboom, zijn eigenschappen en zijn bindingen. JavaScript binnen QML is voor kleine expressies en handlers, en het [JavaScript profiel](javascript.md) is van toepassing op elk blok erin. Pureline QML richt zich op **Qt 6** met Qt Quick.
 

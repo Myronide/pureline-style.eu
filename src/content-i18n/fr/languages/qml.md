@@ -1,6 +1,6 @@
 # Style de code QML
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. QML est déclaratif: un fichier décrit un arbre d'objets, ses propriétés et ses liaisons. JavaScript inside QML est pour les petites expressions et les gestionnaires, et le [JavaScript profile](javascript.md) s'applique à chaque bloc dans lui. Pureline QML cible **Qt 6** avec Qt Quick.
 

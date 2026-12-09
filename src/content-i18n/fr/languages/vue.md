@@ -1,6 +1,6 @@
 # Style de code de la vue
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules), [Profil JavaScript](javascript.md) et [Profil TypeScript](typescript.md) avec ce profil. Le profil de la vue cible **83 3 avec l'API Composition, `<script setup>` et TypeScript en mode strict**. Un élément se lit comme un petit pipeline : saisie dactylographiée, logique réutilisable, valeurs dérivées, balisage.
 

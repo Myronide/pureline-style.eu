@@ -1,6 +1,6 @@
 # Style de code GDScript
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. GDScript 4 est un langage de script dactylographié attaché aux nœuds dans les scènes. Lisez d'abord les [principes de base](../core/principles.md) ; les règles ci-dessous les appliquent aux nœuds, aux signaux et aux scènes.
 

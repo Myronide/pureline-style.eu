@@ -1,6 +1,6 @@
-# Pureline Codestijl 1.7
+# Pureline Code Style 1.8
 
-[Code stijl gids](README.md) · [Original specificatie 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](README.md) · [Original specification 1.8](../../PURELINE_SPECIFICATION_1.8.md) · [Changelog](../../CHANGELOG.md)
 
 ## Definitie
 
@@ -37,9 +37,7 @@ De centrale Pureline-beginselen zijn:
 
 > **Linear Flow. Expliciete intentie. Minimale ruis. Small Units. Clear Ownership. Cohesie over Size.**
 
-**Version 1.7:** Voegt het Python-profiel (`PL-PY-001` via `PL-PY-012`), het QML-profiel (`PL-QML-001` via `PL-QML-011`), het Astro-profiel (`PL-AS-001` via `PL-AS-009`), het HTML-profiel (`PL-HTML-001` via `PL-HTML-009`) en het CSS-profiel (`PL-CSS-001` via `PL-CSS-012`). Versie 1.6 voegde het Novus profiel (`PL-NV-001` tot `PL-NV-013`) en het React profiel (`PL-REACT-001` tot `PL-REACT-014`) toe en breidde het Rustprofiel uit met `PL-RS-021` tot `PL-RS-024` en een nauwkeurige testvrijstelling in `PL-RS-004`. Alle bestaande regel-ID's en het 1.4 Cohesie-over-groottebeginsel blijven behouden. Versie 1.5 voegde het Rustprofiel (`PL-RS-001` tot `PL-RS-020`) toe.
-
-**Version 1.7 (additional profiles):** Version 1.7 also adds the C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) and Kotlin (`PL-KT-001`–`PL-KT-011`) profiles without renumbering existing rules.
+**Version 1.8:** Completes core rule IDs (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`, `PL-CORE-023`–`PL-CORE-025`), adds dedicated core guides for error handling (`PL-ERR-*`), lifecycle and concurrency (`PL-LIFE-*`), testing (`PL-TEST-*`), and security boundaries (`PL-SEC-*`), defines severity classes and the cross-language `pureline-ignore <RULE-ID>: <reason>` suppression format, and establishes `docs/code-style/` as the single source of truth for the generated specification. All existing rule IDs and the Cohesion over Size principle are preserved. See [CHANGELOG.md](../../CHANGELOG.md) for prior releases.
 
 ---
 
@@ -67,4 +65,4 @@ Een tweede principe geldt voor elk taalprofiel:
 
 > **Pureline standaardiseert principes, geen syntaxis.**
 
-Een taal moet idiomatisch blijven. Pureline verwijdert onnodig lawaai zonder de functies weg te nemen die Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald of Emvus effectief maken.
+Een taal moet idiomatisch blijven. Pureline removes unnecessary noise without stripping away the features that make each supported language effective in the first place.

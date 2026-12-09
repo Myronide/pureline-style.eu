@@ -1,6 +1,6 @@
 # GDScript Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) toe met dit profiel. GDScript 4 is een getypte scripttaal die is verbonden met knooppunten in scènes. Lees eerst de [kernprincipes](../core/principles.md); de onderstaande regels gelden voor knooppunten, signalen en scènes.
 

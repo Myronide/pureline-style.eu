@@ -1,6 +1,6 @@
 # C# Estilo de código
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las reglas [compartidas](../README.md#shared-rules) con este perfil. C# es un lenguaje gestionado basado en ortodoncia con un fuerte soporte de compilador. Pureline C# se dirige a **.NET 8** o posterior.
 
@@ -35,8 +35,9 @@ Una copia. En este ejemplo, `Name` no es anulable.
 
 ```text
 − Separate null guard            │ ✓ Pureline
-if (user is null) {              │ return user?.Name ?? "Gast";
-    return "Gast";               │
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
 }                                │
                                  │
 return user.Name;                │

@@ -1,6 +1,6 @@
 # Estilo de código de flutter
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las [reglas compartidas](../README.md#shared-rules) junto con este perfil. El perfil Flutter está dirigido a **Dart 3 con Flutter 3.x** y seguridad de sonido nulo. Las reglas del idioma Dart se aplican debajo: `final` por defecto, y los tipos sellados donde modelan un conjunto cerrado de estados. Un widget es una función de su configuración y estado: configuración, guardas, valores derivados, árbol de widget hacia fuera.
 

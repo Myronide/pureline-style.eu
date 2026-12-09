@@ -1,6 +1,6 @@
 # Style de code CSS
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil, et le [Profil HTML](html.md) pour les styles de balisage. CSS est déclaratif : Une règle indique à quoi ressemble un élément, pas comment le navigateur devrait le calculer. Pureline CSS utilise la langue moderne: propriétés personnalisées, cascades, nichoirs, propriétés logiques et requêtes de conteneurs. Les utilitaires CSS Tailwind suivent les mêmes principes lorsqu'un projet les utilise.
 

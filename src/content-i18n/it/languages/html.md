@@ -1,6 +1,6 @@
 # HTML Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile. HTML is the structure of a document. Pureline HTML uses **semantic elements**, keeps presentation in CSS, and keeps behaviour in JavaScript. Pureline HTML targets **HTML Living Standard** documents and the framework templates that produce them (Astro, JSX templates excluded: see the framework profiles).
 
@@ -33,11 +33,11 @@ the markup. Usare un'associazione `for` e `id` esplicita quando devono essere
 separate.
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005. Le immagini e i media hanno alternative di testo

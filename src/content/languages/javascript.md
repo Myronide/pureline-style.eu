@@ -1,6 +1,6 @@
 # JavaScript Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) together with this profile. Language-native rules and explicit profile exceptions take precedence over cross-language syntax preferences. [Cohesion over Size](../core/structure.md) applies throughout.
 
@@ -117,3 +117,9 @@ A JavaScript feature/source folder may contain at most **10 production source mo
 Barrel files such as `index.js`, tests, generated files, and metadata-only files do not count.
 
 If the folder exceeds the limit, split it by responsibility rather than by arbitrary file count.
+
+### PL-JS-008 — Tooling
+
+- Format with Prettier or Biome and enforce formatting in CI; Pureline does not demand manual layout that the formatter would undo.
+- Lint with ESLint or Biome in CI, keeping rules aligned with `PL-JS-001`–`PL-JS-006` (braces, semicolons, `prefer-const`, `no-var`).
+- Avoid blanket `// eslint-disable` comments; suppress only a specific rule with a short reason.

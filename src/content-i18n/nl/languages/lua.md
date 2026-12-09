@@ -1,6 +1,6 @@
 # Lua Codestijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) toe met dit profiel. Lua is klein en tafel-centrisch: Een bestand is een chunk die één moduletabel bouwt, en structuur komt van platte tabellen en functies. Pureline Lua richt zich op **Lua 5.4**.
 

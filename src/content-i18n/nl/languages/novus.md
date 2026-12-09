@@ -1,6 +1,6 @@
 # Novus Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Novus is een zelfhostende taal die compileert naar draagbare C, met dynamisch getypte waarden, optionele statische typen, `.nvh` server-rendered componenten, en `.nvmd` Markdown inhoud door [nvh-markdown](https://github.com/ezTxmMC/nvh-markdown). Het profiel volgt de Novus voorbeelden, de standaard bibliotheek, en de regels die de Novus taalserver controleert wanneer Pureline stijldiagnostiek is ingeschakeld (`novus.pureline.enabled`). [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 

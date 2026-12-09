@@ -1,6 +1,6 @@
 # Crystal Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Taal-native regels en expliciete profiel uitzonderingen hebben voorrang op de taaloverschrijdende syntax voorkeuren. [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 
@@ -138,3 +138,9 @@ Een broncode of naamruimtemap van het Crystal kan maximaal **10 productie `.cr` 
 Specificaties, gegenereerde bestanden, bindingen en alleen metadata tellen niet mee.
 
 Wanneer de limiet wordt overschreden, de naamruimte splitsen door verantwoordelijkheid met behoud van idiomatische structuur van het Crystal.
+
+### PL-CR-009. Gereedschape
+
+- Use `crystal tool format --check` in CI as the formatting authority; do not fight the canonical Crystal formatter.
+- Run Ameba for static analysis and `crystal spec` for automated tests in CI.
+- Keep lint exceptions narrow and documented with a reason.

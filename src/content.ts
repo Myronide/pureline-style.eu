@@ -32,11 +32,15 @@ const pick = (prefix: string) =>
   [...docs.values()].filter((d) => d.slug.startsWith(prefix) && !d.slug.endsWith("README")).sort((a, b) => a.slug.localeCompare(b.slug));
 const named = (...slugs: string[]) => slugs.map((s) => docs.get(s)).filter((d): d is Doc => !!d);
 
+const SPEC_SLUG = /^PURELINE_SPECIFICATION_(\d+(?:\.\d+)*)$/;
+const specSlug = [...docs.keys()].find((s) => SPEC_SLUG.test(s));
+export const specVersion = specSlug?.match(SPEC_SLUG)?.[1] ?? "";
+
 export const nav: NavGroup[] = [
   { label: "Start", docs: named(INDEX_SLUG, "overview") },
   { label: "Core rules", docs: pick("core/") },
   { label: "Languages", docs: [...named("languages/README"), ...pick("languages/")] },
-  { label: "Reference", docs: named("tooling", "PURELINE_SPECIFICATION_1.7") },
+  { label: "Reference", docs: named("tooling", ...(specSlug ? [specSlug] : [])) },
 ];
 
 export const languageDocs = pick("languages/");
@@ -56,7 +60,8 @@ export function resolveLink(fromSlug: string, href: string): string | null {
       parts.push(seg);
     }
   }
-  const slug = (pathPart ? parts.join("/") : fromSlug).replace(/\.md$/, "");
+  const rawSlug = (pathPart ? parts.join("/") : fromSlug).replace(/\.md$/, "");
+  const slug = !docs.has(rawSlug) && SPEC_SLUG.test(rawSlug) && specSlug ? specSlug : rawSlug;
   if (!docs.has(slug)) {
     return null;
   }

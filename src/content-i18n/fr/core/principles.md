@@ -1,6 +1,6 @@
 # Principes fondamentaux
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Pureline Noyau
 
@@ -30,3 +30,6 @@ Ces règles s'appliquent à toutes les langues supportées lorsque la langue les
 | PL-CORE-020 |Optimiser les chemins chauds délibérément, non accidentellement|
 | PL-CORE-021 |Gardez les paquets et les dossiers sources assez petits pour scanner en un coup d'oeil|
 | PL-CORE-022 |Cohésion sur taille: préférer une responsabilité cohérente aux limites arbitraires des lignes de classe|
+| PL-CORE-023 | Canonical language formatters take precedence over manual line wrapping |
+| PL-CORE-024 | Test observable behaviour across normal, invalid, and failure paths |
+| PL-CORE-025 | Validate untrusted input at system boundaries and keep secrets out of code and logs |

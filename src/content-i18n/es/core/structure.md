@@ -1,6 +1,6 @@
 # Clases, módulos y densidad de carpeta
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Clases y módulos
 
@@ -55,16 +55,36 @@ Cuando se supere el límite, dividir el paquete o carpeta por responsabilidad en
 
 #### Límites predeterminados
 
-|Idioma|Pureline predeterminado|
+| Language / Profile |Pureline predeterminado|
 |---|---|
 |Java|Máximo 8 tipos de producción de nivel superior/archivos de origen por paquete|
 |Emerald|Máximo 8 archivos fuente `.ems` de producción por carpeta fuente/espacio de nombres|
 |Emvus|Máximo 8 archivos fuente `.ev` de producción por carpeta de paquete/fuente|
+|Vamos|Máximo 12 archivos `.go` no probados, no incluidos en el rango de +1 % por directorio de paquetes|
 |JavaScript|Máximo 10 módulos de fuente de producción por carpeta de función/fuente|
 |TypeScript|Máximo 10 módulos de fuente de producción por carpeta de función/fuente|
-|Vamos|Máximo 12 archivos `.go` no probados, no incluidos en el rango de +1 % por directorio de paquetes|
+| React | Maximum 10 hand-maintained source files per feature/component folder |
+| Angular | Maximum 10 hand-maintained source files per feature folder |
+| Vue | Maximum 10 hand-maintained source files per feature folder |
+| Astro | Maximum 10 component files per `src/components/` folder |
+| CSS | Maximum 10 stylesheets per stylesheet folder |
 |Cristal|Máximo 10 archivos `.cr` de producción por carpeta fuente/namespace|
 |Rust|Máximo 10 archivos `.rs` de producción mantenidos a mano por carpeta de función/fuente|
+| Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
+| Python | Maximum 10 hand-maintained modules per package |
+| QML | Maximum 10 QML component files per component folder |
+| C# | Maximum 10 hand-maintained source files per namespace folder |
+| GDScript | Maximum 10 hand-maintained script files per folder |
+| C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
+| C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
+| Lua | Maximum 10 hand-maintained Lua modules per folder |
+| Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
+| Flutter | Maximum 10 hand-maintained source files per feature folder |
+| V | Maximum 10 hand-maintained `.v` source files per module folder |
+| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
+| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
+
+HTML pages follow the site's route or template layout rather than a per-folder module count.
 
 Estos archivos no cuentan hacia el límite:
 
@@ -128,9 +148,9 @@ Un proyecto puede anular estos umbrales a través de un futuro archivo de config
 
 ## Cohesión sobre el tamaño
 
-### PL-STRUCT-003 — Cohesión sobre tamaño (Zusammengehörigkeit vor Zeilenbegrenzung)
+### PL-STRUCT-003 — Cohesion over Size
 
-> **Cohesión sobre el tamaño — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Cohesion over Size.**
 
 El tamaño máximo preferido de clase es **guidance, nunca un límite duro**. Mantenga la lógica fuertemente relacionada cuando se divide haría el código más difícil de leer, mantener, probar o razonar. Una clase cohesiva más grande es preferible a múltiples clases artificiales conectadas por delegación innecesaria.
 
@@ -158,4 +178,4 @@ Dividido por **real responsabilidad límites**, no por conteo de líneas. Los in
 
 **Tooling rule:** Pureline Checker and IDE inspections may show an informational size notice with a cohesion-review suggestion, particularly above 600 lines. They must not treat the number of lines as sufficient evidence of a violation, automatically extract classes, or require suppressions merely to keep a cohesive class intact.
 
-This principle applies to **all Pureline language profiles**, including Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald, and Emvus. Language-specific syntax and idioms continue to take precedence.
+This principle applies to **all Pureline language profiles**. La sintaxis específica del lenguaje y los idiomas siguen teniendo prioridad.

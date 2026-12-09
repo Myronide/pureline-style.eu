@@ -1,6 +1,6 @@
 # Python Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Python is op inspringen gebaseerd, dus de regels van het [JavaScript profiel](javascript.md) zijn niet van toepassing. Pureline Python volgt **PEP 8**, **PEP 484 type hints**, en de formatter die het project gebruikt ([ruff](https://docs.astral.sh/ruff/) of zwart). [Cohesie over Size](../core/structure.md) geldt voor alle.
 
@@ -22,10 +22,10 @@ Valideer eerst, keer terug of verhoog vroeg, en houd het succesvolle pad bij de 
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 Een one-line bewaker is toegestaan als het lichaam een enkele `return` of `raise` is. Gebruik geen one-line lichamen voor verklaringen met bijwerkingen.

@@ -1,6 +1,6 @@
 # Estilo de código Kotlin
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las [reglas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas nativas del idioma y las excepciones explícitas del perfil tienen precedencia sobre las preferencias de sintaxis del idioma. [Cohesión sobre Tamaño](../core/structure.md) se aplica en todo momento.
 
@@ -48,13 +48,13 @@ separar la protección nula cuando un valor faltante causa un retorno temprano. 
 `!!` fuera de las pruebas.
 
 ```text
-− Elvis with early return              │ ✓ Pureline
-val user = users[id] ?: return "Gast"  │ val user = users[id]
-                                       │ if (user == null) {
-return user.name                       │     return "Gast"
-                                       │ }
-                                       │
-                                       │ return user.name
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — El alcance funciona solo cuando se lee claramente
@@ -89,8 +89,14 @@ Rechazar entrada inválida primero y regresar inmediatamente, por lo que la ruta
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

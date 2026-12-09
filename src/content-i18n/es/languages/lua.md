@@ -1,6 +1,6 @@
 # Estilo de código Lua
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las reglas [compartidas](../README.md#shared-rules) con este perfil. Lua es pequeña y céntrica en la mesa: un archivo es un trozo que construye una tabla de módulo, y la estructura proviene de tablas y funciones simples. Pureline Lua tiene como objetivo **Lua 5.4**.
 

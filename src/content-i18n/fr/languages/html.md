@@ -1,6 +1,6 @@
 # Style de code HTML
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. HTML est la structure d'un document. Pureline HTML utilise **éléments sémantiques**, maintient la présentation dans CSS et maintient le comportement dans JavaScript. Pureline HTML cible les documents **HTML Living Standard** et les modèles de cadre qui les produisent (Astro, modèles JSX exclus : Voir les profils de cadre).
 
@@ -33,11 +33,11 @@ le balisage. Utilisez une association explicite `for` et `id` quand ils doivent 
 séparé.
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005 — Les images et les médias ont des alternatives textuelles

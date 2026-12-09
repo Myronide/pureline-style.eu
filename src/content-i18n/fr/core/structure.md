@@ -1,6 +1,6 @@
 # Classes, modules et densité du dossier
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Classes et modules
 
@@ -55,16 +55,36 @@ Lorsque la limite est dépassée, diviser le paquet ou le dossier par responsabi
 
 #### Limites par défaut
 
-|Langue|Pureline par défaut|
+| Language / Profile |Pureline par défaut|
 |---|---|
 |Java|Maximum 8 types de production de premier niveau/fichiers source par paquet|
 |Emeraude|8 fichiers source de production maximum `.ems` par dossier source/nam espace|
 | Emvus |Maximum 8 fichiers source de production `.ev` par dossier paquet/source|
+|Allez|Maximum 12 fichiers `.go` non-test non-générés par répertoire de paquets|
 |JavaScript|Maximum 10 modules source de production par dossier fonctionnalité/source|
 |TypeScript|Maximum 10 modules source de production par dossier fonctionnalité/source|
-|Allez|Maximum 12 fichiers `.go` non-test non-générés par répertoire de paquets|
+| React | Maximum 10 hand-maintained source files per feature/component folder |
+| Angular | Maximum 10 hand-maintained source files per feature folder |
+| Vue | Maximum 10 hand-maintained source files per feature folder |
+| Astro | Maximum 10 component files per `src/components/` folder |
+| CSS | Maximum 10 stylesheets per stylesheet folder |
 |Cristal|10 fichiers `.cr` maximum de production par dossier source/nam espace|
 |Résistant|Maximum 10 fichiers de production manuel `.rs` par dossier de fonctionnalités/source|
+| Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
+| Python | Maximum 10 hand-maintained modules per package |
+| QML | Maximum 10 QML component files per component folder |
+| C# | Maximum 10 hand-maintained source files per namespace folder |
+| GDScript | Maximum 10 hand-maintained script files per folder |
+| C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
+| C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
+| Lua | Maximum 10 hand-maintained Lua modules per folder |
+| Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
+| Flutter | Maximum 10 hand-maintained source files per feature folder |
+| V | Maximum 10 hand-maintained `.v` source files per module folder |
+| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
+| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
+
+HTML pages follow the site's route or template layout rather than a per-folder module count.
 
 Ces fichiers ne comptent pas vers la limite :
 
@@ -128,9 +148,9 @@ Un projet peut dépasser ces seuils par un futur fichier de configuration Pureli
 
 ## Cohésion sur taille
 
-### PL-STRUCT-003 — Cohésion sur la taille (Zusammengehörigkeit v. Zeilenbegrenzung)
+### PL-STRUCT-003 — Cohesion over Size
 
-> **Cohésion sur la taille — Zusamengehörigkeit vr Zeilenbegrenzung.**
+> **Cohesion over Size.**
 
 La taille maximale de la classe préférée est **guidance, jamais une limite dure**. Conservez une logique fortement liée lors du fractionnement, ce qui rendrait le code plus difficile à lire, à maintenir, à tester ou à raisonner. Une classe plus grande et cohésive est préférable à plusieurs classes artificielles reliées par une délégation inutile.
 
@@ -158,4 +178,4 @@ Split par **Real responsibility limits**, pas par le nombre de lignes. Les indic
 
 **Règle d'utilisation:** Les inspections de la vérification et de l'IDE Pureline peuvent présenter un avis de taille informative avec une suggestion de révision de cohésion, particulièrement au-dessus de 600 lignes. Ils ne doivent pas traiter le nombre de lignes comme une preuve suffisante d'une violation, extraire automatiquement des classes ou exiger des suppressions simplement pour maintenir une classe cohérente intacte.
 
-This principle applies to **all Pureline language profiles**, including Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald, and Emvus. Language-specific syntax and idioms continue to take precedence.
+This principle applies to **all Pureline language profiles**. La syntaxe et les idiomes spécifiques aux langues continuent de précéder.

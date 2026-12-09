@@ -1,6 +1,6 @@
 # Codestil von GDScript
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) mit diesem Profil an. GDScript 4 ist eine typisierte Skriptsprache, die Knoten in Szenen angehängt wird. Lesen Sie zuerst die [Kernprinzipien](../core/principles.md), die unten aufgeführten Regeln gelten für Knoten, Signale und Szenen.
 

@@ -1,6 +1,6 @@
 # JavaScript Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Taal-native regels en expliciete profiel uitzonderingen hebben voorrang op de taaloverschrijdende syntax voorkeuren. [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 
@@ -117,3 +117,9 @@ Een JavaScript-functie/bronmap kan standaard **10 productiebronmodules** bevatte
 Barrelbestanden zoals `index.js`, testen, gegenereerde bestanden en alleen metadata-bestanden tellen niet mee.
 
 Als de map de limiet overschrijdt, deel het dan door verantwoordelijkheid in plaats van door willekeurig aantal bestanden.
+
+### PL-JS-008. Gereedschape
+
+- Format with Prettier or Biome and enforce formatting in CI; Pureline does not demand manual layout that the formatter would undo.
+- Lint with ESLint or Biome in CI, keeping rules aligned with `PL-JS-001`–`PL-JS-006` (braces, semicolons, `prefer-const`, `no-var`).
+- Avoid blanket `// eslint-disable` comments; suppress only a specific rule with a short reason.

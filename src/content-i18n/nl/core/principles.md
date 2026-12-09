@@ -1,6 +1,6 @@
 # Kernbeginselen
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Pureline-kern
 
@@ -30,3 +30,6 @@ Deze regels gelden voor alle ondersteunde talen waar de taal ze op natuurlijke w
 | PL-CORE-020 |Hete paden doelbewust optimaliseren, niet per ongeluk|
 | PL-CORE-021 |Houd pakketten en bronmappen klein genoeg om in één oogopslag te scannen|
 | PL-CORE-022 |Cohesie over omvang: voorkeur geven aan één coherente verantwoordelijkheid boven willekeurige klasseregellimieten|
+| PL-CORE-023 | Canonical language formatters take precedence over manual line wrapping |
+| PL-CORE-024 | Test observable behaviour across normal, invalid, and failure paths |
+| PL-CORE-025 | Validate untrusted input at system boundaries and keep secrets out of code and logs |

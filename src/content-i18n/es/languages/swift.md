@@ -1,6 +1,6 @@
 # Estilo de código Swift
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las [reglas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas nativas del idioma y las excepciones explícitas del perfil tienen precedencia sobre las preferencias de sintaxis del idioma. [Cohesión sobre Tamaño](../core/structure.md) se aplica en todo momento.
 
@@ -53,10 +53,10 @@ el valor pertenece al camino del éxito.
 ```text
 − if let                              │ ✓ Pureline
 if let user = users[id] {             │ guard let user = users[id] else {
-    return user.name                  │     return "Gast"
+    return user.name                  │     return "Guest"
 }                                     │ }
                                       │
-return "Gast"                         │ return user.name
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Las opciones se desenvuelven con seguridad

@@ -1,6 +1,6 @@
 # Python-Codestil
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Python ist einrückungsbasiert, so dass die Klammerregeln des [JavaScript-Profils](javascript.md) nicht gelten. Pureline Python folgt **PEP 8**, **PEP 484 Typ-Anweisungen** und die Formmater, die das Projekt verwendet ([ruff](https://docs.astral.sh/ruff/) oder schwarz). [Cohesion over Size](../core/structure.md) applies throughout.
 
@@ -22,10 +22,10 @@ Erst bestätigen, früh zurückgeben oder erhöhen und den erfolgreichen Pfad be
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 Ein Einlinienschutz ist zulässig, wenn der Körper ein einziges `return` oder `raise` ist. Verwenden Sie keine Einlinien-Körper für Aussagen mit Nebenwirkungen.

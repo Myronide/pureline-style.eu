@@ -1,6 +1,6 @@
 # Klassen, modules en mappen-dievenheid
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Classes and Modules
 
@@ -55,16 +55,36 @@ Wanneer de limiet wordt overschreden, splitst u het pakket of de map naar verant
 
 #### Standaardlimieten
 
-| Language |Pureline standaard|
+| Language / Profile |Pureline standaard|
 |---|---|
 |Java|Maximaal 8 productie-top-level types/bronbestanden per pakket|
 |Smaragd|Maximaal 8 productie `.ems` bronbestanden per bron/naamruimtemap|
 |Emvus|Maximaal 8 `.ev`-bronbestanden per map/pakket/bron|
+| Go |Maximaal 12 niet-test, niet-gegenereerde `.go`-bestanden per pakketmap|
 |JavaScript|Maximaal 10 productiebronmodules per functie/bronmap|
 |TypeScript|Maximaal 10 productiebronmodules per functie/bronmap|
-| Go |Maximaal 12 niet-test, niet-gegenereerde `.go`-bestanden per pakketmap|
+| React | Maximum 10 hand-maintained source files per feature/component folder |
+| Angular | Maximum 10 hand-maintained source files per feature folder |
+| Vue | Maximum 10 hand-maintained source files per feature folder |
+| Astro | Maximum 10 component files per `src/components/` folder |
+| CSS | Maximum 10 stylesheets per stylesheet folder |
 |Crystal|Maximaal 10 `.cr`-bestanden per bron/namespace-map|
 |Rust|Maximaal 10 hand-onderhoudsproductie `.rs`-bestanden per functie/bronmap|
+| Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
+| Python | Maximum 10 hand-maintained modules per package |
+| QML | Maximum 10 QML component files per component folder |
+| C# | Maximum 10 hand-maintained source files per namespace folder |
+| GDScript | Maximum 10 hand-maintained script files per folder |
+| C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
+| C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
+| Lua | Maximum 10 hand-maintained Lua modules per folder |
+| Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
+| Flutter | Maximum 10 hand-maintained source files per feature folder |
+| V | Maximum 10 hand-maintained `.v` source files per module folder |
+| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
+| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
+
+HTML pages follow the site's route or template layout rather than a per-folder module count.
 
 Deze bestanden tellen niet mee naar de limiet:
 
@@ -128,9 +148,9 @@ Een project kan deze drempels overschrijden door een toekomstig Pureline configu
 
 ## Cohesion over Size
 
-### PL-STRUCT-003 — Cohesion over Size (Zusammengehörigkeit vor Zeilenbegrenzung)
+### PL-STRUCT-003 — Cohesion over Size
 
-> **Cohesie over Size. Zusamengehörigkeit vor Zeilenbegrenzung.**
+> **Cohesion over Size.**
 
 De voorkeursmaximale klassegrootte is **guidance, nooit een harde limiet**. Houd sterk verwante logica samen bij het splitsen zou de code moeilijker te lezen, onderhouden, testen of redeneren over maken.Verspreidings A larger cohesive class is preferable to multiple artificial classes connected by unnecessary delegation.
 
@@ -158,4 +178,4 @@ Gesplitst door **real verantwoordelijkheidsgrenzen**, niet door lijntelling. Ind
 
 **Tooling regel:** Pureline Controleer en IDE inspecties kunnen tonen een informatieve grootte kennisgeving met een cohesie-review suggestie, met name boven 600 lijnen. Zij mogen het aantal regels niet als voldoende bewijs van een overtreding beschouwen, automatisch klassen uitpakken of onderdrukkingen eisen om een samenhangende klasse intact te houden.
 
-Dit principe geldt voor **all Pureline taalprofielen**, waaronder Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald en Emvus. Taalspecifieke syntaxis en idiomen blijven prevaleren.
+This principle applies to **all Pureline language profiles**. Taalspecifieke syntaxis en idiomen blijven prevaleren.

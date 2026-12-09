@@ -1,6 +1,6 @@
 # Java Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) together with this profile. Language-native rules and explicit profile exceptions take precedence over cross-language syntax preferences. [Cohesion over Size](../core/structure.md) applies throughout.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Avoid generic dumping grounds such as `util/`, `manager/`, `misc/`, or `helper/` unless the package has a real and narrow purpose.
+
+A Java package holds at most **8 production top-level types/source files** by default (`PL-STRUCT-002`). Tests, generated sources, `package-info.java`, and `module-info.java` do not count. Split along real responsibility boundaries rather than arbitrary file counts.
 
 ### PL-JAVA-002 — Naming
 
@@ -173,3 +175,9 @@ Streams are encouraged when they improve readability. Use a loop if it is cleare
 ### PL-JAVA-010 — Lifecycle Symmetry
 
 Anything that is opened, registered, started, allocated, or subscribed must have an equally clear corresponding close, unregister, stop, release, or unsubscribe path.
+
+### PL-JAVA-011 — Tooling
+
+- Enforce formatting automatically in CI with the project's agreed formatter (such as Spotless with Palantir or google-java-format). Pureline does not demand manual formatting that the formatter would undo.
+- Run static analysis (Checkstyle, SpotBugs, or Error Prone) in CI and treat new warnings intentionally rather than silencing them with blanket `@SuppressWarnings`.
+- Test normal, invalid, and failure paths with JUnit 5, keeping tests focused on observable behaviour.

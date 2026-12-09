@@ -1,12 +1,14 @@
 # Résultats
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Résultats
 
+### PL-PERF-001 — Optimize Hot Paths Deliberately
+
 Pureline priorise la lisibilité par défaut, mais les chemins sensibles aux performances doivent être écrits délibérément.
 
-Dans les sentiers chauds:
+Measure or profile before trading clarity for low-level complexity. Dans les sentiers chauds:
 
 - éviter les allocations inutiles
 - éviter une réflexion répétée

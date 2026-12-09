@@ -1,6 +1,6 @@
 # Style de code de Kotlin
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. Les règles linguistiques et les exceptions explicites de profil ont priorité sur les préférences syntaxiques entre langues. [Cohésion sur taille](../core/structure.md) s'applique tout au long.
 
@@ -48,13 +48,13 @@ séparer le garde nul lorsqu'une valeur manquante provoque un retour précoce. N
 `!!` essais extérieurs.
 
 ```text
-− Elvis with early return              │ ✓ Pureline
-val user = users[id] ?: return "Gast"  │ val user = users[id]
-                                       │ if (user == null) {
-return user.name                       │     return "Gast"
-                                       │ }
-                                       │
-                                       │ return user.name
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Fonctions de portée seulement lorsqu'elles lisent clairement
@@ -89,8 +89,14 @@ Rejeter les entrées invalides d'abord et revenir immédiatement, de sorte que l
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

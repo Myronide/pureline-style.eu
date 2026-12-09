@@ -1,6 +1,6 @@
 # HTML-codestijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) toe met dit profiel. HTML is de structuur van een document. Pureline HTML gebruikt **semantische elementen**, houdt presentatie in CSS, en houdt gedrag in JavaScript. Pureline HTML richt zich op **HTML Living Standard** documenten en de kadersjablonen die ze produceren (Astro, JSX templates uitgesloten: zie de kaderprofielen).
 
@@ -33,11 +33,11 @@ the markup. Gebruik een expliciete `for` en `id` associatie wanneer ze nodig zij
 gescheiden..
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005. Afbeeldingen en media hebben tekstalternatieven

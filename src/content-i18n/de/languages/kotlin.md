@@ -1,6 +1,6 @@
 # Kodolin-Codestil
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -48,13 +48,13 @@ Trennen Sie null Schutz, wenn ein fehlender Wert eine frühe Rückkehr verursach
 `!!` außerhalb der Tests.
 
 ```text
-− Elvis with early return              │ ✓ Pureline
-val user = users[id] ?: return "Gast"  │ val user = users[id]
-                                       │ if (user == null) {
-return user.name                       │     return "Gast"
-                                       │ }
-                                       │
-                                       │ return user.name
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Umfang Funktionen nur, wenn sie lesen eindeutig
@@ -89,8 +89,14 @@ Ungültige Eingaben zuerst ablehnen und sofort zurückgeben, so bleibt der Erfol
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

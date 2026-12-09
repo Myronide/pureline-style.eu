@@ -1,6 +1,6 @@
 # Estilo de código Vue
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las reglas [core compartido](../README.md#shared-rules), [JavaScript profile](javascript.md), y [TypeScript profile](typescript.md) junto con este perfil. El perfil Vue se dirige a **Vue 3 con la API de Composición, `<script setup>` y TypeScript en modo estricto**. Un componente se lee como un pequeño gasoducto: entradas mecanografiadas, lógica reutilizable, valores derivados, marcado.
 

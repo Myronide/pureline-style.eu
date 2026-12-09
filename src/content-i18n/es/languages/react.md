@@ -1,6 +1,6 @@
 # Reaccionar estilo de código
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplicar las reglas [core compartido](../README.md#shared-rules), [JavaScript profile](javascript.md), y [TypeScript profile](typescript.md) junto con este perfil. El perfil de React está dirigido a **React 19 con TypeScript en modo estricto**, junto con Vite y enrutado con react-router. Los componentes son funciones. Pureline lee un componente como un pequeño oleoducto: utilería, guardias, valores derivados, marcado..
 
@@ -159,3 +159,9 @@ Los efectos secundarios pertenecen a los manipuladores de eventos y a los efecto
 ### PL-REACT-014: El enrutamiento es una frontera
 
 Rutas mapean URLs a las pantallas. Mantenga las definiciones de ruta en un solo lugar. Un componente de ruta obtiene o recibe sus datos en el límite y pasa la punta plana hacia abajo en los componentes de presentación. Los componentes de presentación no leen la URL ellos mismos.
+
+### PL-REACT-015 — Herramientas
+
+- Run `tsc --noEmit` in strict mode, ESLint with `eslint-plugin-react-hooks` (or Biome's equivalent rules), and Prettier or Biome formatting checks in CI.
+- Treat `rules-of-hooks` violations as build errors and keep `exhaustive-deps` warnings intentional with a documented reason when suppressed.
+- Test user-visible component behaviour (loading, error, empty, and interaction paths) rather than internal state details.

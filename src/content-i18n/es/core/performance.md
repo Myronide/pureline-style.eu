@@ -1,12 +1,14 @@
 # Rendimiento
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Rendimiento
 
+### PL-PERF-001 — Optimize Hot Paths Deliberately
+
 Pureline prioriza la legibilidad por defecto, pero las rutas sensibles al rendimiento deben escribirse deliberadamente.
 
-En los caminos calientes:
+Measure or profile before trading clarity for low-level complexity. En los caminos calientes:
 
 - evitar asignaciones innecesarias
 - evitar la reflexión repetida

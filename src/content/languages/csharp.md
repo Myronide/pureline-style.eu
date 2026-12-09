@@ -1,6 +1,6 @@
 # C# Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile. C# is a managed, brace-based language with strong compiler support. Pureline C# targets **.NET 8** or later.
 
@@ -35,8 +35,9 @@ a fallback. In this example, `Name` is non-nullable.
 
 ```text
 − Separate null guard            │ ✓ Pureline
-if (user is null) {              │ return user?.Name ?? "Gast";
-    return "Gast";               │
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
 }                                │
                                  │
 return user.Name;                │

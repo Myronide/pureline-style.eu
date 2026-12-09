@@ -1,6 +1,6 @@
 # Codestijl reacteren
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript profiel](javascript.md) en het [TypeScript profiel](typescript.md) toe samen met dit profiel. Het React profiel richt zich op **React 19 met TypeScript in strikte modus**, gebundeld met Vite, en gerouteerd met reactierouter. Componenten zijn functies. Pureline leest een component als een kleine pijpleiding: props in, guards, derived values, markup out.
 
@@ -159,3 +159,9 @@ Bijwerkingen zijn te vinden in de hulpverleners en effecten ([PL-REACT-005](#pl-
 ### PL-REACT-014. Routing is een grens
 
 Routes kaart URL's naar schermen. Houd routedefinities op één plaats. Een routecomponent haalt of ontvangt zijn gegevens aan de grens en geeft duidelijke rekwisieten door naar presentatiecomponenten. De URL zelf wordt niet door de presentatiecomponenten gelezen.
+
+### PL-REACT-015. Gereedschape
+
+- Run `tsc --noEmit` in strict mode, ESLint with `eslint-plugin-react-hooks` (or Biome's equivalent rules), and Prettier or Biome formatting checks in CI.
+- Treat `rules-of-hooks` violations as build errors and keep `exhaustive-deps` warnings intentional with a documented reason when suppressed.
+- Test user-visible component behaviour (loading, error, empty, and interaction paths) rather than internal state details.

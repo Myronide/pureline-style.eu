@@ -1,6 +1,6 @@
 # HTML-Codestil
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) mit diesem Profil an. HTML ist die Struktur eines Dokuments.. Pureline HTML verwendet **semantische Elemente**, hält die Präsentation in CSS und hält das Verhalten in JavaScript. Pureline HTML-Ziele **HTML Living Standard**-Dokumente und die Rahmenvorlagen, die sie erzeugen (Astro, JSX-Vorlagen ausgeschlossen: siehe die Rahmenprofile).
 
@@ -33,11 +33,11 @@ Die Markierung. Verwenden Sie eine explizite `for` und `id` Assoziation, wenn si
 getrennt.
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005 — Images and Media Have Text Alternatives

@@ -1,6 +1,6 @@
 # Kotlin Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Taal-native regels en expliciete profiel uitzonderingen hebben voorrang op de taaloverschrijdende syntax voorkeuren. [Cohesie over Size](../core/structure.md) geldt gedurende het gehele.
 
@@ -48,13 +48,13 @@ aparte nul-wacht wanneer een ontbrekende waarde een vroegtijdige terugkeer veroo
 `!!` buiten testen.
 
 ```text
-− Elvis with early return              │ ✓ Pureline
-val user = users[id] ?: return "Gast"  │ val user = users[id]
-                                       │ if (user == null) {
-return user.name                       │     return "Gast"
-                                       │ }
-                                       │
-                                       │ return user.name
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005. Scope functies alleen wanneer ze duidelijk lezen
@@ -89,8 +89,14 @@ Ongeldige invoer eerst weigeren en onmiddellijk teruggeven, zodat het succespad 
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

@@ -1,6 +1,6 @@
 # C# Codestijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) toe met dit profiel. C# is een managed, op braces gebaseerde taal met sterke compiler ondersteuning. Pureline C# richt zich op **.NET 8** of later.
 
@@ -35,8 +35,9 @@ a fallback. In dit voorbeeld is `Name` niet-nullable.
 
 ```text
 − Separate null guard            │ ✓ Pureline
-if (user is null) {              │ return user?.Name ?? "Gast";
-    return "Gast";               │
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
 }                                │
                                  │
 return user.Name;                │

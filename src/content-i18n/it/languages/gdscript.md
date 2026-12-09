@@ -1,6 +1,6 @@
 # GDScript Code Style
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile. GDScript 4 is a typed scripting language attached to nodes in scenes. Read the [core principles](../core/principles.md) first; the rules below apply them to nodes, signals, and scenes.
 

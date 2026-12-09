@@ -1,6 +1,6 @@
 # Style de code Python
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. Python est basé sur l'indentation, de sorte que les règles de l'accoudoir du [JavaScript profile](javascript.md) ne s'appliquent pas. Pureline Python suit **PEP 8**, **PEP 484 types de conseils**, et la matière utilisée par le projet ([ruff](https://docs.astral.sh/ruff/) ou noir). [Cohésion sur taille](../core/structure.md) s'applique tout au long.
 
@@ -22,10 +22,10 @@ Valider d'abord, revenir ou lever tôt, et garder le chemin réussi à l'indenta
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 Un garde à une ligne est autorisé lorsque le corps est un seul `return` ou `raise`. Ne pas utiliser de corps unilignes pour des déclarations avec des effets secondaires.

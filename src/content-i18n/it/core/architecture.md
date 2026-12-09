@@ -1,6 +1,6 @@
 # Abstracts, Architettura e Dipendenze dime... le proprie imprese.
 
-[Code style guide](../README.md) · [Original specification 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Abstraction Rules
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Architecture
+
+### PL-ARCH-002 — Clear Dependency Direction
 
 Pureline prefers clear dependency direction.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Dependencies
+
+### PL-ARCH-003 — Explicit Dependencies
 
 Dependencies should be visible in constructors, function parameters, or explicit module wiring.
 

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { repoUrl, syncedAt } from "../content";
+import { repoUrl, specVersion, syncedAt } from "../content";
 import { useI18n } from "../i18n/context";
 import { localeNames, locales, type Locale } from "../i18n/messages";
 import { Authors } from "./Authors";
@@ -93,7 +93,7 @@ export function Layout() {
             </ul>
           </div>
           <p className="px-2 pt-5 text-xs leading-relaxed text-muted">
-            {t("footer.version")}{" "}
+            {t("footer.version", { version: specVersion })}{" "}
             <a href={repoUrl} className="underline underline-offset-4 decoration-line hover:text-fg">Myronide/pureline-style</a>{" "}
             {t("footer.on")} {new Date(syncedAt).toLocaleString(locale)}.
           </p>

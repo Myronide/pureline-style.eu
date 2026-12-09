@@ -1,6 +1,6 @@
 # Flotter Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [shared core rules](../README.md#shared-rules) toe samen met dit profiel. Het Flutterprofiel richt zich op **Dart 3 met Flutter 3.x** en geluid zonder veiligheid. De Dart-taalregels gelden hieronder: `final` standaard, en verzegelde types waar ze model een gesloten set van staten. Een widget is een functie van zijn configuratie en staat: configuratie in, bewakers, afgeleide waarden, widget boom uit.
 

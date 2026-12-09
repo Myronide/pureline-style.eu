@@ -1,6 +1,6 @@
 # Angulaire codestijl
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript profiel](javascript.md) en het [TypeScript profiel](typescript.md) toe samen met dit profiel. Het Angular profiel richt zich op **angular 17 of later** met TypeScript in strikte modus. Een onderdeel leest als een kleine pijpleiding: ingangen in, bewakers in het sjabloon, afgeleide waarden, markup out.
 

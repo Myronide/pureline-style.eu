@@ -1,6 +1,6 @@
 # Style de code JavaScript
 
-[Guide de style de code](../README.md) · [Données originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquer les [règles de base partagées](../README.md#shared-rules) avec ce profil. Les règles linguistiques et les exceptions explicites de profil ont priorité sur les préférences syntaxiques entre langues. [Cohésion sur taille](../core/structure.md) s'applique tout au long.
 
@@ -117,3 +117,9 @@ Un dossier de fonctionnalités/sources JavaScript peut contenir au maximum des m
 Les fichiers barres tels que `index.js`, les tests, les fichiers générés et les fichiers métadonnées seuls ne comptent pas.
 
 Si le dossier dépasse la limite, le diviser par responsabilité plutôt que par un compte de fichier arbitraire.
+
+### PL-JS-008 — Outillage
+
+- Format with Prettier or Biome and enforce formatting in CI; Pureline does not demand manual layout that the formatter would undo.
+- Lint with ESLint or Biome in CI, keeping rules aligned with `PL-JS-001`–`PL-JS-006` (braces, semicolons, `prefer-const`, `no-var`).
+- Avoid blanket `// eslint-disable` comments; suppress only a specific rule with a short reason.

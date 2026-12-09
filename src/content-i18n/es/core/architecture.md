@@ -1,6 +1,6 @@
 # Abstracciones, arquitectura y dependencias
 
-[Guía de estilo del código](../README.md) · [Especificaciones originales 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Reglas de Abstracción
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Arquitectura
+
+### PL-ARCH-002 — Clear Dependency Direction
 
 Pureline prefiere una dirección de dependencia clara.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Dependencias
+
+### PL-ARCH-003 — Explicit Dependencies
 
 Las dependencias deben ser visibles en los grenos, parámetros de función o cableado explícito del módulo.
 

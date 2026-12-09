@@ -1,6 +1,6 @@
 # Abstracties, Architectuur en Onderhorigheden
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Afkortingsregels
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Architectuureeeeeee
+
+### PL-ARCH-002 — Clear Dependency Direction
 
 Pureline geeft de voorkeur aan een duidelijke afhankelijkheidsrichting.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Afhankelijkheden
+
+### PL-ARCH-003 — Explicit Dependencies
 
 Afhankelijkheden moeten zichtbaar zijn in constructors, functieparameters of expliciete modulebedrading.
 

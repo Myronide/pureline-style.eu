@@ -1,6 +1,6 @@
 # Vue Code Style
 
-[Code stijl gids](../README.md) · [Original specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript profiel](javascript.md) en het [TypeScript profiel](typescript.md) toe samen met dit profiel. Het Vue profiel richt zich op **Vue 3 met de Compositie API, `<script setup>` en TypeScript in strikte modus**. Een onderdeel leest als een kleine pijpleiding: getypte ingangen, herbruikbare logica, afgeleide waarden, markup.
 

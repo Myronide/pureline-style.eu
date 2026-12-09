@@ -1,6 +1,6 @@
 # Kristall-Code-Stil
 
-[Code-Stil-Führer](../README.md) · [Original-Spezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -138,3 +138,9 @@ Ein Crystal Source oder Namespace Ordner kann standardmäßig höchstens **10 Pr
 Daten, generierte Dateien, Bindungen und Metadaten-nur Dateien zählen nicht.
 
 Wenn die Grenze überschritten wird, teilen Sie den Namensraum durch Verantwortung und bewahren Sie die Struktur des idiomatischen Kristalls.
+
+### PL-CR-009 — Werkzeugbau
+
+- Use `crystal tool format --check` in CI as the formatting authority; do not fight the canonical Crystal formatter.
+- Run Ameba for static analysis and `crystal spec` for automated tests in CI.
+- Keep lint exceptions narrow and documented with a reason.

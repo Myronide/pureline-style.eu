@@ -1,69 +1,96 @@
 # Pureline-codestijl
 
-De Pureline 1.7 coderingsstandaard, georganiseerd per onderwerp en taal. Begin met de [overzicht](overview.md), lees de gedeelde regels en pas het relevante taalprofiel toe.
+The Pureline 1.8 coding standard, organized by topic and language. Start with the [overview](overview.md), read the shared core rules, then apply the relevant language and framework profiles.
 
 **Linear Flow. Expliciete intentie. Minimale ruis. Small Units. Clear Ownership. Cohesie over Size.**
 
 ## Hoe deze handleiding toe te passen
 
-- Gedeelde regels gelden overal waar de taal ze op natuurlijke wijze ondersteunt.
-- Taal-native syntax en expliciete profiel uitzonderingen hebben voorrang. Bijvoorbeeld, Crystal maakt eenvoudige postfix bewakers, Rust staat `let ... else` en volgt de thmt, Novus maakt gebruik van `pureline:allow-else` voor gerechtvaardigde `else` takken, en Emvus maakt optionele semicolons mogelijk.
-- Het React profiel zit bovenop de JavaScript en TypeScript profielen. Alle drie samen toepassen voor `.tsx` / `.jsx` bestanden.
-- TypeScript erft het JavaScript profiel naast zijn eigen regels.
-- Functie en klasse grootte varieert zijn review heuristiek. Houd samenhangende logica bij elkaar; lijntelling alleen is geen overtreding.
-- Bewaar stabiele regel ID's in beoordelingen en diagnostiek. Zie het [bewerkingsmodel](tooling.md).
+- Shared core rules apply wherever the language supports them naturally.
+- Language-native syntax, canonical language formatters (`PL-FMT-002`), and explicit profile exceptions take precedence. For example, Crystal allows simple postfix guards, Rust allows `let ... else` and follows `rustfmt`, and Emvus allows optional semicolons.
+- Layered profiles inherit their base profiles explicitly (for example, TypeScript extends JavaScript; React, Angular, and Vue extend TypeScript and JavaScript; Flutter extends Dart).
+- Function and class size ranges are review heuristics (`heuristic` severity). Houd samenhangende logica bij elkaar; lijntelling alleen is geen overtreding.
+- Preserve stable rule IDs in reviews, diagnostics, and `pureline-ignore <RULE-ID>: <reason>` suppressions. See [tooling and severity](tooling.md).
 
 ## Shared rules
 
-|Gids|Inhoud|
-|---|---|
-|[Koreprincipes](core/principles.md)| `PL-CORE-001`–`PL-CORE-022` |
-|[Controlestroom](core/control-flow.md)|Bewakersclausules, vroege fouten, expliciete blokken, vermijden van onnodige `else`|
-|[Namen](core/naming.md)|Bedoelende namen en lokale conventieseeeeee|
-|[Functies](core/functions.md)|Eén verantwoordelijkheid en maatgeleiding|
-|[Classes en modules](core/structure.md)|Verantwoordelijkheidsgrenzen, mappendichtheid, cohesie boven grootte|
-|[Formatting](core/formatting.md)|Compacte oproepen en betekenisvolle verticale groeperingee|
-|[Commentaren](core/comments.md)|Leg uit waarom ongebruikelijk gedrag noodzakelijk is|
-|[Architectuur](core/architecture.md)|Gejudificeerde abstracties, afhankelijkheidsrichting, expliciete afhankelijkheden|
-|[Staat en bijwerkingen](core/state-and-side-effects.md)|Zichtbare effecten en opzettelijke mutatie|
-|[Prestatie](core/performance.md)|Beslisbare optimalisatie van hete padene trackinge tracking|
+|Gids|Regel ID'seeideneiden|Inhoud|
+|---|---|---|
+|[Koreprincipes](core/principles.md)| `PL-CORE-001`–`PL-CORE-025` | Cross-language principles and invariants |
+|[Controlestroom](core/control-flow.md)| `PL-CF-001`–`PL-CF-003` | Guard clauses, avoiding unnecessary `else`, explicit blocks |
+|[Namen](core/naming.md)| `PL-NAME-001` |Bedoelende namen en lokale conventieseeeeee|
+|[Functies](core/functions.md)| `PL-FN-001` | One responsibility and size heuristics |
+|[Classes en modules](core/structure.md)| `PL-STRUCT-001`–`PL-STRUCT-003` |Verantwoordelijkheidsgrenzen, mappendichtheid, cohesie boven grootte|
+|[Formatting](core/formatting.md)| `PL-FMT-001`–`PL-FMT-002` | Compact calls, semantic grouping, canonical formatter precedence |
+|[Commentaren](core/comments.md)| `PL-DOC-001` | Explain why unusual behaviour is necessary |
+|[Architectuur](core/architecture.md)| `PL-ARCH-001`–`PL-ARCH-003` |Gejudificeerde abstracties, afhankelijkheidsrichting, expliciete afhankelijkheden|
+|[Staat en bijwerkingen](core/state-and-side-effects.md)| `PL-STATE-001`–`PL-STATE-002` | Visible side effects and immutability by default |
+| [Error handling](core/error-handling.md) | `PL-ERR-001`–`PL-ERR-003` | Fail early with context, expected failures vs. bugs, never discard errors |
+| [Lifecycle and concurrency](core/lifecycle-and-concurrency.md) | `PL-LIFE-001`–`PL-LIFE-003` | Resource symmetry, structured concurrency, non-blocking executors |
+| [Testing](core/testing.md) | `PL-TEST-001`–`PL-TEST-002` | Behaviour-focused tests, clear test names and fixtures |
+| [Security boundaries](core/security-boundaries.md) | `PL-SEC-001`–`PL-SEC-002` | Boundary input validation, keeping secrets out of code and logs |
+|[Prestatie](core/performance.md)| `PL-PERF-001` | Deliberate, measured optimization of hot paths |
 
 ## Taalspecifieke regelse regelse regels
 
-|Profiel|Regel ID'seeideneiden| Particular guidance |
-|---|---|---|
-|[Java](languages/java.md)| `PL-JAVA-001`–`PL-JAVA-010` |Records, `I`-prefixed interfaces, null handling, concurrency, lifecycle symmetrie|
-|[JavaScript](languages/javascript.md)| `PL-JS-001`–`PL-JS-007` |Breuken, puntkomma's, `const`, async/wacht, terugroepacties|
-|[TypeScript](languages/typescript.md)| `PL-TS-001`–`PL-TS-007` |JavaScript erfdeel, expliciete of afgeleide types, `unknown`, interfaces en vakbonden|
-|[Go](languages/go.md)| `PL-GO-001`–`PL-GO-009` |Foutbewakers, idiomatische intimidering, kleine consumenteninterfaces, `defer`, goroutines|
-|[Kristal](languages/crystal.md)| `PL-CR-001`–`PL-CR-008` |Bewakers, slangen_koffer, gevolggeving, nul behandeling, macro's|
-|[Emerald](languages/emerald.md)| `PL-EMS-001`–`PL-EMS-012` |`.ems`, `namespace`/`use`, puntkomma's, dataklassen, AST macro's, stroom|
-|[Emvus](languages/emvus.md)| `PL-EV-001`–`PL-EV-018` |`.ev`, `method<Type>`, `where`, Resultaat, `scoped`, taaklevenscycli; voorgenomen taalontwerp|
-|[Rust](languages/rust.md)| `PL-RS-001`–`PL-RS-024` |Eigenschap, Resultaat/Optie, patroonmatching, Martfmt, RAII, async en FFI, fouttypes, centrales, annuleringsveiligheid, testplaatsing|
-|[Novus](languages/novus.md)| `PL-NV-001`–`PL-NV-013` |`.nv` / `.nvh`, `final`/`var`, `construct()`, `pureline:allow-else`, pakketten en importen, `.nvh` componenten, `.nvmd` Markdown inhoud|
-|[Reageren](languages/react.md)| `PL-REACT-001`–`PL-REACT-014` |Reageer 19 met strikte TypeScript: bewakers, haken, effecten, rekwisieten, context, sleutels, pure render, routing|
-|[Python](languages/python.md)| `PL-PY-001`–`PL-PY-012` |PEP 8 Inning, bewakersclausules, type hints, specifieke uitzonderingen, dataclasses, ruff en type dammen|
-|[QML](languages/qml.md)| `PL-QML-001`–`PL-QML-011` |Qt 6 componenten, `required property`, bindingen, Thema tokens, lay-outs, qmllint|
-|[Astro](languages/astro.md)| `PL-AS-001`–`PL-AS-009` |Getypte frontmaterie, standaard, expliciete eilanden, scoped stijlen, inhoud collecties|
-|[HTML](languages/html.md)| `PL-HTML-001`–`PL-HTML-009` |Semantische elementen, één kopstructuur, etiketten, alttekst, documentkop, validatie|
-|[CSS](languages/css.md)| `PL-CSS-001`–`PL-CSS-012` |Tokens, cascadelagen, lage specificiteit, geen `!important`, logische eigenschappen, verminderde beweging|
-| [C#](languages/csharp.md) | `PL-CS-001`–`PL-CS-009` |Naamgeving, nulbare referentietypes, records, `using`, async met taak, LINQ, dotnet formaat|
-|[Engels](languages/angular.md)| `PL-NG-001`–`PL-NG-009` |Standalone componenten, signalen, OnPush, getypte vormen, `ng lint`|
-|[Vue](languages/vue.md)| `PL-VUE-001`–`PL-VUE-010` |`<script setup lang="ts">`, getypte rekwisieten, berekend, composibles, Pinia|
-|[GDScript](languages/gdscript.md)| `PL-GD-001`–`PL-GD-010` |Statisch typeren, `@export`, `@onready`, signalen, gdformat en gdlint|
-| [C](languages/c.md) | `PL-C-001`–`PL-C-009` |Expliciete hoop eigendom, foutcodes, bewaker clausules, clang-formaat en clang-tidy|
-| [C++](languages/cpp.md) | `PL-CPP-001`–`PL-CPP-008` |RAII, unieke eigenaar, standaard, `std::expected`, header split|
-|[Lua](languages/lua.md)| `PL-LUA-001`–`PL-LUA-012` |Standaard lokaal, module tabellen, expliciete nul controles, luacheck en StyLua|
-|[Dart](languages/dart.md)| `PL-DART-001`–`PL-DART-012` |`final` en `const`, geluid nul veiligheid, benoemde parameters, verzegelde types|
-|[Flutter](languages/flutter.md)| `PL-FLUT-001`–`PL-FLUT-010` |Kleine bouwmethoden, widgets, een state benadering, gemonteerde controles|
-| [V](languages/v.md) | `PL-V-001`–`PL-V-010` |Standaard onveranderbaar, resultaattypes, `or {}`, optietypes, `v fmt`|
-|[Swift](languages/swift.md)| `PL-SW-001`–`PL-SW-011` |`let` over `var`, bewaker let, waarde types, toegangscontrole, swift-formaat en SwiftLint|
-|[Kotlin](languages/kotlin.md)| `PL-KT-001`–`PL-KT-011` |`val` over `var`, data classes, sealed types, null safety, ktlint en detekt|
+### Programming languages
 
-Zie ook het [taalprofieloverzicht](languages/README.md) en [bewerkingseisen](tooling.md).
+|Profiel|Regel ID'seeideneiden| Extends | Particular guidance |
+|---|---|---|---|
+|[Java](languages/java.md)| `PL-JAVA-001`–`PL-JAVA-011` | Core | Records, `I`-prefixed interfaces, null handling, concurrency, lifecycle symmetry, tooling |
+|[JavaScript](languages/javascript.md)| `PL-JS-001`–`PL-JS-008` | Core | Braces, semicolons, `const`, async/await, callbacks, tooling |
+|[TypeScript](languages/typescript.md)| `PL-TS-001`–`PL-TS-008` | Core, JavaScript | Explicit or inferred types, `unknown`, interfaces and unions, tooling |
+|[Go](languages/go.md)| `PL-GO-001`–`PL-GO-011` | Core | Error guards, idiomatic naming, small consumer interfaces, `defer`, goroutines, density, tooling |
+|[Kristal](languages/crystal.md)| `PL-CR-001`–`PL-CR-009` | Core | Postfix guards, `snake_case`, inference, nil handling, macros, tooling |
+|[Rust](languages/rust.md)| `PL-RS-001`–`PL-RS-024` | Core | Ownership, Result/Option, pattern matching, `rustfmt`, RAII, async and FFI, error types, central lints, cancellation safety, test placement |
+|[Python](languages/python.md)| `PL-PY-001`–`PL-PY-012` | Core | PEP 8 naming, guard clauses, type hints, specific exceptions, dataclasses, `ruff` and type checkers |
+| [C#](languages/csharp.md) | `PL-CS-001`–`PL-CS-009` | Core | .NET naming, nullable reference types, records, `using`, async with Task, LINQ, `dotnet format` |
+| [C](languages/c.md) | `PL-C-001`–`PL-C-009` | Core | Explicit heap ownership, error codes, guard clauses, `clang-format` and `clang-tidy` |
+| [C++](languages/cpp.md) | `PL-CPP-001`–`PL-CPP-008` | Core | RAII, unique ownership, `const` by default, `std::expected`, header split |
+|[Kotlin](languages/kotlin.md)| `PL-KT-001`–`PL-KT-011` | Core | `val` over `var`, data classes, sealed types, null safety, `ktlint` and `detekt` |
+|[Swift](languages/swift.md)| `PL-SW-001`–`PL-SW-011` | Core | `let` over `var`, `guard let`, value types, access control, `swift-format` and SwiftLint |
+|[Dart](languages/dart.md)| `PL-DART-001`–`PL-DART-012` | Core |`final` en `const`, geluid nul veiligheid, benoemde parameters, verzegelde types|
+|[Lua](languages/lua.md)| `PL-LUA-001`–`PL-LUA-012` | Core | Local by default, module tables, explicit nil checks, `luacheck` and StyLua |
+|[GDScript](languages/gdscript.md)| `PL-GD-001`–`PL-GD-010` | Core | Static typing, `@export`, `@onready`, signals, `gdformat` and `gdlint` |
+| [V](languages/v.md) | `PL-V-001`–`PL-V-010` | Core |Standaard onveranderbaar, resultaattypes, `or {}`, optietypes, `v fmt`|
+
+### Web and UI markup
+
+|Profiel|Regel ID'seeideneiden| Extends | Particular guidance |
+|---|---|---|---|
+|[HTML](languages/html.md)| `PL-HTML-001`–`PL-HTML-009` | Core |Semantische elementen, één kopstructuur, etiketten, alttekst, documentkop, validatie|
+|[CSS](languages/css.md)| `PL-CSS-001`–`PL-CSS-012` | Core |Tokens, cascadelagen, lage specificiteit, geen `!important`, logische eigenschappen, verminderde beweging|
+|[QML](languages/qml.md)| `PL-QML-001`–`PL-QML-011` | Core | Qt 6 components, `required property`, bindings, Theme tokens, layouts, `qmllint` |
+
+### Frameworks
+
+|Profiel|Regel ID'seeideneiden| Extends | Particular guidance |
+|---|---|---|---|
+|[Reageren](languages/react.md)| `PL-REACT-001`–`PL-REACT-015` | Core, JavaScript, TypeScript |Reageer 19 met strikte TypeScript: guards, hooks, effects, props, context, keys, pure render, routing, tooling |
+|[Engels](languages/angular.md)| `PL-NG-001`–`PL-NG-009` | Core, JavaScript, TypeScript |Standalone componenten, signalen, OnPush, getypte vormen, `ng lint`|
+|[Vue](languages/vue.md)| `PL-VUE-001`–`PL-VUE-010` | Core, JavaScript, TypeScript |`<script setup lang="ts">`, getypte rekwisieten, berekend, composibles, Pinia|
+|[Astro](languages/astro.md)| `PL-AS-001`–`PL-AS-009` | Core, HTML, CSS, TypeScript |Getypte frontmaterie, standaard, expliciete eilanden, scoped stijlen, inhoud collecties|
+|[Flutter](languages/flutter.md)| `PL-FLUT-001`–`PL-FLUT-010` | Core, Dart | Small build methods, `const` widgets, one state approach, `mounted` checks |
+
+### Incubating languages
+
+|Profiel|Regel ID'seeideneiden| Status | Particular guidance |
+|---|---|---|---|
+|[Emerald](languages/emerald.md)| `PL-EMS-001`–`PL-EMS-012` | Incubating |`.ems`, `namespace`/`use`, puntkomma's, dataklassen, AST macro's, stroom|
+|[Emvus](languages/emvus.md)| `PL-EV-001`–`PL-EV-018` | Intended design | `.ev`, `method<Type>`, `where`, Result, `scoped`, task lifecycles |
+|[Novus](languages/novus.md)| `PL-NV-001`–`PL-NV-013` | Incubating |`.nv` / `.nvh`, `final`/`var`, `construct()`, `pureline:allow-else`, pakketten en importen, `.nvh` componenten, `.nvmd` Markdown inhoud|
+
+See also the [language profile overview](languages/README.md), [tooling and severity](tooling.md), and [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Specificatie en onderhoude
 
-Deze onderwerpbestanden behouden de regels, voorbeelden, kwalificaties en stabiele ID's van de [Pureline Specificatie 1.7](../../PURELINE_SPECIFICATION_1.7.md), de versioned referentiebron. De sectienummers worden hier weggelaten zodat elk onderwerp onafhankelijk kan worden gelezen; regel ID's zijn ongewijzigd.
+These topic files in `docs/code-style/` are the **single source of truth** for the Pureline coding standard. The versioned monolithic reference [Pureline Specification 1.8](../../PURELINE_SPECIFICATION_1.8.md) is generated directly from these files so both views stay strictly in sync.
 
-Houd bij het herzien van de begeleiding de oorspronkelijke specificatie en het bijbehorende onderwerpbestand consistent. Geen bestaande regel-ID's hernummeren of review heuristiek omzetten in harde schendingen.
+When revising guidance, edit the topic or profile file in `docs/code-style/`, then run:
+
+```bash
+python3 scripts/pureline_spec.py build
+python3 scripts/pureline_spec.py check
+```
+
+Geen bestaande regel-ID's hernummeren of review heuristiek omzetten in harde schendingen.
