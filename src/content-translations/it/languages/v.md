@@ -1,6 +1,6 @@
 # Stile del codice V
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -41,6 +41,18 @@ fn show_user() {
 	user := load_user(42) or { return }
 	println(user.name)
 }
+```
+
+In una funzione che restituisce un result, preferisci `!` per propagare un errore
+invariato. Usa un blocco `or` quando il percorso di errore richiede gestione aggiuntiva.
+
+```text
+Explicit propagation                  │ ✓ Pureline
+config := load_config(path) or {      │ config := load_config(path)!
+    return err                        │ start(config)
+}                                     │
+                                      │
+start(config)                         │
 ```
 
 ### PL-V-004 — Usare i tipi option per i valori assenti {#pl-v-004--use-option-types-for-absent-values}

@@ -1,6 +1,6 @@
 # C#-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. C# is een beheerde taal met accolades en sterke compilerondersteuning. Pureline C# richt zich op **.NET 8** of nieuwer.
 
@@ -28,6 +28,19 @@ public sealed class UserProfile
     public required string Name { get; init; }
     public string? Nickname { get; init; }
 }
+```
+
+Geef de voorkeur aan `?.` met `??` wanneer het enige doel van de null-controle is om
+een fallback te kiezen. In dit voorbeeld is `Name` niet-nullable.
+
+```text
+− Separate null guard            │ ✓ Pureline
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
+}                                │
+                                 │
+return user.Name;                │
 ```
 
 ### PL-CS-003 — Records voor onveranderlijke data {#pl-cs-003--records-for-immutable-data}

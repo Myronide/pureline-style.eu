@@ -1,6 +1,6 @@
 # Estilo de código Vue
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules), el [perfil de JavaScript](javascript.md) y el [perfil de TypeScript](typescript.md) junto con este perfil. El perfil de Vue está pensado para **Vue 3 con la Composition API, `<script setup>` y TypeScript en modo estricto**. Un componente se lee como un pequeño pipeline: entradas tipadas, lógica reutilizable, valores derivados y marcado.
 
@@ -101,6 +101,24 @@ const props = defineProps<{ done: boolean }>();
 <template>
   <p>{{ props.done ? "Done" : "Open" }}</p>
 </template>
+```
+
+Con un ref `users` disponible para el componente:
+
+```text
+− Inline filtering          │ ✓ Pureline
+<template>                  │ <script setup lang="ts">
+  <span>{{ users.filter(    │ import { computed } from "vue";
+    (user) => user.active   │
+  ).length }}</span>        │ // users is a ref supplied by the component.
+</template>                 │ const activeCount = computed(
+                            │   () => users.value.filter((user) => user.active).length,
+                            │ );
+                            │ </script>
+                            │
+                            │ <template>
+                            │   <span>{{ activeCount }}</span>
+                            │ </template>
 ```
 
 ### PL-VUE-008 — Pinia guarda el estado compartido {#pl-vue-008--pinia-holds-shared-state}

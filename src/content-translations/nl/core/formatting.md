@@ -1,6 +1,6 @@
 # Opmaak
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Opmaak {#formatting}
 
@@ -38,3 +38,9 @@ var server = Server.builder()
 ```
 
 Pureline maakt onderscheid tussen onnodige verticale uitbreiding en betekenisvolle semantische groepering.
+
+### PL-FMT-002 — Canonieke formatters hebben voorrang {#pl-fmt-002--canonical-formatters-take-precedence}
+
+Wanneer een taal een officiële of projectstandaard-formatter heeft (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`, `swift-format`, `ktlint`, `crystal tool format`, `v fmt`), is die formatter de opmaakautoriteit.
+
+Pureline eist nooit handmatige regelindeling of uitlijning die de formatter van het project weer ongedaan zou maken. Geef de voorkeur aan een duidelijke expressiestructuur boven opmaakrichtlijnen die tegen de formatter ingaan.

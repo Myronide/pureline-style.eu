@@ -1,6 +1,6 @@
 # Stile del codice Emerald
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -93,6 +93,16 @@ public data class Coordinate(Int x, Int y);
 ```
 
 La generazione delle data class di Emerald comprende un costruttore, `equals`, `toString`, `copy` e i metodi `withX`, dove applicabili. Non dare per scontato che funzionalità delle data class esclusive di Emvus, come `copy` con argomenti con nome, `hashCode` generato o la destrutturazione di Emvus, facciano già parte di Emerald.
+
+Usa direttamente i letterali quando il costruttore e gli argomenti rendono il valore
+immediatamente chiaro, come nel caso dell'origine.
+
+```text
+Intermediate values                                 │ ✓ Pureline
+Int originX = 0;                                    │ Coordinate origin = Coordinate(0, 0);
+Int originY = 0;                                    │
+Coordinate origin = Coordinate(originX, originY);   │
+```
 
 ### PL-EMS-008 — Usare le macro solo per vere astrazioni a tempo di compilazione {#pl-ems-008--use-macros-only-for-genuine-compile-time-abstractions}
 

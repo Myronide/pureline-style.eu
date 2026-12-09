@@ -1,6 +1,6 @@
 # Python Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Python ist einrückungsbasiert, daher gelten die Klammerregeln des [JavaScript-Profils](javascript.md) nicht. Pureline Python folgt **PEP 8**, den **Typannotationen nach PEP 484** und dem Formatter, den das Projekt verwendet ([ruff](https://docs.astral.sh/ruff/) oder black). [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -22,10 +22,10 @@ Validiere zuerst, kehre früh zurück oder löse früh eine Ausnahme aus, und ha
                                              │
 def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
     if user is not None:                     │     if user is None or not user.active:
-        if user.active:                      │         return "Gast"
+        if user.active:                      │         return "Guest"
             return user.name                 │
                                              │     return user.name
-    return "Gast"                            │
+    return "Guest"                           │
 ```
 
 Ein einzeiliger Guard ist erlaubt, wenn der Rumpf ein einzelnes `return` oder `raise` ist. Verwende keine einzeiligen Rümpfe für Anweisungen mit Seiteneffekten.

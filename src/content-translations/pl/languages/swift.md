@@ -1,6 +1,6 @@
 # Swift Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -45,6 +45,18 @@ func open(_ request: Request) throws -> Session {
     guard let user = request.user else { throw SessionError.missingUser }
     return try Session.open(for: user)
 }
+```
+
+Preferuj `guard let`, gdy brakująca wartość kończy funkcję, a rozpakowana
+wartość należy do ścieżki sukcesu.
+
+```text
+− if let                              │ ✓ Pureline
+if let user = users[id] {             │ guard let user = users[id] else {
+    return user.name                  │     return "Guest"
+}                                     │ }
+                                      │
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Opcjonale rozpakowuj bezpiecznie {#pl-sw-005--optionals-are-unwrapped-safely}

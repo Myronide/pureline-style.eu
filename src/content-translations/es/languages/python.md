@@ -1,6 +1,6 @@
 # Estilo de código Python
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Python se basa en la sangría, por lo que las reglas de llaves del [perfil de JavaScript](javascript.md) no se aplican. Pureline Python sigue **PEP 8**, los **type hints de PEP 484** y el formateador que use el proyecto ([ruff](https://docs.astral.sh/ruff/) o black). La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -17,23 +17,18 @@ Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con es
 
 Valida primero, retorna o lanza una excepción pronto, y mantén el camino correcto en la sangría base.
 
-```python
-def open_session(request: Request) -> Session:
-    if not request.is_valid():
-        raise InvalidRequestError(request)
-
-    user = request.user
-    if user is None:
-        raise MissingUserError()
-
-    return Session.open(user)
+```text
+− Noisy                                      │ ✓ Pureline
+                                             │
+def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
+    if user is not None:                     │     if user is None or not user.active:
+        if user.active:                      │         return "Guest"
+            return user.name                 │
+                                             │     return user.name
+    return "Guest"                           │
 ```
 
 Se permite una guarda en una línea cuando el cuerpo es un único `return` o `raise`. No uses cuerpos de una línea para sentencias con efectos secundarios.
-
-```python
-if user is None: raise MissingUserError()   # not Pureline: the body is hidden on the header line
-```
 
 ### PL-PY-003 — Type hints en los límites {#pl-py-003--type-hints-at-boundaries}
 

@@ -1,6 +1,6 @@
 # Go Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -24,6 +24,18 @@ return session, nil
 ```
 
 To naturalnie odpowiada filozofii Pureline, w której guardy są na pierwszym miejscu.
+
+Gdy wywołującemu brakowałoby inaczej kontekstu operacji, opakuj
+błąd za pomocą `%w`, aby zachować pierwotną przyczynę.
+
+```text
+− Without operation context       │ ✓ Pureline
+                                  │
+data, err := os.ReadFile(path)    │ data, err := os.ReadFile(path)
+if err != nil {                   │ if err != nil {
+    return nil, err               │     return nil, fmt.Errorf("load config: %w", err)
+}                                 │ }
+```
 
 ### PL-GO-002 — Unikaj `else` po gałęziach kończących {#pl-go-002--avoid-else-after-terminating-branches}
 
@@ -126,3 +138,13 @@ Długo działająca gorutyna powinna mieć jasną obsługę anulowania, propagac
 ### PL-GO-009 — Unikaj przedwczesnej abstrakcji interfejsów {#pl-go-009--avoid-premature-interface-abstraction}
 
 Nie twórz interfejsu tylko dlatego, że konkretny typ teoretycznie mógłby mieć kiedyś inną implementację. Abstrakcje twórz wtedy, gdy istnieje rzeczywista potrzeba konsumenta.
+
+### PL-GO-010 — Gęstość pakietów i folderów {#pl-go-010--package-and-folder-density}
+
+Katalog pakietu Go zawiera domyślnie co najwyżej **12 plików `.go` niebędących testami ani kodem generowanym** (`PL-STRUCT-002`). Pliki `_test.go`, kod generowany i bindingi nie są wliczane. Gdy pakiet przekroczy ten próg, podziel go wzdłuż rzeczywistych granic odpowiedzialności zamiast tworzyć drobne, sztuczne pakiety.
+
+### PL-GO-011 — Narzędzia {#pl-go-011--tooling}
+
+- Używaj `gofmt` (lub `goimports`) jako autorytetu formatowania; Pureline nie wymaga ręcznego formatowania, które `gofmt` by cofnęło.
+- W CI uruchamiaj `go vet`, `golangci-lint` oraz `go test -race ./...`.
+- Każdą dyrektywę `//nolint:<linter>` dokumentuj konkretnym powodem i unikaj ogólnych wyciszeń.

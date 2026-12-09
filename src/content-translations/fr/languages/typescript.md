@@ -1,6 +1,6 @@
 # Style de code TypeScript
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Les règles natives du langage et les exceptions explicites du profil ont priorité sur les préférences de syntaxe communes à tous les langages. [Cohésion avant la taille](../core/structure.md) s'applique partout.
 
@@ -26,11 +26,24 @@ function load(value: UserId): User {
 }
 ```
 
-Utilisez `unknown` pour des données réellement inconnues :
+Utilisez `unknown` pour les entrées non fiables. Préférez un type guard nommé lorsque la
+validation décrit un concept métier tel qu'un port valide.
 
-```ts
-function parse(input: unknown): Config {
-}
+```text
+A · Inline validation                        │ ✓ Pureline · Named type guard
+function readPort(input: unknown): number {  │ function readPort(input: unknown): number {
+    if (typeof input !== "number"            │     if (!isPort(input)) {
+        || !Number.isInteger(input)          │         throw new InvalidPortError();
+        || input < 1 || input > 65535) {     │     }
+        throw new InvalidPortError();        │
+    }                                        │     return input;
+                                             │ }
+    return input;                            │
+}                                            │ function isPort(value: unknown): value is number {
+                                             │     return typeof value === "number"
+                                             │         && Number.isInteger(value)
+                                             │         && value >= 1 && value <= 65535;
+                                             │ }
 ```
 
 ### PL-TS-002 — Utiliser les types à bon escient {#pl-ts-002--use-types-deliberately}
@@ -132,3 +145,9 @@ session/state/
 session/transport/
 session/storage/
 ```
+
+### PL-TS-008 — Outillage {#pl-ts-008--tooling}
+
+- Exécutez `tsc --noEmit` en CI avec `strict: true` activé pour les projets nouveaux et activement maintenus.
+- Associez la vérification de types à `typescript-eslint` (ou Biome) et Prettier (ou Biome) pour la mise en forme.
+- N'utilisez jamais `@ts-ignore` sans explication ; préférez corriger le type ou, lorsque c'est réellement inévitable, utilisez `@ts-expect-error` avec une raison précise.

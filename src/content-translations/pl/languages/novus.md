@@ -1,6 +1,6 @@
 # Novus Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Novus to samohostujący się język kompilowany do przenośnego C, z wartościami typowanymi dynamicznie, opcjonalnym typowaniem statycznym, renderowanymi po stronie serwera komponentami `.nvh` oraz treścią Markdown `.nvmd` przez [nvh-markdown](https://github.com/ezTxmMC/nvh-markdown). Profil opiera się na przykładach Novus, bibliotece standardowej i regułach, które serwer języka Novus sprawdza, gdy włączona jest diagnostyka stylu Pureline (`novus.pureline.enabled`). [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -77,6 +77,12 @@ method retry(string url): integer {
     }
     return attempts
 }
+```
+
+```text
+Explicit local type         │ ✓ Pureline
+integer attempts = 0        │ var attempts = 0
+attempts = attempts + 1     │ attempts = attempts + 1
 ```
 
 ### PL-NV-004 — Konstrukcja i literały obiektowe {#pl-nv-004--construction-and-object-literals}

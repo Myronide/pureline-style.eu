@@ -1,6 +1,6 @@
 # HTML Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) mit diesem Profil an. HTML ist die Struktur eines Dokuments. Pureline HTML verwendet **semantische Elemente**, hält die Darstellung in CSS und das Verhalten in JavaScript. Pureline HTML zielt auf Dokumente nach dem **HTML Living Standard** und auf die Framework-Templates, die sie erzeugen (Astro; JSX-Templates sind ausgenommen, siehe die Framework-Profile).
 
@@ -33,11 +33,11 @@ Markup zusammengehören. Sind sie getrennt, verknüpfe sie ausdrücklich
 über `for` und `id`.
 
 ```text
-Explicit association                        │ ✓ Pureline
-<label for="email">E-Mail</label>           │ <label>
-<input id="email" name="email" type="email"> │     E-Mail
-                                            │     <input name="email" type="email">
-                                            │ </label>
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
 ```
 
 ### PL-HTML-005 — Bilder und Medien haben Textalternativen {#pl-html-005--images-and-media-have-text-alternatives}

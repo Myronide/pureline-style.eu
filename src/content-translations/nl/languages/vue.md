@@ -1,6 +1,6 @@
 # Vue-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript-profiel](javascript.md) en het [TypeScript-profiel](typescript.md) samen met dit profiel toe. Het Vue-profiel richt zich op **Vue 3 met de Composition API, `<script setup>` en TypeScript in strikte modus**. Een component leest als een kleine pijplijn: getypeerde inputs, herbruikbare logica, afgeleide waarden, markup.
 
@@ -101,6 +101,24 @@ const props = defineProps<{ done: boolean }>();
 <template>
   <p>{{ props.done ? "Done" : "Open" }}</p>
 </template>
+```
+
+Met een `users`-ref beschikbaar in de component:
+
+```text
+− Inline filtering          │ ✓ Pureline
+<template>                  │ <script setup lang="ts">
+  <span>{{ users.filter(    │ import { computed } from "vue";
+    (user) => user.active   │
+  ).length }}</span>        │ // users is a ref supplied by the component.
+</template>                 │ const activeCount = computed(
+                            │   () => users.value.filter((user) => user.active).length,
+                            │ );
+                            │ </script>
+                            │
+                            │ <template>
+                            │   <span>{{ activeCount }}</span>
+                            │ </template>
 ```
 
 ### PL-VUE-008 — Pinia bevat gedeelde toestand {#pl-vue-008--pinia-holds-shared-state}

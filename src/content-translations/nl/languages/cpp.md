@@ -1,6 +1,6 @@
 # C++-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -69,6 +69,16 @@ int count_long(const std::vector<std::string>& names) {
     }
     return count;
 }
+```
+
+Geef de voorkeur aan `const auto&` voor alleen-lezen iteratie wanneer het elementtype
+duidelijk is uit de omringende code.
+
+```text
+− Explicit element type           │ ✓ Pureline
+for (const User& user : users) {  │ for (const auto& user : users) {
+    print(user.name);             │     print(user.name);
+}                                 │ }
 ```
 
 ### PL-CPP-005 — Kleine klassen met één verantwoordelijkheid {#pl-cpp-005--small-classes-with-one-responsibility}

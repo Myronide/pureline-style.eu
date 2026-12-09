@@ -1,6 +1,6 @@
 # Estilo de código Lua
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) con este perfil. Lua es pequeño y gira en torno a las tablas: un archivo es un chunk que construye una tabla de módulo, y la estructura procede de tablas y funciones simples. Pureline Lua está pensado para **Lua 5.4**.
 
@@ -28,7 +28,7 @@ end
 
 ### PL-LUA-002 — Una tabla de módulo por archivo {#pl-lua-002--one-module-table-per-file}
 
-Cada archivo construye una tabla local, la rellena con sus funciones públicas y la devuelve. Haz los `require` de las dependencias al principio para que sigan siendo visibles.
+Cada archivo construye una tabla local, la rellena con sus funciones públicas y la devuelve. Carga las dependencias al principio para que sigan siendo visibles.
 
 ```lua
 local json = require("json")
@@ -71,6 +71,17 @@ local function timeout_or_default(config)
     end
     return config.timeout
 end
+```
+
+Usa una comprobación explícita de `nil` para un booleano opcional para que un
+`false` explícito sobreviva al valor de respaldo.
+
+```text
+− Overrides false                          │ ✓ Pureline
+local visible = options.visible or true   │ local visible = options.visible
+                                          │ if visible == nil then
+                                          │     visible = true
+                                          │ end
 ```
 
 ### PL-LUA-005 — Los errores son valores {#pl-lua-005--errors-are-values}

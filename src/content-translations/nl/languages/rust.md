@@ -1,6 +1,6 @@
 # Rust-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -41,6 +41,18 @@ let Some(session) = sessions.get(&id) else {
 };
 
 session.start()
+```
+
+```text
+− Noisy                                       │ ✓ Pureline
+                                              │
+fn display_name(user: Option<&User>) -> &str { │ fn display_name(user: Option<&User>) -> &str {
+    match user {                              │     let Some(user) = user else {
+        Some(user) => user.name.as_str(),     │         return "Guest";
+        None => "Guest",                      │     };
+    }                                         │
+}                                             │     user.name.as_str()
+                                              │ }
 ```
 
 ### PL-RS-003 — Geef de voorkeur aan `Result`, `Option` en `?` {#pl-rs-003--prefer-result-option-and}

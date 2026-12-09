@@ -1,6 +1,6 @@
 # Stile del codice Swift
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -45,6 +45,18 @@ func open(_ request: Request) throws -> Session {
     guard let user = request.user else { throw SessionError.missingUser }
     return try Session.open(for: user)
 }
+```
+
+Preferisci `guard let` quando un valore mancante termina la funzione e il valore scartato
+appartiene al percorso di successo.
+
+```text
+− if let                              │ ✓ Pureline
+if let user = users[id] {             │ guard let user = users[id] else {
+    return user.name                  │     return "Guest"
+}                                     │ }
+                                      │
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Gli optional si scartano in sicurezza {#pl-sw-005--optionals-are-unwrapped-safely}

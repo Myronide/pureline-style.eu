@@ -1,6 +1,6 @@
 # Principes fondamentaux
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Le noyau de Pureline {#pureline-core}
 
@@ -30,3 +30,6 @@ Ces règles s'appliquent à tous les langages pris en charge, dans la mesure où
 | PL-CORE-020 | Optimiser les chemins critiques de façon délibérée, pas par accident |
 | PL-CORE-021 | Garder les packages et les dossiers sources assez petits pour être parcourus d'un coup d'œil |
 | PL-CORE-022 | Cohésion avant la taille : préférer une responsabilité cohérente à des limites de lignes arbitraires par classe |
+| PL-CORE-023 | Les formateurs canoniques du langage ont priorité sur les retours à la ligne manuels |
+| PL-CORE-024 | Tester le comportement observable sur les chemins normaux, invalides et d'échec |
+| PL-CORE-025 | Valider les entrées non fiables aux frontières du système et garder les secrets hors du code et des logs |

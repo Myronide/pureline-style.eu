@@ -1,6 +1,6 @@
 # JavaScript Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -117,3 +117,9 @@ Ein JavaScript-Feature-/Quellordner darf standardmäßig höchstens **10 produkt
 Barrel-Dateien wie `index.js`, Tests, generierte Dateien und reine Metadaten-Dateien zählen nicht.
 
 Überschreitet der Ordner das Limit, teile ihn nach Verantwortung auf und nicht nach willkürlicher Dateizahl.
+
+### PL-JS-008 — Tooling {#pl-js-008--tooling}
+
+- Formatiere mit Prettier oder Biome und setze die Formatierung in der CI durch; Pureline verlangt kein manuelles Layout, das der Formatter wieder rückgängig machen würde.
+- Linte in der CI mit ESLint oder Biome und richte die Regeln an `PL-JS-001`–`PL-JS-006` aus (Klammern, Semikolons, `prefer-const`, `no-var`).
+- Vermeide pauschale `// eslint-disable`-Kommentare; unterdrücke nur eine einzelne Regel mit einer kurzen Begründung.

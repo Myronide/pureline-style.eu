@@ -1,12 +1,14 @@
 # Performance
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Performance {#performance}
 
+### PL-PERF-001 — Hot Paths gezielt optimieren {#pl-perf-001--optimize-hot-paths-deliberately}
+
 Pureline stellt standardmäßig die Lesbarkeit an die erste Stelle, aber performancekritische Pfade sollen bewusst geschrieben werden.
 
-In Hot Paths gilt:
+Miss oder profiliere, bevor du Klarheit gegen Low-Level-Komplexität eintauschst. In Hot Paths gilt:
 
 - unnötige Allokationen vermeiden
 - wiederholte Reflection vermeiden

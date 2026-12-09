@@ -1,6 +1,6 @@
 # Stile del codice HTML
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) con questo profilo. HTML è la struttura di un documento. Pureline HTML usa **elementi semantici**, tiene la presentazione nel CSS e il comportamento in JavaScript. Pureline HTML ha come obiettivo i documenti **HTML Living Standard** e i template dei framework che li producono (Astro; i template JSX sono esclusi: vedi i profili dei framework).
 
@@ -27,6 +27,18 @@ Usa nomi di elementi e attributi in minuscolo, virgolette doppie per i valori de
 ### PL-HTML-004 — I moduli hanno etichette {#pl-html-004--forms-have-labels}
 
 Ogni input ha un `<label>` visibile associato tramite `for` e `id`, oppure che racchiude l'input. Il testo segnaposto non è un'etichetta. Raggruppa i controlli correlati con `<fieldset>` e `<legend>`.
+
+Preferisci un'etichetta che racchiude l'input quando il testo dell'etichetta e l'input appartengono insieme
+nel markup. Usa un'associazione esplicita tramite `for` e `id` quando devono restare
+separati.
+
+```text
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
+```
 
 ### PL-HTML-005 — Immagini e media hanno alternative testuali {#pl-html-005--images-and-media-have-text-alternatives}
 

@@ -1,6 +1,6 @@
 # Java Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Unikaj ogólnych wysypisk, takich jak `util/`, `manager/`, `misc/` czy `helper/`, chyba że pakiet ma rzeczywiste i wąskie przeznaczenie.
+
+Pakiet w Javie zawiera domyślnie co najwyżej **8 produkcyjnych typów najwyższego poziomu/plików źródłowych** (`PL-STRUCT-002`). Testy, generowane źródła, `package-info.java` i `module-info.java` nie są wliczane. Dziel wzdłuż rzeczywistych granic odpowiedzialności zamiast według dowolnej liczby plików.
 
 ### PL-JAVA-002 — Nazewnictwo {#pl-java-002--naming}
 
@@ -133,6 +135,19 @@ streams
 
 Nowoczesna składnia powinna redukować szum, a nie wprowadzać nowość dla samej nowości.
 
+Preferuj wzorzec `instanceof`, gdy guard sprawdza typ, a ścieżka sukcesu
+potrzebuje tej wartości już jako tego typu.
+
+```text
+− Separate cast                      │ ✓ Pureline
+if (!(value instanceof String)) {   │ if (!(value instanceof String text)) {
+    return "";                       │     return "";
+}                                    │ }
+                                     │
+String text = (String) value;        │ return text.trim();
+return text.trim();                  │
+```
+
 ### PL-JAVA-007 — Preferuj switch przy rzeczywistym rozgałęzianiu po stanie {#pl-java-007--prefer-switch-for-real-state-branching}
 
 Zalecane:
@@ -160,3 +175,9 @@ Strumienie są zalecane, gdy poprawiają czytelność. Użyj pętli, jeśli jest
 ### PL-JAVA-010 — Symetria cyklu życia {#pl-java-010--lifecycle-symmetry}
 
 Wszystko, co jest otwierane, rejestrowane, uruchamiane, alokowane lub subskrybowane, musi mieć równie jasną odpowiadającą ścieżkę zamknięcia, wyrejestrowania, zatrzymania, zwolnienia lub anulowania subskrypcji.
+
+### PL-JAVA-011 — Narzędzia {#pl-java-011--tooling}
+
+- Egzekwuj formatowanie automatycznie w CI za pomocą uzgodnionego formattera projektu (takiego jak Spotless z Palantir lub google-java-format). Pureline nie wymaga ręcznego formatowania, które formatter by cofnął.
+- Uruchamiaj w CI analizę statyczną (Checkstyle, SpotBugs lub Error Prone) i traktuj nowe ostrzeżenia świadomie zamiast uciszać je ogólnym `@SuppressWarnings`.
+- Testuj ścieżki normalne, nieprawidłowe i błędne za pomocą JUnit 5, skupiając testy na obserwowalnym zachowaniu.

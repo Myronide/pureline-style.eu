@@ -1,6 +1,6 @@
 # Angular Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules), das [JavaScript-Profil](javascript.md) und das [TypeScript-Profil](typescript.md) zusammen mit diesem Profil an. Das Angular-Profil zielt auf **Angular 17 oder neuer** mit TypeScript im Strict-Modus. Eine Komponente liest sich wie eine kleine Pipeline: Eingaben hinein, Guards im Template, abgeleitete Werte, Markup heraus.
 

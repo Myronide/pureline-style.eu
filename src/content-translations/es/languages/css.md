@@ -1,6 +1,6 @@
 # Estilo de código CSS
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) con este perfil, y el [perfil de HTML](html.md) para el marcado al que da estilo. CSS es declarativo: una regla indica cómo se ve un elemento, no cómo debe calcularlo el navegador. Pureline CSS usa el lenguaje moderno: propiedades personalizadas, capas de cascada, anidamiento, propiedades lógicas y container queries. Las utilidades de Tailwind CSS siguen los mismos principios cuando un proyecto las usa.
 
@@ -39,6 +39,20 @@ Declara el orden de las capas una sola vez: `@layer reset, base, components, uti
 ### PL-CSS-003 — Mantén baja la especificidad {#pl-css-003--keep-specificity-low}
 
 Aplica estilos con clases sencillas. No uses cadenas de elementos (`div section ul li a`) ni ids. Una especificidad que crece con el marcado encarece los cambios posteriores. Un selector con más de dos niveles de profundidad es un hallazgo de revisión.
+
+Prefiere una clase dedicada cuando el estilo del elemento deba aplicarse con
+independencia de su posición dentro del componente.
+
+```text
+− Descendant selector                  │ ✓ Pureline
+.card .title {                         │ .card-title {
+    font-weight: 600;                  │     font-weight: 600;
+}                                      │ }
+                                       │
+<div class="card">                     │ <div class="card">
+    <h2 class="title">Profil</h2>       │     <h2 class="card-title">Profil</h2>
+</div>                                 │ </div>
+```
 
 ### PL-CSS-004 — Sin `!important` fuera de las utilidades {#pl-css-004--no-important-outside-utilities}
 

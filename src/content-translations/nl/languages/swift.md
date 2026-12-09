@@ -1,6 +1,6 @@
 # Swift-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -45,6 +45,18 @@ func open(_ request: Request) throws -> Session {
     guard let user = request.user else { throw SessionError.missingUser }
     return try Session.open(for: user)
 }
+```
+
+Geef de voorkeur aan `guard let` wanneer een ontbrekende waarde de functie beëindigt en de
+uitgepakte waarde bij het succespad hoort.
+
+```text
+− if let                              │ ✓ Pureline
+if let user = users[id] {             │ guard let user = users[id] else {
+    return user.name                  │     return "Guest"
+}                                     │ }
+                                      │
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Optionals worden veilig uitgepakt {#pl-sw-005--optionals-are-unwrapped-safely}

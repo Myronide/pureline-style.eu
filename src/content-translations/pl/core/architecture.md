@@ -1,6 +1,6 @@
 # Abstrakcje, architektura i zależności
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Reguły dotyczące abstrakcji {#abstraction-rules}
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Architektura {#architecture}
+
+### PL-ARCH-002 — Jasny kierunek zależności {#pl-arch-002--clear-dependency-direction}
 
 Pureline preferuje jasny kierunek zależności.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Zależności {#dependencies}
+
+### PL-ARCH-003 — Jawne zależności {#pl-arch-003--explicit-dependencies}
 
 Zależności powinny być widoczne w konstruktorach, parametrach funkcji lub jawnym łączeniu modułów.
 

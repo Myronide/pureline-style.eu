@@ -1,12 +1,14 @@
 # Performance
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Performance {#performance}
 
+### PL-PERF-001 — Optimiser délibérément les chemins critiques {#pl-perf-001--optimize-hot-paths-deliberately}
+
 Pureline privilégie par défaut la lisibilité, mais les chemins sensibles à la performance doivent être écrits de façon délibérée.
 
-Dans les chemins critiques :
+Mesurez ou profilez avant de sacrifier la clarté au profit d'une complexité bas niveau. Dans les chemins critiques :
 
 - évitez les allocations inutiles
 - évitez la réflexion répétée

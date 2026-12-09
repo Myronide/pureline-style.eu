@@ -1,6 +1,6 @@
 # C# Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) mit diesem Profil an. C# ist eine verwaltete, klammerbasierte Sprache mit starker Compiler-Unterstützung. Pureline C# zielt auf **.NET 8** oder neuer.
 
@@ -35,8 +35,9 @@ auswählt. In diesem Beispiel kann `Name` nicht null sein.
 
 ```text
 − Separate null guard            │ ✓ Pureline
-if (user is null) {              │ return user?.Name ?? "Gast";
-    return "Gast";               │
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
 }                                │
                                  │
 return user.Name;                │

@@ -1,6 +1,6 @@
 # Python-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Python is gebaseerd op inspringing, dus de accoladeregels van het [JavaScript-profiel](javascript.md) gelden niet. Pureline Python volgt **PEP 8**, **PEP 484-typehints** en de formatter die het project gebruikt ([ruff](https://docs.astral.sh/ruff/) of black). [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -17,23 +17,18 @@ Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel to
 
 Valideer eerst, keer vroeg terug of gooi vroeg een uitzondering en houd het succespad op het basisinspringniveau.
 
-```python
-def open_session(request: Request) -> Session:
-    if not request.is_valid():
-        raise InvalidRequestError(request)
-
-    user = request.user
-    if user is None:
-        raise MissingUserError()
-
-    return Session.open(user)
+```text
+− Noisy                                      │ ✓ Pureline
+                                             │
+def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
+    if user is not None:                     │     if user is None or not user.active:
+        if user.active:                      │         return "Guest"
+            return user.name                 │
+                                             │     return user.name
+    return "Guest"                           │
 ```
 
 Een guard van één regel is toegestaan wanneer de body één enkele `return` of `raise` is. Gebruik geen bodies van één regel voor statements met neveneffecten.
-
-```python
-if user is None: raise MissingUserError()   # not Pureline: the body is hidden on the header line
-```
 
 ### PL-PY-003 — Typehints aan de grenzen {#pl-py-003--type-hints-at-boundaries}
 

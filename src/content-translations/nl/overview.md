@@ -1,6 +1,6 @@
-# Pureline-codestijl 1.7
+# Pureline-codestijl 1.8
 
-[Codestijlgids](README.md) · [Oorspronkelijke specificatie 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](README.md) · [Oorspronkelijke specificatie 1.8](../../PURELINE_SPECIFICATION_1.8.md) · [Changelog](../../CHANGELOG.md)
 
 ## Definitie {#definition}
 
@@ -37,9 +37,7 @@ De centrale principes van Pureline zijn:
 
 > **Lineaire stroom. Expliciete intentie. Minimale ruis. Kleine eenheden. Helder eigenaarschap. Samenhang boven omvang.**
 
-**Versie 1.7:** voegt het Python-profiel (`PL-PY-001` t/m `PL-PY-012`), het QML-profiel (`PL-QML-001` t/m `PL-QML-011`), het Astro-profiel (`PL-AS-001` t/m `PL-AS-009`), het HTML-profiel (`PL-HTML-001` t/m `PL-HTML-009`) en het CSS-profiel (`PL-CSS-001` t/m `PL-CSS-012`) toe. Versie 1.6 voegde het Novus-profiel (`PL-NV-001` t/m `PL-NV-013`) en het React-profiel (`PL-REACT-001` t/m `PL-REACT-014`) toe en breidt het Rust-profiel uit met `PL-RS-021` t/m `PL-RS-024` en een nauwkeurige testvrijstelling in `PL-RS-004`. Alle bestaande regel-ID's en het principe Samenhang boven omvang uit 1.4 blijven behouden. Versie 1.5 voegde het Rust-profiel (`PL-RS-001` t/m `PL-RS-020`) toe.
-
-**Versie 1.7 (aanvullende profielen):** versie 1.7 voegt ook de profielen C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) en Kotlin (`PL-KT-001`–`PL-KT-011`) toe, zonder bestaande regels te hernummeren.
+**Versie 1.8:** vervolledigt de kernregel-ID's (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`, `PL-CORE-023`–`PL-CORE-025`), voegt afzonderlijke kerngidsen toe voor foutafhandeling (`PL-ERR-*`), levenscyclus en concurrency (`PL-LIFE-*`), testen (`PL-TEST-*`) en beveiligingsgrenzen (`PL-SEC-*`), definieert ernstklassen en het taaloverstijgende onderdrukkingsformaat `pureline-ignore <RULE-ID>: <reason>`, en stelt `docs/code-style/` in als enige bron van waarheid voor de gegenereerde specificatie. Alle bestaande regel-ID's en het principe Samenhang boven omvang blijven behouden. Zie [CHANGELOG.md](../../CHANGELOG.md) voor eerdere versies.
 
 ---
 
@@ -67,4 +65,4 @@ Een tweede principe geldt voor elk taalprofiel:
 
 > **Pureline standaardiseert principes, geen syntaxis.**
 
-Een taal moet idiomatisch blijven. Pureline haalt onnodige ruis weg zonder de eigenschappen te ontnemen die Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald of Emvus in de eerste plaats effectief maken.
+Een taal moet idiomatisch blijven. Pureline haalt onnodige ruis weg zonder de eigenschappen te ontnemen die elke ondersteunde taal in de eerste plaats effectief maken.

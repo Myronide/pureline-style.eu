@@ -1,6 +1,6 @@
 # React-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript-profiel](javascript.md) en het [TypeScript-profiel](typescript.md) samen met dit profiel toe. Het React-profiel richt zich op **React 19 met TypeScript in strikte modus**, gebundeld met Vite en met routing via react-router. Componenten zijn functies. Pureline leest een component als een kleine pijplijn: props erin, guards, afgeleide waarden, markup eruit.
 
@@ -51,6 +51,17 @@ export function UserPanel({ query }: UserPanelProps) {
 ```
 
 Vermijd geneste ternaire expressies in JSX. Bereken de tak in een benoemde constante of geef hem terug vanuit een guard. Eén enkele ternaire expressie voor een eenvoudige keuze uit twee in JSX is toegestaan.
+
+```text
+− Conditional JSX                            │ ✓ Pureline
+function Profile({ user }: ProfileProps) {   │ function Profile({ user }: ProfileProps) {
+    return user === null                     │     if (user === null) {
+        ? <SignInPrompt />                   │         return <SignInPrompt />;
+        : <ProfileCard user={user} />;       │     }
+}                                            │
+                                             │     return <ProfileCard user={user} />;
+                                             │ }
+```
 
 ### PL-REACT-003 — Hooks zijn onvoorwaardelijk en staan op het hoogste niveau {#pl-react-003--hooks-are-unconditional-and-top-level}
 
@@ -148,3 +159,9 @@ Neveneffecten horen in event handlers en effecten ([PL-REACT-005](#pl-react-005-
 ### PL-REACT-014 — Routing is een grens {#pl-react-014--routing-is-a-boundary}
 
 Routes koppelen URL's aan schermen. Houd routedefinities op één plek. Een routecomponent haalt zijn data aan de grens op of ontvangt ze daar, en geeft gewone props door aan presentationele componenten. Presentationele componenten lezen de URL niet zelf.
+
+### PL-REACT-015 — Tooling {#pl-react-015--tooling}
+
+- Voer in CI `tsc --noEmit` uit in strikte modus, ESLint met `eslint-plugin-react-hooks` (of de gelijkwaardige regels van Biome) en opmaakcontroles met Prettier of Biome.
+- Behandel overtredingen van `rules-of-hooks` als buildfouten en houd waarschuwingen van `exhaustive-deps` bewust met een gedocumenteerde reden wanneer ze worden onderdrukt.
+- Test voor de gebruiker zichtbaar componentgedrag (laad-, fout-, lege en interactiepaden) in plaats van interne toestandsdetails.

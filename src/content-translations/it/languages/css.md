@@ -1,6 +1,6 @@
 # Stile del codice CSS
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) con questo profilo e il [profilo HTML](html.md) per il markup che stilizza. CSS è dichiarativo: una regola dice che aspetto ha un elemento, non come il browser debba calcolarlo. Pureline CSS usa il linguaggio moderno: proprietà personalizzate, cascade layer, nesting, proprietà logiche e container query. Le utility di Tailwind CSS seguono gli stessi principi quando un progetto le usa.
 
@@ -39,6 +39,20 @@ Dichiara una sola volta l'ordine dei layer: `@layer reset, base, components, uti
 ### PL-CSS-003 — Mantenere bassa la specificità {#pl-css-003--keep-specificity-low}
 
 Stilizza con singole classi. Non stilizzare con catene di elementi (`div section ul li a`) né con gli id. Una specificità che cresce insieme al markup rende costose le modifiche successive. Un selettore più profondo di due livelli è un rilievo di revisione.
+
+Preferisci una classe dedicata quando lo stile dell'elemento deve applicarsi indipendentemente
+dalla sua posizione nel componente.
+
+```text
+− Descendant selector                  │ ✓ Pureline
+.card .title {                         │ .card-title {
+    font-weight: 600;                  │     font-weight: 600;
+}                                      │ }
+                                       │
+<div class="card">                     │ <div class="card">
+    <h2 class="title">Profil</h2>       │     <h2 class="card-title">Profil</h2>
+</div>                                 │ </div>
+```
 
 ### PL-CSS-004 — Niente `!important` fuori dalle utility {#pl-css-004--no-important-outside-utilities}
 

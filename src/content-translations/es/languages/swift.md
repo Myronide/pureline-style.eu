@@ -1,6 +1,6 @@
 # Estilo de código Swift
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas propias del lenguaje y las excepciones explícitas del perfil tienen prioridad sobre las preferencias de sintaxis comunes a todos los lenguajes. La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -45,6 +45,18 @@ func open(_ request: Request) throws -> Session {
     guard let user = request.user else { throw SessionError.missingUser }
     return try Session.open(for: user)
 }
+```
+
+Prefiere `guard let` cuando un valor ausente termina la función y el valor
+desenvuelto pertenece al camino de éxito.
+
+```text
+− if let                              │ ✓ Pureline
+if let user = users[id] {             │ guard let user = users[id] else {
+    return user.name                  │     return "Guest"
+}                                     │ }
+                                      │
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Los opcionales se desenvuelven de forma segura {#pl-sw-005--optionals-are-unwrapped-safely}

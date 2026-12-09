@@ -1,6 +1,6 @@
 # Principi fondamentali
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Il nucleo di Pureline {#pureline-core}
 
@@ -30,3 +30,6 @@ Queste regole valgono per tutti i linguaggi supportati, dove il linguaggio le co
 | PL-CORE-020 | Ottimizzare i percorsi critici in modo deliberato, non per caso |
 | PL-CORE-021 | Mantenere pacchetti e cartelle sorgente abbastanza piccoli da essere scorsi a colpo d'occhio |
 | PL-CORE-022 | Coesione prima della dimensione: preferire un'unica responsabilità coerente ad arbitrari limiti di righe per classe |
+| PL-CORE-023 | I formatter canonici del linguaggio hanno la precedenza sull'a capo manuale delle righe |
+| PL-CORE-024 | Testare il comportamento osservabile sui percorsi normali, non validi e di errore |
+| PL-CORE-025 | Validare gli input non attendibili ai confini del sistema e tenere i segreti fuori da codice e log |

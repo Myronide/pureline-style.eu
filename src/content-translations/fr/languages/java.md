@@ -1,6 +1,6 @@
 # Style de code Java
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Les règles natives du langage et les exceptions explicites du profil ont priorité sur les préférences de syntaxe communes à tous les langages. [Cohésion avant la taille](../core/structure.md) s'applique partout.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Évitez les fourre-tout génériques tels que `util/`, `manager/`, `misc/` ou `helper/`, sauf si le package a un objectif réel et précis.
+
+Un package Java contient au maximum **8 types de premier niveau / fichiers sources de production** par défaut (`PL-STRUCT-002`). Les tests, les sources générées, `package-info.java` et `module-info.java` ne comptent pas. Découpez selon de véritables frontières de responsabilité plutôt que selon un nombre arbitraire de fichiers.
 
 ### PL-JAVA-002 — Nommage {#pl-java-002--naming}
 
@@ -133,6 +135,19 @@ streams
 
 La syntaxe moderne doit réduire le bruit, pas introduire de la nouveauté pour elle-même.
 
+Préférez un motif `instanceof` lorsqu'un guard vérifie un type et que le chemin de succès
+a besoin de la valeur sous ce type.
+
+```text
+− Separate cast                      │ ✓ Pureline
+if (!(value instanceof String)) {   │ if (!(value instanceof String text)) {
+    return "";                       │     return "";
+}                                    │ }
+                                     │
+String text = (String) value;        │ return text.trim();
+return text.trim();                  │
+```
+
 ### PL-JAVA-007 — Préférer switch pour les vraies branches d'état {#pl-java-007--prefer-switch-for-real-state-branching}
 
 Recommandé :
@@ -160,3 +175,9 @@ Les streams sont encouragés lorsqu'ils améliorent la lisibilité. Utilisez une
 ### PL-JAVA-010 — Symétrie du cycle de vie {#pl-java-010--lifecycle-symmetry}
 
 Tout ce qui est ouvert, enregistré, démarré, alloué ou souscrit doit avoir un chemin correspondant tout aussi clair pour fermer, désenregistrer, arrêter, libérer ou se désabonner.
+
+### PL-JAVA-011 — Outillage {#pl-java-011--tooling}
+
+- Imposez la mise en forme automatiquement en CI avec le formateur convenu par le projet (tel que Spotless avec Palantir ou google-java-format). Pureline n'exige pas de mise en forme manuelle que le formateur déferait.
+- Exécutez l'analyse statique (Checkstyle, SpotBugs ou Error Prone) en CI et traitez les nouveaux avertissements de façon intentionnelle plutôt que de les faire taire avec des `@SuppressWarnings` globaux.
+- Testez les chemins normaux, invalides et d'échec avec JUnit 5, en gardant les tests centrés sur le comportement observable.

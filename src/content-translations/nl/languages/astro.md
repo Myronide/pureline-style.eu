@@ -1,6 +1,6 @@
 # Astro-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe, en het [TypeScript-profiel](typescript.md) voor het frontmatterscript. Astro rendert HTML op de server of tijdens de build en levert alleen JavaScript mee waar dat nodig is. Pureline Astro houdt dat model zichtbaar: standaard statisch, interactief waar dat is gedeclareerd. Pureline is compatibel met Astro 5 en nieuwer.
 
@@ -48,6 +48,19 @@ Render HTML zonder JavaScript, tenzij de component op de gebruiker moet reageren
 - Gebruik voorwaarden met `&&` of een benoemde variabele voor één enkele tak; gebruik een guard in de frontmatter voor vroege uitgangen.
 - Gebruik maps over lijsten met een stabiele `key` wanneer de lijst interactief is.
 - Nest niet meer dan twee expressieniveaus in de markup. Verplaats het binnenste deel naar een component.
+
+Houd een korte opmaakexpressie in de template wanneer die eenmalig wordt gebruikt
+en op de plaats van gebruik duidelijk leest.
+
+```text
+Named frontmatter value                          │ ✓ Pureline
+---                                              │ ---
+const { title } = Astro.props;                   │ const { title } = Astro.props;
+const displayTitle = title.trim() || "Profile";  │ ---
+---                                              │
+                                                 │ <h1>{title.trim() || "Profile"}</h1>
+<h1>{displayTitle}</h1>                          │
+```
 
 ### PL-AS-005 — Stijlen hebben een eigen scope {#pl-as-005--styles-are-scoped}
 

@@ -1,6 +1,6 @@
 # Stile del codice Rust
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -41,6 +41,18 @@ let Some(session) = sessions.get(&id) else {
 };
 
 session.start()
+```
+
+```text
+− Noisy                                       │ ✓ Pureline
+                                              │
+fn display_name(user: Option<&User>) -> &str { │ fn display_name(user: Option<&User>) -> &str {
+    match user {                              │     let Some(user) = user else {
+        Some(user) => user.name.as_str(),     │         return "Guest";
+        None => "Guest",                      │     };
+    }                                         │
+}                                             │     user.name.as_str()
+                                              │ }
 ```
 
 ### PL-RS-003 — Preferire `Result`, `Option` e `?` {#pl-rs-003--prefer-result-option-and}

@@ -1,6 +1,6 @@
 # C# Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. C# to zarządzany język z nawiasami klamrowymi i silnym wsparciem kompilatora. Pureline C# dotyczy **.NET 8** lub nowszego.
 
@@ -28,6 +28,19 @@ public sealed class UserProfile
     public required string Name { get; init; }
     public string? Nickname { get; init; }
 }
+```
+
+Preferuj `?.` z `??`, gdy jedynym celem sprawdzenia null jest wybór
+wartości zapasowej. W tym przykładzie `Name` nie dopuszcza null.
+
+```text
+− Separate null guard            │ ✓ Pureline
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
+}                                │
+                                 │
+return user.Name;                │
 ```
 
 ### PL-CS-003 — Rekordy dla danych niezmiennych {#pl-cs-003--records-for-immutable-data}

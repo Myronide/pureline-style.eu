@@ -1,6 +1,6 @@
 # Estilo de código React
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules), el [perfil de JavaScript](javascript.md) y el [perfil de TypeScript](typescript.md) junto con este perfil. El perfil de React está pensado para **React 19 con TypeScript en modo estricto**, empaquetado con Vite y con enrutamiento mediante react-router. Los componentes son funciones. Pureline lee un componente como un pequeño pipeline: entran las props, después las guardas, los valores derivados y, por último, sale el marcado.
 
@@ -51,6 +51,17 @@ export function UserPanel({ query }: UserPanelProps) {
 ```
 
 Evita los ternarios anidados en JSX. Calcula la rama en una constante con nombre o devuélvela desde una guarda. Se permite un único ternario para una elección simple entre dos opciones dentro del JSX.
+
+```text
+− Conditional JSX                            │ ✓ Pureline
+function Profile({ user }: ProfileProps) {   │ function Profile({ user }: ProfileProps) {
+    return user === null                     │     if (user === null) {
+        ? <SignInPrompt />                   │         return <SignInPrompt />;
+        : <ProfileCard user={user} />;       │     }
+}                                            │
+                                             │     return <ProfileCard user={user} />;
+                                             │ }
+```
 
 ### PL-REACT-003 — Los hooks son incondicionales y de nivel superior {#pl-react-003--hooks-are-unconditional-and-top-level}
 
@@ -148,3 +159,9 @@ Los efectos secundarios pertenecen a los manejadores de eventos y a los efectos 
 ### PL-REACT-014 — El enrutamiento es un límite {#pl-react-014--routing-is-a-boundary}
 
 Las rutas asocian URL con pantallas. Mantén las definiciones de rutas en un único lugar. Un componente de ruta obtiene o recibe sus datos en el límite y pasa props simples a los componentes de presentación. Los componentes de presentación no leen la URL por sí mismos.
+
+### PL-REACT-015 — Herramientas {#pl-react-015--tooling}
+
+- Ejecuta `tsc --noEmit` en modo estricto, ESLint con `eslint-plugin-react-hooks` (o las reglas equivalentes de Biome) y las comprobaciones de formato de Prettier o Biome en la CI.
+- Trata las infracciones de `rules-of-hooks` como errores de compilación y mantén las advertencias de `exhaustive-deps` de forma intencionada con un motivo documentado cuando se supriman.
+- Prueba el comportamiento del componente visible para el usuario (rutas de carga, error, vacío e interacción) en lugar de detalles internos del estado.

@@ -1,6 +1,6 @@
 # Angular-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules), het [JavaScript-profiel](javascript.md) en het [TypeScript-profiel](typescript.md) samen met dit profiel toe. Het Angular-profiel richt zich op **Angular 17 of nieuwer** met TypeScript in strikte modus. Een component leest als een kleine pijplijn: inputs erin, guards in de template, afgeleide waarden, markup eruit.
 
@@ -38,6 +38,20 @@ export class CounterComponent {
         this.count.update((value) => value + 1);
     }
 }
+```
+
+Wanneer een templatewaarde is afgeleid van een signal, geef dan de voorkeur aan `computed()`
+boven een getter die de berekening bij elke toegang herhaalt.
+
+```text
+Getter                               │ ✓ Pureline
+get activeCount(): number {          │ readonly activeCount = computed(() =>
+    return this.users().filter(      │     this.users().filter(
+        (user) => user.active,       │         (user) => user.active,
+    ).length;                        │     ).length,
+}                                    │ );
+                                     │
+<span>{{ activeCount }}</span>       │ <span>{{ activeCount() }}</span>
 ```
 
 ### PL-NG-003 — Ingebouwde besturingsstroom met `track` {#pl-ng-003--built-in-control-flow-with-track}

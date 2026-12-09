@@ -1,6 +1,6 @@
 # Klassen, Module und Ordnerdichte
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Klassen und Module {#classes-and-modules}
 
@@ -55,16 +55,36 @@ Wird das Limit überschritten, teile das Paket oder den Ordner nach Verantwortun
 
 #### Standardlimits {#default-limits}
 
-| Sprache | Pureline-Standard |
+| Sprache / Profil | Pureline-Standard |
 |---|---|
 | Java | Höchstens 8 produktive Top-Level-Typen/Quelldateien pro Paket |
 | Emerald | Höchstens 8 produktive `.ems`-Quelldateien pro Quell-/Namespace-Ordner |
 | Emvus | Höchstens 8 produktive `.ev`-Quelldateien pro Paket/Quellordner |
+| Go | Höchstens 12 `.go`-Dateien pro Paketverzeichnis, ohne Tests und generierte Dateien |
 | JavaScript | Höchstens 10 produktive Quellmodule pro Feature-/Quellordner |
 | TypeScript | Höchstens 10 produktive Quellmodule pro Feature-/Quellordner |
-| Go | Höchstens 12 `.go`-Dateien pro Paketverzeichnis, ohne Tests und generierte Dateien |
+| React | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-/Komponentenordner |
+| Angular | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
+| Vue | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
+| Astro | Höchstens 10 Komponentendateien pro `src/components/`-Ordner |
+| CSS | Höchstens 10 Stylesheets pro Stylesheet-Ordner |
 | Crystal | Höchstens 10 produktive `.cr`-Dateien pro Quell-/Namespace-Ordner |
 | Rust | Höchstens 10 von Hand gepflegte produktive `.rs`-Dateien pro Feature-/Quellordner |
+| Novus | Höchstens 10 `.nv`- / `.nvh`-Dateien pro Paketordner |
+| Python | Höchstens 10 von Hand gepflegte Module pro Paket |
+| QML | Höchstens 10 QML-Komponentendateien pro Komponentenordner |
+| C# | Höchstens 10 von Hand gepflegte Quelldateien pro Namespace-Ordner |
+| GDScript | Höchstens 10 von Hand gepflegte Skriptdateien pro Ordner |
+| C | Höchstens 10 von Hand gepflegte `.c`- und `.h`-Dateien pro Feature-Ordner |
+| C++ | Höchstens 10 von Hand gepflegte `.hpp`- und `.cpp`-Dateien pro Quellordner |
+| Lua | Höchstens 10 von Hand gepflegte Lua-Module pro Ordner |
+| Dart | Höchstens 10 von Hand gepflegte Quelldateien pro Ordner unter `lib/` |
+| Flutter | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
+| V | Höchstens 10 von Hand gepflegte `.v`-Quelldateien pro Modulordner |
+| Swift | Höchstens 10 von Hand gepflegte `.swift`-Dateien pro Quellordner |
+| Kotlin | Höchstens 10 von Hand gepflegte `.kt`-Quelldateien pro Paketordner |
+
+HTML-Seiten folgen der Routen- oder Template-Struktur der Website statt einer Modulanzahl pro Ordner.
 
 Diese Dateien zählen nicht zum Limit:
 
@@ -128,9 +148,9 @@ Ein Projekt darf diese Schwellenwerte künftig über eine Pureline-Konfiguration
 
 ## Kohäsion vor Größe {#cohesion-over-size}
 
-### PL-STRUCT-003 — Kohäsion vor Größe (Zusammengehörigkeit vor Zeilenbegrenzung) {#pl-struct-003--cohesion-over-size-zusammengehörigkeit-vor-zeilenbegrenzung}
+### PL-STRUCT-003 — Kohäsion vor Größe {#pl-struct-003--cohesion-over-size}
 
-> **Kohäsion vor Größe — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Kohäsion vor Größe.**
 
 Die bevorzugte maximale Klassengröße ist ein **Richtwert, niemals eine harte Grenze**. Halte eng zusammengehörige Logik zusammen, wenn eine Aufteilung den Code schwerer lesbar, wartbar, testbar oder nachvollziehbar machen würde. Eine größere kohäsive Klasse ist mehreren künstlichen Klassen vorzuziehen, die durch unnötige Delegation verbunden sind.
 
@@ -158,4 +178,4 @@ Teile nach **echten Verantwortungsgrenzen** auf, nicht nach Zeilenzahl. Hinweise
 
 **Tooling-Regel:** Pureline Checker und IDE-Inspektionen dürfen einen informativen Größenhinweis mit einem Vorschlag zur Kohäsionsprüfung anzeigen, besonders ab 600 Zeilen. Sie dürfen die Zeilenzahl nicht als ausreichenden Beleg für einen Verstoß werten, nicht automatisch Klassen extrahieren und keine Unterdrückungen verlangen, nur um eine kohäsive Klasse intakt zu halten.
 
-Dieses Prinzip gilt für **alle Pureline-Sprachprofile**, darunter Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald und Emvus. Sprachspezifische Syntax und Idiome haben weiterhin Vorrang.
+Dieses Prinzip gilt für **alle Pureline-Sprachprofile**. Sprachspezifische Syntax und Idiome haben weiterhin Vorrang.

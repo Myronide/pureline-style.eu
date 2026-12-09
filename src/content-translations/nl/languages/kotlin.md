@@ -1,6 +1,6 @@
 # Kotlin-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -43,13 +43,18 @@ fun describe(state: ConnectionState): String = when (state) {
 
 ### PL-KT-004 — Null safety zonder !! {#pl-kt-004--null-safety-without}
 
-Gebruik `?.` voor optionele toegang en `?:` voor terugvalwaarden of vroege uitgangen. Gebruik `!!` nooit buiten tests; het verandert een null-controle in een crash tijdens runtime.
+Gebruik `?.` voor optionele toegang en `?:` voor terugvalwaarden. Geef de voorkeur aan een
+aparte null-guard wanneer een ontbrekende waarde een vroege return veroorzaakt. Gebruik nooit
+`!!` buiten tests.
 
-```kotlin
-fun greet(name: String?): String {
-    val safeName = name ?: return "Hello, guest"
-    return "Hello, $safeName"
-}
+```text
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Scope-functies alleen wanneer ze duidelijk lezen {#pl-kt-005--scope-functions-only-when-they-read-clearly}
@@ -84,8 +89,14 @@ Wijs ongeldige invoer eerst af en keer meteen terug, zodat het succespad zonder 
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

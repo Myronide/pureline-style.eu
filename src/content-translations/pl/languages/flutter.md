@@ -1,6 +1,6 @@
 # Flutter Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Profil Flutter dotyczy **Dart 3 z Flutter 3.x** i solidnej null safety. Pod spodem obowiązują reguły języka Dart: domyślnie `final` oraz typy sealed tam, gdzie modelują zamknięty zbiór stanów. Widżet jest funkcją swojej konfiguracji i stanu: konfiguracja na wejściu, guardy, wartości pochodne, drzewo widżetów na wyjściu.
 
@@ -74,6 +74,19 @@ Widget build(BuildContext context) {
 ```
 
 Unikaj zagnieżdżonych warunków w drzewach widżetów.
+
+Użyj kolekcyjnego `if`, gdy tylko jeden element potomny jest warunkowy, a reszta
+listy pozostaje wspólna.
+
+```text
+− Two child lists                            │ ✓ Pureline
+return Column(                               │ return Column(
+  children: showDetails                      │   children: [
+      ? [const TitleBar(), const Details()]  │     const TitleBar(),
+      : [const TitleBar()],                  │     if (showDetails) const Details(),
+);                                           │   ],
+                                             │ );
+```
 
 ### PL-FLUT-007 — Klucze tylko tam, gdzie liczy się tożsamość elementu listy {#pl-flut-007--keys-only-where-list-identity-matters}
 

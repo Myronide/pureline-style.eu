@@ -1,6 +1,6 @@
 # CSS-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe, en het [HTML-profiel](html.md) voor de markup die wordt gestyled. CSS is declaratief: een regel beschrijft hoe een element eruitziet, niet hoe de browser dat moet berekenen. Pureline CSS gebruikt de moderne taal: custom properties, cascade layers, nesting, logische eigenschappen en container queries. Utilities van Tailwind CSS volgen dezelfde principes wanneer een project ze gebruikt.
 
@@ -39,6 +39,20 @@ Declareer de volgorde van de layers eenmalig: `@layer reset, base, components, u
 ### PL-CSS-003 — Houd de specificiteit laag {#pl-css-003--keep-specificity-low}
 
 Style met enkele klassen. Style niet met elementketens (`div section ul li a`) of id's. Specificiteit die met de markup meegroeit, maakt latere wijzigingen duur. Een selector die dieper is dan twee niveaus is een bevinding bij review.
+
+Geef de voorkeur aan een eigen klasse wanneer de stijl van het element onafhankelijk
+van zijn positie in de component moet gelden.
+
+```text
+− Descendant selector                  │ ✓ Pureline
+.card .title {                         │ .card-title {
+    font-weight: 600;                  │     font-weight: 600;
+}                                      │ }
+                                       │
+<div class="card">                     │ <div class="card">
+    <h2 class="title">Profil</h2>       │     <h2 class="card-title">Profil</h2>
+</div>                                 │ </div>
+```
 
 ### PL-CSS-004 — Geen `!important` buiten utilities {#pl-css-004--no-important-outside-utilities}
 

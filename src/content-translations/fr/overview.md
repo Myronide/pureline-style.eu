@@ -1,6 +1,6 @@
-# Pureline Code Style 1.7
+# Pureline Code Style 1.8
 
-[Guide de style de code](README.md) · [Spécification originale 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](README.md) · [Spécification originale 1.8](../../PURELINE_SPECIFICATION_1.8.md) · [Journal des modifications](../../CHANGELOG.md)
 
 ## Définition {#definition}
 
@@ -37,9 +37,7 @@ Les principes centraux de Pureline sont :
 
 > **Flux linéaire. Intention explicite. Bruit minimal. Petites unités. Responsabilité claire. Cohésion avant la taille.**
 
-**Version 1.7 :** ajoute le profil Python (`PL-PY-001` à `PL-PY-012`), le profil QML (`PL-QML-001` à `PL-QML-011`), le profil Astro (`PL-AS-001` à `PL-AS-009`), le profil HTML (`PL-HTML-001` à `PL-HTML-009`) et le profil CSS (`PL-CSS-001` à `PL-CSS-012`). La version 1.6 avait ajouté le profil Novus (`PL-NV-001` à `PL-NV-013`) et le profil React (`PL-REACT-001` à `PL-REACT-014`), et étend le profil Rust avec `PL-RS-021` à `PL-RS-024` ainsi qu'une exemption précise pour les tests dans `PL-RS-004`. Tous les identifiants de règle existants et le principe de cohésion avant la taille introduit en 1.4 sont conservés. La version 1.5 avait ajouté le profil Rust (`PL-RS-001` à `PL-RS-020`).
-
-**Version 1.7 (profils supplémentaires) :** la version 1.7 ajoute également les profils C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) et Kotlin (`PL-KT-001`–`PL-KT-011`), sans renuméroter les règles existantes.
+**Version 1.8 :** complète les identifiants des règles fondamentales (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`, `PL-CORE-023`–`PL-CORE-025`), ajoute des guides fondamentaux dédiés à la gestion des erreurs (`PL-ERR-*`), au cycle de vie et à la concurrence (`PL-LIFE-*`), aux tests (`PL-TEST-*`) et aux frontières de sécurité (`PL-SEC-*`), définit les classes de sévérité et le format transversal de suppression `pureline-ignore <RULE-ID>: <reason>`, et établit `docs/code-style/` comme source unique de vérité pour la spécification générée. Tous les identifiants de règle existants et le principe de cohésion avant la taille sont conservés. Voir [CHANGELOG.md](../../CHANGELOG.md) pour les versions précédentes.
 
 ---
 
@@ -67,4 +65,4 @@ Un second principe gouverne chaque profil de langage :
 
 > **Pureline standardise des principes, pas la syntaxe.**
 
-Un langage doit rester idiomatique. Pureline supprime le bruit inutile sans retirer les fonctionnalités qui font l'efficacité de Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald ou Emvus.
+Un langage doit rester idiomatique. Pureline supprime le bruit inutile sans retirer les fonctionnalités qui font l'efficacité de chaque langage pris en charge.

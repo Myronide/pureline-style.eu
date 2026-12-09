@@ -1,6 +1,6 @@
 # Python Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Python opiera się na wcięciach, więc reguły dotyczące nawiasów klamrowych z [profilu JavaScript](javascript.md) nie mają zastosowania. Pureline Python stosuje **PEP 8**, **podpowiedzi typów z PEP 484** oraz formatter używany w projekcie ([ruff](https://docs.astral.sh/ruff/) lub black). [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -17,23 +17,18 @@ Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Pytho
 
 Waliduj najpierw, wracaj lub zgłaszaj wyjątek wcześnie i trzymaj główną ścieżkę na bazowym poziomie wcięcia.
 
-```python
-def open_session(request: Request) -> Session:
-    if not request.is_valid():
-        raise InvalidRequestError(request)
-
-    user = request.user
-    if user is None:
-        raise MissingUserError()
-
-    return Session.open(user)
+```text
+− Noisy                                      │ ✓ Pureline
+                                             │
+def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
+    if user is not None:                     │     if user is None or not user.active:
+        if user.active:                      │         return "Guest"
+            return user.name                 │
+                                             │     return user.name
+    return "Guest"                           │
 ```
 
 Jednoliniowy guard jest dozwolony, gdy ciało to pojedynczy `return` lub `raise`. Nie używaj ciał jednoliniowych dla instrukcji z efektami ubocznymi.
-
-```python
-if user is None: raise MissingUserError()   # not Pureline: the body is hidden on the header line
-```
 
 ### PL-PY-003 — Podpowiedzi typów na granicach {#pl-py-003--type-hints-at-boundaries}
 

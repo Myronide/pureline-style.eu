@@ -1,6 +1,6 @@
 # Style de code Lua
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Lua est petit et centré sur les tables : un fichier est un chunk qui construit une table de module, et la structure vient de simples tables et fonctions. Pureline Lua cible **Lua 5.4**.
 
@@ -71,6 +71,17 @@ local function timeout_or_default(config)
     end
     return config.timeout
 end
+```
+
+Utilisez une vérification explicite de `nil` pour un booléen facultatif afin qu'un `false`
+explicite survive à la valeur de repli.
+
+```text
+− Overrides false                          │ ✓ Pureline
+local visible = options.visible or true   │ local visible = options.visible
+                                          │ if visible == nil then
+                                          │     visible = true
+                                          │ end
 ```
 
 ### PL-LUA-005 — Les erreurs sont des valeurs {#pl-lua-005--errors-are-values}

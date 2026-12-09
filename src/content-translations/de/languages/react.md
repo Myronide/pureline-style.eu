@@ -1,6 +1,6 @@
 # React Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules), das [JavaScript-Profil](javascript.md) und das [TypeScript-Profil](typescript.md) zusammen mit diesem Profil an. Das React-Profil zielt auf **React 19 mit TypeScript im Strict-Modus**, gebündelt mit Vite und geroutet mit react-router. Komponenten sind Funktionen. Pureline liest eine Komponente als kleine Pipeline: Props hinein, Guards, abgeleitete Werte, Markup heraus.
 
@@ -159,3 +159,9 @@ Seiteneffekte gehören in Event-Handler und Effekte ([PL-REACT-005](#pl-react-00
 ### PL-REACT-014 — Routing ist eine Grenze {#pl-react-014--routing-is-a-boundary}
 
 Routen bilden URLs auf Screens ab. Halte Routendefinitionen an einer Stelle. Eine Routenkomponente holt oder erhält ihre Daten an der Grenze und reicht einfache Props an darstellende Komponenten weiter. Darstellende Komponenten lesen die URL nicht selbst.
+
+### PL-REACT-015 — Tooling {#pl-react-015--tooling}
+
+- Führe in der CI `tsc --noEmit` im Strict-Modus, ESLint mit `eslint-plugin-react-hooks` (oder die entsprechenden Biome-Regeln) sowie Formatierungsprüfungen mit Prettier oder Biome aus.
+- Behandle Verstöße gegen `rules-of-hooks` als Build-Fehler und halte Warnungen zu `exhaustive-deps` bei Unterdrückung bewusst und mit dokumentierter Begründung.
+- Teste für Nutzer sichtbares Komponentenverhalten (Lade-, Fehler-, Leer- und Interaktionspfade) statt interner Zustandsdetails.

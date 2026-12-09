@@ -1,6 +1,6 @@
 # Dart Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -48,6 +48,20 @@ final class Session {
 
 - Argumenty nazwane czynią miejsca wywołań jawnymi (PL-CORE-007).
 - Parametrów pozycyjnych używaj tylko w oczywistych pomocnikach z jedną wartością.
+
+Parametry nazwane odróżniają argumenty tego samego typu w miejscu wywołania.
+
+```text
+− Positional parameters                │ ✓ Pureline
+void resize(int width, int height) {   │ void resize({
+  // …                                 │   required int width,
+}                                      │   required int height,
+                                       │ }) {
+resize(1920, 1080);                    │   // …
+                                       │ }
+                                       │
+                                       │ resize(width: 1920, height: 1080);
+```
 
 ### PL-DART-004 — Kod asynchroniczny używa `Future` i `Stream` zgodnie z przeznaczeniem {#pl-dart-004--async-code-uses-future-and-stream-for-their-purpose}
 

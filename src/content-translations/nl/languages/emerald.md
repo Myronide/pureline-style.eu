@@ -1,6 +1,6 @@
 # Emerald-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -93,6 +93,16 @@ public data class Coordinate(Int x, Int y);
 ```
 
 De dataklassegeneratie van Emerald omvat een constructor, `equals`, `toString`, `copy` en `withX`-methoden, waar van toepassing. Ga er niet van uit dat functies van dataklassen die alleen in Emvus bestaan, zoals `copy` met benoemde argumenten, gegenereerde `hashCode` of destructuring uit Emvus, al onderdeel van Emerald zijn.
+
+Gebruik literals rechtstreeks wanneer de constructor en argumenten de waarde
+meteen duidelijk maken, zoals bij de oorsprong.
+
+```text
+Intermediate values                                 │ ✓ Pureline
+Int originX = 0;                                    │ Coordinate origin = Coordinate(0, 0);
+Int originY = 0;                                    │
+Coordinate origin = Coordinate(originX, originY);   │
+```
 
 ### PL-EMS-008 — Gebruik macro's alleen voor echte abstracties tijdens compilatie {#pl-ems-008--use-macros-only-for-genuine-compile-time-abstractions}
 

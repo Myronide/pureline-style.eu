@@ -1,8 +1,10 @@
 # Effetti collaterali e immutabilità
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Effetti collaterali {#side-effects}
+
+### PL-STATE-001 — Mantieni visibili gli effetti collaterali importanti {#pl-state-001--keep-important-side-effects-visible}
 
 Gli effetti collaterali importanti dovrebbero restare visibili.
 
@@ -30,10 +32,19 @@ Pureline non richiede di esporre ogni operazione interna. Richiede di evitare co
 
 ## Immutabilità {#immutability}
 
+### PL-STATE-002 — Preferisci valori immutabili per impostazione predefinita {#pl-state-002--prefer-immutable-values-by-default}
+
 Preferisci i valori immutabili per impostazione predefinita.
 
 La mutazione dovrebbe essere intenzionale, locale e facile da individuare.
 
-Esempi preferiti sono i record di Java, i dati readonly di TypeScript, `const` in JavaScript, i value object immutabili e lo stato locale mutabile di breve durata.
+Esempi preferiti sono i record di Java, i dati `readonly` di TypeScript, `const` in JavaScript, `let` (senza `mut`) in Rust, `val` in Kotlin, `@dataclass(frozen=True)` in Python e lo stato locale mutabile di breve durata.
+
+```ts
+interface SessionSummary {
+    readonly id: string;
+    readonly active: boolean;
+}
+```
 
 Evita lo stato mutabile condiviso, quando è praticabile.

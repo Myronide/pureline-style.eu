@@ -1,6 +1,6 @@
 # QML-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. QML is declaratief: een bestand beschrijft een objectboom, de properties en de bindings ervan. JavaScript binnen QML is bedoeld voor kleine expressies en handlers, en het [JavaScript-profiel](javascript.md) geldt voor elk blok daarin. Pureline QML richt zich op **Qt 6** met Qt Quick.
 
@@ -64,6 +64,24 @@ function submit() {
 ### PL-QML-006 — Houd expressies klein {#pl-qml-006--keep-expressions-small}
 
 Een binding bevat één expressie met hooguit één voorwaarde en een korte aanroep. Verplaats langere logica naar een benoemde functie of een backendobject in C++ / Python. Geneste ternaire expressies zijn geen Pureline.
+
+Houd een korte binding op de property die haar gebruikt. Benoem de voorwaarde
+wanneer meerdere besturingselementen haar delen.
+
+```text
+Named property                          │ ✓ Pureline
+Item {                                  │ Item {
+    id: root                            │     id: root
+                                        │
+    readonly property bool canSave:     │     Button {
+        form.valid && !form.saving      │         text: qsTr("Save")
+                                        │         enabled: form.valid
+    Button {                            │             && !form.saving
+        text: qsTr("Save")              │     }
+        enabled: root.canSave           │ }
+    }                                   │
+}                                       │
+```
 
 ### PL-QML-007 — De volgorde van properties groepeert het object {#pl-qml-007--property-order-groups-the-object}
 

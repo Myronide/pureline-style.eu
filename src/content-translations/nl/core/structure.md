@@ -1,6 +1,6 @@
 # Klassen, modules en mapdichtheid
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Klassen en modules {#classes-and-modules}
 
@@ -55,16 +55,36 @@ Wanneer de limiet wordt overschreden, splits het package of de map dan op verant
 
 #### Standaardlimieten {#default-limits}
 
-| Taal | Pureline-standaard |
+| Taal / Profiel | Pureline-standaard |
 |---|---|
 | Java | Maximaal 8 top-level typen/bronbestanden voor productie per package |
 | Emerald | Maximaal 8 `.ems`-bronbestanden voor productie per bron-/namespacemap |
 | Emvus | Maximaal 8 `.ev`-bronbestanden voor productie per package/bronmap |
+| Go | Maximaal 12 `.go`-bestanden per packagemap, exclusief tests en gegenereerde bestanden |
 | JavaScript | Maximaal 10 bronmodules voor productie per feature-/bronmap |
 | TypeScript | Maximaal 10 bronmodules voor productie per feature-/bronmap |
-| Go | Maximaal 12 `.go`-bestanden per packagemap, exclusief tests en gegenereerde bestanden |
+| React | Maximaal 10 handmatig onderhouden bronbestanden per feature-/componentmap |
+| Angular | Maximaal 10 handmatig onderhouden bronbestanden per featuremap |
+| Vue | Maximaal 10 handmatig onderhouden bronbestanden per featuremap |
+| Astro | Maximaal 10 componentbestanden per `src/components/`-map |
+| CSS | Maximaal 10 stylesheets per stylesheetmap |
 | Crystal | Maximaal 10 `.cr`-bestanden voor productie per bron-/namespacemap |
-| Rust | Maximaal 10 handmatig onderhouden `.rs`-bestanden voor productie per feature-/bronmap |
+| Rust | Maximaal 10 handmatig onderhouden `.rs`-bronbestanden voor productie per feature-/bronmap |
+| Novus | Maximaal 10 `.nv`- / `.nvh`-bestanden per packagemap |
+| Python | Maximaal 10 handmatig onderhouden modules per package |
+| QML | Maximaal 10 QML-componentbestanden per componentmap |
+| C# | Maximaal 10 handmatig onderhouden bronbestanden per namespacemap |
+| GDScript | Maximaal 10 handmatig onderhouden scriptbestanden per map |
+| C | Maximaal 10 handmatig onderhouden `.c`- en `.h`-bestanden per featuremap |
+| C++ | Maximaal 10 handmatig onderhouden `.hpp`- en `.cpp`-bestanden per bronmap |
+| Lua | Maximaal 10 handmatig onderhouden Lua-modules per map |
+| Dart | Maximaal 10 handmatig onderhouden bronbestanden per map onder `lib/` |
+| Flutter | Maximaal 10 handmatig onderhouden bronbestanden per featuremap |
+| V | Maximaal 10 handmatig onderhouden `.v`-bronbestanden per modulemap |
+| Swift | Maximaal 10 handmatig onderhouden `.swift`-bestanden per bronmap |
+| Kotlin | Maximaal 10 handmatig onderhouden `.kt`-bronbestanden per packagemap |
+
+HTML-pagina's volgen de route- of sjabloonindeling van de site in plaats van een limiet per map.
 
 Deze bestanden tellen niet mee voor de limiet:
 
@@ -128,9 +148,9 @@ Een project mag deze drempelwaarden overschrijven via een toekomstig Pureline-co
 
 ## Samenhang boven omvang {#cohesion-over-size}
 
-### PL-STRUCT-003 — Samenhang boven omvang (Zusammengehörigkeit vor Zeilenbegrenzung) {#pl-struct-003--cohesion-over-size-zusammengehörigkeit-vor-zeilenbegrenzung}
+### PL-STRUCT-003 — Samenhang boven omvang {#pl-struct-003--cohesion-over-size}
 
-> **Samenhang boven omvang — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Samenhang boven omvang.**
 
 De aanbevolen maximale klassegrootte is **een richtlijn, nooit een harde limiet**. Houd sterk samenhangende logica bij elkaar wanneer splitsen de code moeilijker zou maken om te lezen, te onderhouden, te testen of te doorgronden. Een grotere samenhangende klasse verdient de voorkeur boven meerdere kunstmatige klassen die door onnodige delegatie met elkaar verbonden zijn.
 
@@ -158,4 +178,4 @@ Splits op **echte verantwoordelijkheidsgrenzen**, niet op aantal regels. Indicat
 
 **Toolingregel:** Pureline Checker en IDE-inspecties mogen een informatieve melding over grootte tonen met een suggestie voor een samenhangreview, met name boven 600 regels. Ze mogen het aantal regels niet als voldoende bewijs van een overtreding beschouwen, niet automatisch klassen extraheren en niet eisen dat er onderdrukkingen worden toegevoegd alleen om een samenhangende klasse intact te houden.
 
-Dit principe geldt voor **alle Pureline-taalprofielen**, waaronder Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald en Emvus. Taalspecifieke syntaxis en idioom blijven voorrang houden.
+Dit principe geldt voor **alle Pureline-taalprofielen**. Taalspecifieke syntaxis en idioom blijven voorrang houden.

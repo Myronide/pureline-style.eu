@@ -1,6 +1,6 @@
 # Kotlin Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -48,13 +48,13 @@ einen separaten Null-Guard, wenn ein fehlender Wert zur frühen Rückgabe führt
 Verwende `!!` nur in Tests.
 
 ```text
-− Elvis with early return              │ ✓ Pureline
-val user = users[id] ?: return "Gast"  │ val user = users[id]
-                                       │ if (user == null) {
-return user.name                       │     return "Gast"
-                                       │ }
-                                       │
-                                       │ return user.name
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Scope-Funktionen nur, wenn sie klar lesbar sind {#pl-kt-005--scope-functions-only-when-they-read-clearly}
@@ -89,8 +89,14 @@ Weise ungültige Eingaben zuerst ab und kehre sofort zurück, damit der Erfolgsp
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

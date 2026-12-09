@@ -1,6 +1,6 @@
 # Flutter-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Het Flutter-profiel richt zich op **Dart 3 met Flutter 3.x** en sound null safety. De taalregels van Dart gelden eronder: standaard `final`, en sealed types waar ze een gesloten verzameling toestanden modelleren. Een widget is een functie van zijn configuratie en toestand: configuratie erin, guards, afgeleide waarden, widgetboom eruit.
 
@@ -74,6 +74,19 @@ Widget build(BuildContext context) {
 ```
 
 Vermijd geneste voorwaarden in widgetbomen.
+
+Gebruik een collection `if` wanneer slechts één kind voorwaardelijk is en de rest van
+de lijst gedeeld wordt.
+
+```text
+− Two child lists                            │ ✓ Pureline
+return Column(                               │ return Column(
+  children: showDetails                      │   children: [
+      ? [const TitleBar(), const Details()]  │     const TitleBar(),
+      : [const TitleBar()],                  │     if (showDetails) const Details(),
+);                                           │   ],
+                                             │ );
+```
 
 ### PL-FLUT-007 — Keys alleen waar de identiteit in lijsten ertoe doet {#pl-flut-007--keys-only-where-list-identity-matters}
 

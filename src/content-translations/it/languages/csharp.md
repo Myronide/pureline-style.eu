@@ -1,6 +1,6 @@
 # Stile del codice C#
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) con questo profilo. C# è un linguaggio gestito, basato su parentesi graffe, con un forte supporto del compilatore. Pureline C# ha come obiettivo **.NET 8** o successivo.
 
@@ -28,6 +28,19 @@ public sealed class UserProfile
     public required string Name { get; init; }
     public string? Nickname { get; init; }
 }
+```
+
+Preferisci `?.` con `??` quando l'unico scopo del controllo su null è scegliere
+un fallback. In questo esempio, `Name` non è nullable.
+
+```text
+− Separate null guard            │ ✓ Pureline
+if (user is null)                │ return user?.Name ?? "Guest";
+{                                │
+    return "Guest";              │
+}                                │
+                                 │
+return user.Name;                │
 ```
 
 ### PL-CS-003 — Record per i dati immutabili {#pl-cs-003--records-for-immutable-data}

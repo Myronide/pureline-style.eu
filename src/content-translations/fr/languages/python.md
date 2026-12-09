@@ -1,6 +1,6 @@
 # Style de code Python
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Python est fondé sur l'indentation ; les règles d'accolades du [profil JavaScript](javascript.md) ne s'appliquent donc pas. Pureline Python suit **PEP 8**, les **annotations de types PEP 484** et le formateur utilisé par le projet ([ruff](https://docs.astral.sh/ruff/) ou black). [Cohésion avant la taille](../core/structure.md) s'applique partout.
 
@@ -17,23 +17,18 @@ Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce pro
 
 Validez d'abord, retournez ou levez une exception tôt, et gardez le chemin nominal à l'indentation de base.
 
-```python
-def open_session(request: Request) -> Session:
-    if not request.is_valid():
-        raise InvalidRequestError(request)
-
-    user = request.user
-    if user is None:
-        raise MissingUserError()
-
-    return Session.open(user)
+```text
+− Noisy                                      │ ✓ Pureline
+                                             │
+def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
+    if user is not None:                     │     if user is None or not user.active:
+        if user.active:                      │         return "Guest"
+            return user.name                 │
+                                             │     return user.name
+    return "Guest"                           │
 ```
 
 Un guard sur une ligne est permis lorsque le corps est un simple `return` ou `raise`. N'utilisez pas de corps sur une ligne pour des instructions ayant des effets de bord.
-
-```python
-if user is None: raise MissingUserError()   # not Pureline: the body is hidden on the header line
-```
 
 ### PL-PY-003 — Annotations de types aux frontières {#pl-py-003--type-hints-at-boundaries}
 

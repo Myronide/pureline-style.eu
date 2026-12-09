@@ -1,6 +1,6 @@
 # Estilo de código Dart
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas propias del lenguaje y las excepciones explícitas del perfil tienen prioridad sobre las preferencias de sintaxis comunes a todos los lenguajes. La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -48,6 +48,20 @@ final class Session {
 
 - Los argumentos con nombre hacen explícitos los puntos de llamada (PL-CORE-007).
 - Usa parámetros posicionales solo para auxiliares evidentes de un único valor.
+
+Los parámetros con nombre distinguen en el punto de llamada los argumentos del mismo tipo.
+
+```text
+− Positional parameters                │ ✓ Pureline
+void resize(int width, int height) {   │ void resize({
+  // …                                 │   required int width,
+}                                      │   required int height,
+                                       │ }) {
+resize(1920, 1080);                    │   // …
+                                       │ }
+                                       │
+                                       │ resize(width: 1920, height: 1080);
+```
 
 ### PL-DART-004 — El código asíncrono usa `Future` y `Stream` según su propósito {#pl-dart-004--async-code-uses-future-and-stream-for-their-purpose}
 

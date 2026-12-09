@@ -1,6 +1,6 @@
 # Classi, moduli e densità delle cartelle
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Classi e moduli {#classes-and-modules}
 
@@ -55,16 +55,36 @@ Quando il limite viene superato, dividi il pacchetto o la cartella per responsab
 
 #### Limiti predefiniti {#default-limits}
 
-| Linguaggio | Valore predefinito di Pureline |
+| Linguaggio / Profilo | Valore predefinito di Pureline |
 |---|---|
 | Java | Massimo 8 tipi di primo livello / file sorgente di produzione per pacchetto |
 | Emerald | Massimo 8 file sorgente `.ems` di produzione per cartella sorgente/namespace |
 | Emvus | Massimo 8 file sorgente `.ev` di produzione per pacchetto/cartella sorgente |
+| Go | Massimo 12 file `.go` non di test e non generati per directory di pacchetto |
 | JavaScript | Massimo 10 moduli sorgente di produzione per funzionalità/cartella sorgente |
 | TypeScript | Massimo 10 moduli sorgente di produzione per funzionalità/cartella sorgente |
-| Go | Massimo 12 file `.go` non di test e non generati per directory di pacchetto |
+| React | Massimo 10 file sorgente mantenuti a mano per cartella di funzionalità/componente |
+| Angular | Massimo 10 file sorgente mantenuti a mano per cartella di funzionalità |
+| Vue | Massimo 10 file sorgente mantenuti a mano per cartella di funzionalità |
+| Astro | Massimo 10 file di componenti per cartella `src/components/` |
+| CSS | Massimo 10 fogli di stile per cartella di fogli di stile |
 | Crystal | Massimo 10 file `.cr` di produzione per cartella sorgente/namespace |
 | Rust | Massimo 10 file `.rs` di produzione mantenuti a mano per funzionalità/cartella sorgente |
+| Novus | Massimo 10 file `.nv` / `.nvh` per cartella di pacchetto |
+| Python | Massimo 10 moduli mantenuti a mano per pacchetto |
+| QML | Massimo 10 file di componenti QML per cartella di componenti |
+| C# | Massimo 10 file sorgente mantenuti a mano per cartella di namespace |
+| GDScript | Massimo 10 file di script mantenuti a mano per cartella |
+| C | Massimo 10 file `.c` e `.h` mantenuti a mano per cartella di funzionalità |
+| C++ | Massimo 10 file `.hpp` e `.cpp` mantenuti a mano per cartella sorgente |
+| Lua | Massimo 10 moduli Lua mantenuti a mano per cartella |
+| Dart | Massimo 10 file sorgente mantenuti a mano per cartella sotto `lib/` |
+| Flutter | Massimo 10 file sorgente mantenuti a mano per cartella di funzionalità |
+| V | Massimo 10 file sorgente `.v` mantenuti a mano per cartella di modulo |
+| Swift | Massimo 10 file `.swift` mantenuti a mano per cartella sorgente |
+| Kotlin | Massimo 10 file `.kt` mantenuti a mano per cartella di pacchetto |
+
+Le pagine HTML seguono la struttura delle rotte o dei template del sito piuttosto che un conteggio di moduli per cartella.
 
 Questi file non contano ai fini del limite:
 
@@ -128,9 +148,9 @@ Un progetto potrà modificare queste soglie tramite un futuro file di configuraz
 
 ## Coesione prima della dimensione {#cohesion-over-size}
 
-### PL-STRUCT-003 — Coesione prima della dimensione (Zusammengehörigkeit vor Zeilenbegrenzung) {#pl-struct-003--cohesion-over-size-zusammengehörigkeit-vor-zeilenbegrenzung}
+### PL-STRUCT-003 — Coesione prima della dimensione {#pl-struct-003--cohesion-over-size}
 
-> **Coesione prima della dimensione — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Coesione prima della dimensione.**
 
 La dimensione massima preferita per una classe è **un'indicazione, mai un limite rigido**. Tieni insieme la logica fortemente correlata quando dividerla renderebbe il codice più difficile da leggere, mantenere, testare o comprendere. Una classe più grande ma coesa è preferibile a più classi artificiali collegate da una delega superflua.
 
@@ -158,4 +178,4 @@ Dividi in base ai **reali confini di responsabilità**, non al numero di righe. 
 
 **Regola per gli strumenti:** Pureline Checker e le ispezioni degli IDE possono mostrare un avviso informativo sulla dimensione con un suggerimento di revisione della coesione, in particolare oltre le 600 righe. Non devono considerare il numero di righe una prova sufficiente di violazione, estrarre classi automaticamente o richiedere soppressioni solo per mantenere intatta una classe coesa.
 
-Questo principio si applica a **tutti i profili di linguaggio di Pureline**, inclusi Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald ed Emvus. La sintassi e gli idiomi specifici del linguaggio continuano ad avere la precedenza.
+Questo principio si applica a **tutti i profili di linguaggio di Pureline**. La sintassi e gli idiomi specifici del linguaggio continuano ad avere la precedenza.

@@ -1,6 +1,6 @@
 # TypeScript Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -145,3 +145,9 @@ session/state/
 session/transport/
 session/storage/
 ```
+
+### PL-TS-008 — Tooling {#pl-ts-008--tooling}
+
+- Führe in der CI `tsc --noEmit` mit aktiviertem `strict: true` für neue und aktiv gepflegte Projekte aus.
+- Kombiniere die Typprüfung mit `typescript-eslint` (oder Biome) und Prettier (oder Biome) für die Formatierung.
+- Verwende niemals `@ts-ignore` ohne Erklärung; korrigiere bevorzugt den Typ oder verwende, wenn wirklich unvermeidbar, `@ts-expect-error` mit einer konkreten Begründung.

@@ -1,8 +1,8 @@
 # Profils de langage
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
-Choisissez votre profil de langage dans l'[index du guide](../README.md#language-specific-rules). TypeScript hérite de JavaScript en plus du noyau commun. Gardez les profils Emerald et Emvus séparés.
+Choisissez votre profil de langage dans l'[index du guide](../README.md#language-specific-rules). TypeScript hérite de JavaScript ainsi que du noyau commun ; React, Angular et Vue reposent sur TypeScript et JavaScript ; Flutter repose sur Dart. Gardez les profils Emerald et Emvus séparés.
 
 ## Profils de langage {#language-profiles}
 
@@ -10,35 +10,73 @@ Choisissez votre profil de langage dans l'[index du guide](../README.md#language
 Pureline Core
 │
 ├── Pureline Java
-│   ├── Records
+│   ├── Records and modern Java
 │   ├── I-prefixed interfaces
-│   ├── Modern Java
 │   ├── Explicit null handling
-│   └── Virtual Threads
+│   ├── Virtual Threads and lifecycle symmetry
+│   └── Formatter and static analysis in CI
 │
 ├── Pureline JavaScript
 │   ├── const-first
-│   ├── semicolons
-│   ├── braces
-│   └── async/await
+│   ├── semicolons and braces
+│   ├── async/await
+│   └── Prettier / Biome and ESLint in CI
 │
-├── Pureline TypeScript
-│   ├── strong typing
-│   ├── inference
+├── Pureline TypeScript (on JavaScript)
+│   ├── strong typing at boundaries
+│   ├── deliberate inference
 │   ├── unknown > any
-│   └── unions/types
+│   ├── unions and interfaces
+│   └── strict tsc and linting in CI
+│
+├── Pureline React (on JavaScript + TypeScript)
+│   ├── components as named functions
+│   ├── guards before markup
+│   ├── hooks, derived state, effects
+│   ├── pure render, typed props
+│   └── React Hooks lint and strict type checks
+│
+├── Pureline Angular (on JavaScript + TypeScript)
+│   ├── standalone components and OnPush
+│   ├── signals for local and derived state
+│   ├── typed reactive forms
+│   └── ng lint and strict templates
+│
+├── Pureline Vue (on JavaScript + TypeScript)
+│   ├── <script setup lang="ts">
+│   ├── typed props and emits
+│   ├── computed over watch, focused composables
+│   └── Pinia for shared state, vue-tsc in CI
+│
+├── Pureline Astro
+│   ├── typed linear frontmatter
+│   ├── static by default, explicit islands
+│   ├── scoped styles and content collections
+│   └── astro check in CI
+│
+├── Pureline HTML
+│   ├── semantic elements and heading order
+│   ├── form labels and media alt text
+│   ├── complete document head, behaviour out of markup
+│   └── HTML validation in CI
+│
+├── Pureline CSS
+│   ├── design tokens and cascade layers
+│   ├── low specificity, no !important outside utilities
+│   ├── logical properties and reduced motion
+│   └── stylelint in CI
 │
 ├── Pureline Go
-│   ├── idiomatic error guards
-│   ├── small interfaces
-│   ├── defer
-│   └── explicit goroutine lifecycle
+│   ├── idiomatic error guards and %w wrapping
+│   ├── small consumer-side interfaces
+│   ├── defer and explicit goroutine ownership
+│   └── gofmt, go vet, and golangci-lint
 │
 ├── Pureline Crystal
 │   ├── idiomatic postfix guards
 │   ├── explicit blocks for complex flow
-│   ├── nil guards
-│   └── type inference
+│   ├── nil guards and type inference
+│   └── crystal tool format and Ameba
 │
 ├── Pureline Rust
 │   ├── Result / Option / ? and let-else guards
@@ -46,51 +84,83 @@ Pureline Core
 │   ├── exhaustive match and enums
 │   ├── error types by crate role
 │   ├── central lints, rustfmt / clippy
-│   └── explicit async task lifecycles
+│   ├── cancellation-safe async lifecycles
+│   └── test placement
 │
-├── Pureline React (on JavaScript + TypeScript)
-│   ├── components as named functions
-│   ├── guards before markup
-│   ├── hooks, derived state, effects
-│   └── pure render, typed props
+├── Pureline Python
+│   ├── PEP 8 naming and guard clauses
+│   ├── type hints at boundaries, specific exceptions
+│   ├── dataclasses and context managers
+│   ├── structured async TaskGroup
+│   └── ruff and strict type checking
 │
 ├── Pureline C#
-│   └── PL-CS rules
-│
-├── Pureline Angular
-│   └── PL-NG rules
-│
-├── Pureline Vue
-│   └── PL-VUE rules
-│
-├── Pureline GDScript
-│   └── PL-GD rules
+│   ├── .NET naming and nullable reference types
+│   ├── records and using declarations
+│   ├── async all the way with CancellationToken
+│   └── dotnet format and Roslyn analyzers
 │
 ├── Pureline C
-│   └── PL-C rules
+│   ├── guard clauses and checked error codes
+│   ├── explicit heap ownership and single cleanup exit
+│   ├── const correctness and static linkage
+│   └── clang-format, clang-tidy, -Wall -Wextra -Werror
 │
 ├── Pureline C++
-│   └── PL-CPP rules
-│
-├── Pureline Lua
-│   └── PL-LUA rules
-│
-├── Pureline Dart
-│   └── PL-DART rules
-│
-├── Pureline Flutter
-│   └── PL-FLUT rules
-│
-├── Pureline V
-│   └── PL-V rules
-│
-├── Pureline Swift
-│   └── PL-SW rules
+│   ├── RAII and unique ownership
+│   ├── const by default and range-based for
+│   ├── std::expected and clean header split
+│   └── clang-format, clang-tidy, -Wall -Wextra -Werror
 │
 ├── Pureline Kotlin
-│   └── PL-KT rules
+│   ├── val over var, data classes, sealed types
+│   ├── null safety without !!
+│   ├── named arguments and narrow extensions
+│   └── ktlint and detekt
 │
-├── Pureline Novus (.nv / .nvh)
+├── Pureline Swift
+│   ├── let over var and explicit access control
+│   ├── guard let and safe optional unwrapping
+│   ├── value types by default, exhaustive switch
+│   └── swift-format and SwiftLint
+│
+├── Pureline Dart
+│   ├── final and const by default
+│   ├── sound null safety without !
+│   ├── named required parameters and sealed types
+│   └── dart format and dart analyze
+│
+├── Pureline Flutter (on Dart)
+│   ├── small pure build methods
+│   ├── const widget classes over helper methods
+│   ├── one state management approach, mounted checks
+│   └── flutter analyze and widget tests
+│
+├── Pureline QML
+│   ├── Qt 6 components, one root object per file
+│   ├── required properties and declarative bindings
+│   ├── Theme tokens and layouts
+│   └── qmllint
+│
+├── Pureline Lua
+│   ├── local by default and module tables
+│   ├── explicit nil checks and guard clauses
+│   ├── shallow tables and clear error returns
+│   └── StyLua and luacheck
+│
+├── Pureline GDScript
+│   ├── static typing everywhere
+│   ├── @export, @onready, and typed signals
+│   ├── shallow scene paths and small node scripts
+│   └── gdformat and gdlint
+│
+├── Pureline V
+│   ├── immutable by default
+│   ├── Result / Option types with or {} guards
+│   ├── explicit struct initialization
+│   └── v fmt and v vet
+│
+├── Pureline Novus (.nv / .nvh / .nvmd)
 │   ├── final / var / explicit types
 │   ├── construct() and object literals
 │   ├── packages and narrow imports

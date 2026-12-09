@@ -1,6 +1,6 @@
 # Estilo de código Flutter
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. El perfil de Flutter está pensado para **Dart 3 con Flutter 3.x** y null safety sólida. Por debajo se aplican las reglas del lenguaje Dart: `final` por defecto, y tipos sellados cuando modelan un conjunto cerrado de estados. Un widget es una función de su configuración y su estado: entra la configuración, después las guardas y los valores derivados, y sale el árbol de widgets.
 
@@ -74,6 +74,19 @@ Widget build(BuildContext context) {
 ```
 
 Evita los condicionales anidados en los árboles de widgets.
+
+Usa un `if` de colección cuando solo un hijo sea condicional y el resto de
+la lista se comparta.
+
+```text
+− Two child lists                            │ ✓ Pureline
+return Column(                               │ return Column(
+  children: showDetails                      │   children: [
+      ? [const TitleBar(), const Details()]  │     const TitleBar(),
+      : [const TitleBar()],                  │     if (showDetails) const Details(),
+);                                           │   ],
+                                             │ );
+```
 
 ### PL-FLUT-007 — Keys solo donde importa la identidad de la lista {#pl-flut-007--keys-only-where-list-identity-matters}
 

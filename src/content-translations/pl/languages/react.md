@@ -1,6 +1,6 @@
 # React Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules), [profil JavaScript](javascript.md) i [profil TypeScript](typescript.md) razem z tym profilem. Profil React dotyczy **Reacta 19 z TypeScriptem w trybie strict**, budowanego przez Vite i obsługiwanego routingiem react-router. Komponenty są funkcjami. Pureline czyta komponent jak mały potok: propsy na wejściu, guardy, wartości pochodne, markup na wyjściu.
 
@@ -51,6 +51,17 @@ export function UserPanel({ query }: UserPanelProps) {
 ```
 
 Unikaj zagnieżdżonych operatorów trójargumentowych w JSX. Oblicz gałąź do nazwanej stałej lub zwróć ją z guarda. Pojedynczy operator trójargumentowy do prostego wyboru z dwóch opcji wewnątrz JSX jest dozwolony.
+
+```text
+− Conditional JSX                            │ ✓ Pureline
+function Profile({ user }: ProfileProps) {   │ function Profile({ user }: ProfileProps) {
+    return user === null                     │     if (user === null) {
+        ? <SignInPrompt />                   │         return <SignInPrompt />;
+        : <ProfileCard user={user} />;       │     }
+}                                            │
+                                             │     return <ProfileCard user={user} />;
+                                             │ }
+```
 
 ### PL-REACT-003 — Hooki są bezwarunkowe i na najwyższym poziomie {#pl-react-003--hooks-are-unconditional-and-top-level}
 
@@ -148,3 +159,9 @@ Efekty uboczne należą do handlerów zdarzeń i efektów ([PL-REACT-005](#pl-re
 ### PL-REACT-014 — Routing jest granicą {#pl-react-014--routing-is-a-boundary}
 
 Trasy mapują adresy URL na ekrany. Definicje tras trzymaj w jednym miejscu. Komponent trasy pobiera lub otrzymuje swoje dane na granicy i przekazuje zwykłe propsy w dół do komponentów prezentacyjnych. Komponenty prezentacyjne same nie odczytują adresu URL.
+
+### PL-REACT-015 — Narzędzia {#pl-react-015--tooling}
+
+- W CI uruchamiaj `tsc --noEmit` w trybie strict, ESLint z `eslint-plugin-react-hooks` (lub równoważne reguły Biome) oraz sprawdzanie formatowania Prettier lub Biome.
+- Traktuj naruszenia `rules-of-hooks` jako błędy budowania, a ostrzeżenia `exhaustive-deps` obsługuj świadomie z udokumentowanym powodem przy wyciszaniu.
+- Testuj widoczne dla użytkownika zachowanie komponentu (ścieżki ładowania, błędu, stanu pustego i interakcji), a nie wewnętrzne szczegóły stanu.

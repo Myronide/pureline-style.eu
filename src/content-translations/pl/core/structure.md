@@ -1,6 +1,6 @@
 # Klasy, moduły i gęstość folderów
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Klasy i moduły {#classes-and-modules}
 
@@ -55,16 +55,36 @@ Gdy limit zostanie przekroczony, podziel pakiet lub folder według odpowiedzialn
 
 #### Domyślne limity {#default-limits}
 
-| Język | Domyślna wartość Pureline |
+| Język / Profil | Domyślna wartość Pureline |
 |---|---|
 | Java | Maksymalnie 8 produkcyjnych typów najwyższego poziomu/plików źródłowych na pakiet |
 | Emerald | Maksymalnie 8 produkcyjnych plików źródłowych `.ems` na folder źródłowy/przestrzeni nazw |
 | Emvus | Maksymalnie 8 produkcyjnych plików źródłowych `.ev` na pakiet/folder źródłowy |
+| Go | Maksymalnie 12 plików `.go` niebędących testami ani kodem generowanym na katalog pakietu |
 | JavaScript | Maksymalnie 10 produkcyjnych modułów źródłowych na folder funkcji/źródłowy |
 | TypeScript | Maksymalnie 10 produkcyjnych modułów źródłowych na folder funkcji/źródłowy |
-| Go | Maksymalnie 12 plików `.go` niebędących testami ani kodem generowanym na katalog pakietu |
+| React | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder funkcji/komponentów |
+| Angular | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder funkcji |
+| Vue | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder funkcji |
+| Astro | Maksymalnie 10 plików komponentów na folder `src/components/` |
+| CSS | Maksymalnie 10 arkuszy stylów na folder arkuszy stylów |
 | Crystal | Maksymalnie 10 produkcyjnych plików `.cr` na folder źródłowy/przestrzeni nazw |
 | Rust | Maksymalnie 10 ręcznie utrzymywanych produkcyjnych plików `.rs` na folder funkcji/źródłowy |
+| Novus | Maksymalnie 10 plików `.nv` / `.nvh` na folder pakietu |
+| Python | Maksymalnie 10 ręcznie utrzymywanych modułów na pakiet |
+| QML | Maksymalnie 10 plików komponentów QML na folder komponentów |
+| C# | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder przestrzeni nazw |
+| GDScript | Maksymalnie 10 ręcznie utrzymywanych plików skryptów na folder |
+| C | Maksymalnie 10 ręcznie utrzymywanych plików `.c` i `.h` na folder funkcji |
+| C++ | Maksymalnie 10 ręcznie utrzymywanych plików `.hpp` i `.cpp` na folder źródłowy |
+| Lua | Maksymalnie 10 ręcznie utrzymywanych modułów Lua na folder |
+| Dart | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder w `lib/` |
+| Flutter | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych na folder funkcji |
+| V | Maksymalnie 10 ręcznie utrzymywanych plików źródłowych `.v` na folder modułu |
+| Swift | Maksymalnie 10 ręcznie utrzymywanych plików `.swift` na folder źródłowy |
+| Kotlin | Maksymalnie 10 ręcznie utrzymywanych plików `.kt` na folder pakietu |
+
+Strony HTML podlegają strukturze tras lub szablonów witryny, a nie limitowi liczby modułów na folder.
 
 Do limitu nie wliczają się:
 
@@ -128,9 +148,9 @@ Projekt może zmienić te progi za pomocą przyszłego pliku konfiguracyjnego Pu
 
 ## Spójność ponad rozmiar {#cohesion-over-size}
 
-### PL-STRUCT-003 — Spójność ponad rozmiar (Zusammengehörigkeit vor Zeilenbegrenzung) {#pl-struct-003--cohesion-over-size-zusammengehörigkeit-vor-zeilenbegrenzung}
+### PL-STRUCT-003 — Spójność ponad rozmiar {#pl-struct-003--cohesion-over-size}
 
-> **Spójność ponad rozmiar — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Spójność ponad rozmiar.**
 
 Preferowany maksymalny rozmiar klasy to **wskazówka, nigdy twardy limit**. Silnie powiązaną logikę trzymaj razem, jeśli jej podział utrudniłby czytanie, utrzymanie, testowanie lub rozumowanie o kodzie. Większa, spójna klasa jest lepsza niż kilka sztucznych klas połączonych zbędną delegacją.
 
@@ -158,4 +178,4 @@ Dziel według **rzeczywistych granic odpowiedzialności**, a nie według liczby 
 
 **Reguła dla narzędzi:** Pureline Checker i inspekcje IDE mogą wyświetlać informacyjną uwagę o rozmiarze wraz z sugestią przeglądu spójności, zwłaszcza powyżej 600 linii. Nie mogą traktować liczby linii jako wystarczającego dowodu naruszenia, automatycznie wydzielać klas ani wymuszać supresji tylko po to, by zachować spójną klasę w całości.
 
-Ta zasada dotyczy **wszystkich profili języków Pureline**, w tym Javy, JavaScript, TypeScript, Go, Crystal, Rust, Emerald i Emvus. Składnia i idiomy właściwe danemu językowi nadal mają pierwszeństwo.
+Ta zasada dotyczy **wszystkich profili języków Pureline**. Składnia i idiomy właściwe danemu językowi nadal mają pierwszeństwo.

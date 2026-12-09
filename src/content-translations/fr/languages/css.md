@@ -1,6 +1,6 @@
 # Style de code CSS
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil, ainsi que le [profil HTML](html.md) pour le balisage qu'il stylise. CSS est déclaratif : une règle énonce l'apparence d'un élément, pas la façon dont le navigateur doit la calculer. Pureline CSS utilise le langage moderne : propriétés personnalisées, couches de cascade, imbrication, propriétés logiques et container queries. Les utilitaires Tailwind CSS suivent les mêmes principes lorsqu'un projet les utilise.
 
@@ -39,6 +39,20 @@ Déclarez l'ordre des couches une seule fois : `@layer reset, base, components, 
 ### PL-CSS-003 — Garder une faible spécificité {#pl-css-003--keep-specificity-low}
 
 Stylez avec des classes simples. Ne stylez pas avec des chaînes d'éléments (`div section ul li a`) ni avec des ids. Une spécificité qui croît avec le balisage rend les modifications ultérieures coûteuses. Un sélecteur de plus de deux niveaux de profondeur est un constat de revue.
+
+Préférez une classe dédiée lorsque le style de l'élément doit s'appliquer indépendamment
+de sa position dans le composant.
+
+```text
+− Descendant selector                  │ ✓ Pureline
+.card .title {                         │ .card-title {
+    font-weight: 600;                  │     font-weight: 600;
+}                                      │ }
+                                       │
+<div class="card">                     │ <div class="card">
+    <h2 class="title">Profil</h2>       │     <h2 class="card-title">Profil</h2>
+</div>                                 │ </div>
+```
 
 ### PL-CSS-004 — Pas de `!important` hors des utilitaires {#pl-css-004--no-important-outside-utilities}
 

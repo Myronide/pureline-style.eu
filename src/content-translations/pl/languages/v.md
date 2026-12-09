@@ -1,6 +1,6 @@
 # V Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -41,6 +41,18 @@ fn show_user() {
 	user := load_user(42) or { return }
 	println(user.name)
 }
+```
+
+W funkcji zwracającej wynik preferuj `!` do propagacji niezmienionego
+błędu. Użyj bloku `or`, gdy ścieżka błędu wymaga dodatkowej obsługi.
+
+```text
+Explicit propagation                  │ ✓ Pureline
+config := load_config(path) or {      │ config := load_config(path)!
+    return err                        │ start(config)
+}                                     │
+                                      │
+start(config)                         │
 ```
 
 ### PL-V-004 — Dla brakujących wartości używaj typów opcji {#pl-v-004--use-option-types-for-absent-values}

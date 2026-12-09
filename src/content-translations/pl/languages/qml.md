@@ -1,6 +1,6 @@
 # QML Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. QML jest deklaratywny: plik opisuje drzewo obiektów, ich właściwości i powiązania. JavaScript w QML służy do małych wyrażeń i handlerów, a [profil JavaScript](javascript.md) obowiązuje dla każdego zawartego w nim bloku. Pureline QML dotyczy **Qt 6** z Qt Quick.
 
@@ -64,6 +64,24 @@ function submit() {
 ### PL-QML-006 — Utrzymuj wyrażenia małe {#pl-qml-006--keep-expressions-small}
 
 Powiązanie zawiera jedno wyrażenie z co najwyżej jednym warunkiem i krótkim wywołaniem. Dłuższą logikę przenieś do nazwanej funkcji lub obiektu backendu w C++ / Pythonie. Zagnieżdżone operatory trójargumentowe nie są Pureline.
+
+Zostaw krótkie powiązanie przy właściwości, która go używa. Nazwij warunek,
+gdy współdzieli go wiele kontrolek.
+
+```text
+Named property                          │ ✓ Pureline
+Item {                                  │ Item {
+    id: root                            │     id: root
+                                        │
+    readonly property bool canSave:     │     Button {
+        form.valid && !form.saving      │         text: qsTr("Save")
+                                        │         enabled: form.valid
+    Button {                            │             && !form.saving
+        text: qsTr("Save")              │     }
+        enabled: root.canSave           │ }
+    }                                   │
+}                                       │
+```
 
 ### PL-QML-007 — Kolejność właściwości grupuje obiekt {#pl-qml-007--property-order-groups-the-object}
 

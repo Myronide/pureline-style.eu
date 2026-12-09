@@ -1,6 +1,6 @@
-# Tooling und stabile Regel-IDs
+# Tooling, Schweregrade und stabile Regel-IDs
 
-[Code-Style-Leitfaden](README.md) · [Originalspezifikation 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](README.md) · [Originalspezifikation 1.8](../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Tooling-Modell {#tooling-model}
 
@@ -33,10 +33,56 @@ Remove the else block and continue with the happy path.
 
 So bleiben Website, CLI, Formatter, Linter und IDE-Integrationen konsistent.
 
-**Novus-Tooling:** Der Novus-Language-Server meldet bereits `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` und `PL-NAME-001` unter der Quelle `pureline`, sobald `novus.pureline.enabled` gesetzt ist. `.nvmd`-Seiten werden über die `.nvh` geprüft, die aus ihnen erzeugt wird, und der Generator meldet Fehler in der jeweiligen `.nvmd`-Zeile. Die Schwellenwerte (30/50 Zeilen pro Methode, 200 Zeilen pro Datei, 10 Dateien pro Ordner) sind Standardwerte, die Projekte anpassen dürfen; die Ausnahme `// pureline:allow-else <reason>` muss eine Begründung enthalten.
+## Regelschweregrad und Durchsetzung {#rule-severity-and-enforcement}
+
+Pureline-Regeln fallen in drei Schweregradklassen, damit das Tooling echte Fehler strikt durchsetzt und Designhinweise pragmatisch bleiben:
+
+| Klasse | Bedeutung | Verhalten im Tooling | Beispiele |
+|---|---|---|---|
+| `required` | Klare Regel zu Korrektheit, Sicherheit oder Basisstil | Lässt CI- / Build-Prüfungen fehlschlagen | `PL-JS-003` (kein `var`), `PL-PY-004` (kein nacktes `except`), `PL-ERR-003` (kein stilles Verwerfen von Fehlern), `PL-SEC-002` (keine fest codierten Geheimnisse) |
+| `recommended` | Standardkonvention von Pureline | Warnt oder schlägt fehl, sofern nicht mit dokumentierter Begründung unterdrückt | `PL-CF-002` (`else` vermeiden), `PL-STRUCT-002` (Standardlimits für Ordnerdichte), `PL-TS-001` (`any` vermeiden) |
+| `heuristic` | Review-Signal für Design und Kohäsion | Nur informativer Hinweis; **niemals** ein harter Verstoß oder automatisches Refactoring | `PL-STRUCT-003` (Kohäsion vor Größe), `PL-FN-001` (Zeilenbereiche für Funktionen) |
+
+Jede Regel wird über den leichtgewichtigsten verlässlichen Mechanismus der jeweiligen Sprache durchgesetzt:
+
+- `formatter`: kanonischer Sprach-Formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `typechecker`: Compiler oder statischer Typchecker (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
+- `linter`: Linter aus dem Ökosystem (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `ast-check`: sprachbewusste AST-Prüfung durch Pureline
+- `review`: menschliches oder KI-gestütztes Code-Review
+
+## Sprachübergreifender Unterdrückungsstandard {#cross-language-suppression-standard}
+
+Wenn eine Ausnahme von einer `recommended`- oder `required`-Regel wirklich gerechtfertigt ist, unterdrücke nur diese konkrete Regel-ID im engstmöglichen Bereich und gib immer eine kurze Begründung an:
+
+```text
+pureline-ignore <RULE-ID>: <mandatory reason>
+```
+
+Beispiele für verschiedene Kommentarsyntaxen:
+
+```ts
+// pureline-ignore PL-CF-002: symmetric state transition branch
+```
+
+```python
+# pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
+```
+
+```lua
+-- pureline-ignore PL-LUA-003: external C host provides this global handle
+```
+
+```css
+/* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
+```
+
+Unterdrückungen ohne Regel-ID oder ohne Begründung sind ungültig. Pauschale dateiweite Unterdrückungen sollten im Review abgelehnt werden. Aus Gründen der Abwärtskompatibilität unterstützt Novus weiterhin `// pureline:allow-else <reason>` neben `pureline-ignore`.
+
+## Sprachspezifische Tooling-Hinweise {#language-specific-tooling-notes}
+
+**Novus-Tooling:** Der Novus-Language-Server meldet `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` und `PL-NAME-001` unter der Quelle `pureline`, sobald `novus.pureline.enabled` gesetzt ist. `.nvmd`-Seiten werden über die `.nvh` geprüft, die aus ihnen erzeugt wird, und der Generator meldet Fehler in der jeweiligen `.nvmd`-Zeile. Die Schwellenwerte (30/50 Zeilen pro Methode, 200 Zeilen pro Datei, 10 Dateien pro Ordner) sind Standardwerte, die Projekte anpassen dürfen; die Ausnahme `// pureline:allow-else <reason>` muss eine Begründung enthalten.
 
 **Tooling-Anforderung für Emerald und Emvus:** Verwende getrennte Grammatiken für `.ems` und `.ev`. Der Checker muss echte Syntax und aufgelöste AST-Konstrukte von textuellen Doppelgängern unterscheiden; makrogenerierte Deklarationen, inferierte Tupel-/Listenformen, optionale Klammern bei Methodendeklarationen und optionale Emvus-Semikolons erfordern sprachbewusste Verarbeitung. Bestehende und neu hinzugefügte Profil-IDs müssen in allen Werkzeugen konsistente Diagnosen erzeugen.
 
-**Versionierung:** Rust-Regeln verwenden stabile `PL-RS-*`-IDs; Regeln für Novus, React, Python, QML, Astro, HTML, CSS, Emerald und Emvus verwenden die IDs `PL-NV-*`, `PL-REACT-*`, `PL-PY-*`, `PL-QML-*`, `PL-AS-*`, `PL-HTML-*`, `PL-CSS-*`, `PL-EMS-*` und `PL-EV-*`. Die etablierten IDs `PL-CORE-*`, `PL-CF-*`, `PL-JAVA-*`, `PL-JS-*`, `PL-TS-*`, `PL-GO-*` und `PL-CR-*` werden nicht neu nummeriert. Version 1.4 ergänzte `PL-CORE-022` und `PL-STRUCT-003`; Version 1.5 ergänzte `PL-RS-001`–`PL-RS-020`; Version 1.6 ergänzte `PL-NV-001`–`PL-NV-013`, `PL-REACT-001`–`PL-REACT-014` und `PL-RS-021`–`PL-RS-024`; Version 1.7 ergänzt `PL-PY-001`–`PL-PY-012`, `PL-QML-001`–`PL-QML-011`, `PL-AS-001`–`PL-AS-009`, `PL-HTML-001`–`PL-HTML-009` und `PL-CSS-001`–`PL-CSS-012`, ohne bestehende Regeln neu zu nummerieren.
-
-**Sprachen in Version 1.7:** Version 1.7 ergänzt außerdem die Profile für C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) und Kotlin (`PL-KT-001`–`PL-KT-011`), ohne bestehende Regeln neu zu nummerieren.
+**Versionierung:** Bestehende Regel-IDs werden niemals neu nummeriert. Siehe [CHANGELOG.md](../../CHANGELOG.md) für die vollständige Versionshistorie von 1.4 bis 1.8.

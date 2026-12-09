@@ -1,6 +1,6 @@
 # Java Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Vermeide generische Sammelbecken wie `util/`, `manager/`, `misc/` oder `helper/`, es sei denn, das Paket hat einen echten und eng gefassten Zweck.
+
+Ein Java-Paket enthält standardmäßig höchstens **8 produktive Top-Level-Typen/Quelldateien** (`PL-STRUCT-002`). Tests, generierte Quellen, `package-info.java` und `module-info.java` zählen nicht. Teile entlang echter Verantwortungsgrenzen auf statt nach willkürlicher Dateizahl.
 
 ### PL-JAVA-002 — Benennung {#pl-java-002--naming}
 
@@ -173,3 +175,9 @@ Streams werden empfohlen, wenn sie die Lesbarkeit verbessern. Verwende eine Schl
 ### PL-JAVA-010 — Symmetrischer Lebenszyklus {#pl-java-010--lifecycle-symmetry}
 
 Alles, was geöffnet, registriert, gestartet, allokiert oder abonniert wird, braucht einen ebenso klaren Gegenpfad zum Schließen, Abmelden, Stoppen, Freigeben oder Kündigen des Abonnements.
+
+### PL-JAVA-011 — Tooling {#pl-java-011--tooling}
+
+- Setze die Formatierung in der CI automatisch mit dem im Projekt vereinbarten Formatter durch (etwa Spotless mit Palantir oder google-java-format). Pureline verlangt keine manuelle Formatierung, die der Formatter wieder rückgängig machen würde.
+- Führe in der CI statische Analyse aus (Checkstyle, SpotBugs oder Error Prone) und behandle neue Warnungen bewusst, statt sie mit pauschalem `@SuppressWarnings` stummzuschalten.
+- Teste normale, ungültige und fehlerhafte Pfade mit JUnit 5 und halte Tests auf beobachtbares Verhalten ausgerichtet.

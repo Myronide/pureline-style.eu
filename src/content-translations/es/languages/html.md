@@ -1,6 +1,6 @@
 # Estilo de código HTML
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) con este perfil. HTML es la estructura de un documento. Pureline HTML usa **elementos semánticos**, deja la presentación en CSS y el comportamiento en JavaScript. Pureline HTML está pensado para documentos del **HTML Living Standard** y para las plantillas de framework que los producen (Astro; quedan excluidas las plantillas JSX: consulta los perfiles de los frameworks).
 
@@ -27,6 +27,18 @@ Usa nombres de elementos y de atributos en minúsculas, comillas dobles para los
 ### PL-HTML-004 — Los formularios tienen etiquetas {#pl-html-004--forms-have-labels}
 
 Cada campo de entrada tiene un `<label>` visible asociado mediante `for` e `id`, o que envuelve al campo. El texto de un placeholder no es una etiqueta. Agrupa los controles relacionados con `<fieldset>` y `<legend>`.
+
+Prefiere una etiqueta envolvente cuando el texto de la etiqueta y el campo
+vayan juntos en el marcado. Usa una asociación explícita con `for` e `id`
+cuando deban estar separados.
+
+```text
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
+```
 
 ### PL-HTML-005 — Las imágenes y los medios tienen alternativas textuales {#pl-html-005--images-and-media-have-text-alternatives}
 

@@ -1,6 +1,6 @@
 # Estilo de código GDScript
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) con este perfil. GDScript 4 es un lenguaje de scripting tipado que se asocia a los nodos de las escenas. Lee primero los [principios básicos](../core/principles.md); las reglas siguientes los aplican a los nodos, las señales y las escenas.
 
@@ -16,6 +16,14 @@ var target_position: Vector2 = Vector2.ZERO
 
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
+```
+
+Prefiere `:=` para variables locales cuando el inicializador deja claro el tipo estático.
+
+```text
+Explicit annotation                 │ ✓ Pureline
+var speed: float = 240.0            │ var speed := 240.0
+var direction: Vector2 = Vector2.UP │ var direction := Vector2.UP
 ```
 
 ### PL-GD-002 — Exporta los valores pensados para diseñadores {#pl-gd-002--export-designer-facing-values}

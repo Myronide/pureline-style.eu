@@ -1,6 +1,6 @@
 # Stile del codice Angular
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules), il [profilo JavaScript](javascript.md) e il [profilo TypeScript](typescript.md) insieme a questo profilo. Il profilo Angular ha come obiettivo **Angular 17 o successivo** con TypeScript in modalità strict. Un componente si legge come una piccola pipeline: input in ingresso, guardie nel template, valori derivati, markup in uscita.
 
@@ -38,6 +38,20 @@ export class CounterComponent {
         this.count.update((value) => value + 1);
     }
 }
+```
+
+Quando un valore nel template deriva da un signal, preferisci `computed()` a
+un getter che ripete il calcolo a ogni accesso.
+
+```text
+Getter                               │ ✓ Pureline
+get activeCount(): number {          │ readonly activeCount = computed(() =>
+    return this.users().filter(      │     this.users().filter(
+        (user) => user.active,       │         (user) => user.active,
+    ).length;                        │     ).length,
+}                                    │ );
+                                     │
+<span>{{ activeCount }}</span>       │ <span>{{ activeCount() }}</span>
 ```
 
 ### PL-NG-003 — Controllo di flusso integrato con `track` {#pl-ng-003--built-in-control-flow-with-track}

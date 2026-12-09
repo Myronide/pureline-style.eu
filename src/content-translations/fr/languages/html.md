@@ -1,6 +1,6 @@
 # Style de code HTML
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. HTML est la structure d'un document. Pureline HTML utilise des **éléments sémantiques**, garde la présentation dans le CSS et le comportement dans le JavaScript. Pureline HTML cible les documents conformes au **HTML Living Standard** et les templates de framework qui les produisent (Astro ; les templates JSX sont exclus : voir les profils de frameworks).
 
@@ -27,6 +27,18 @@ Utilisez des noms d'éléments et d'attributs en minuscules, des guillemets doub
 ### PL-HTML-004 — Les formulaires ont des étiquettes {#pl-html-004--forms-have-labels}
 
 Chaque champ a un `<label>` visible, associé par `for` et `id`, ou qui enveloppe le champ. Le texte indicatif (placeholder) n'est pas une étiquette. Regroupez les contrôles liés avec `<fieldset>` et `<legend>`.
+
+Préférez une étiquette englobante lorsque le texte de l'étiquette et le champ vont
+ensemble dans le balisage. Utilisez une association explicite par `for` et `id` lorsqu'ils doivent
+être séparés.
+
+```text
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
+```
 
 ### PL-HTML-005 — Les images et les médias ont des alternatives textuelles {#pl-html-005--images-and-media-have-text-alternatives}
 

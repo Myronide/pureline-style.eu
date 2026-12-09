@@ -1,6 +1,6 @@
 # TypeScript Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -26,11 +26,24 @@ function load(value: UserId): User {
 }
 ```
 
-Dla naprawdę nieznanych danych używaj `unknown`:
+Dla niezaufanych danych wejściowych używaj `unknown`. Preferuj nazwany type guard, gdy
+walidacja opisuje pojęcie domenowe, takie jak poprawny port.
 
-```ts
-function parse(input: unknown): Config {
-}
+```text
+A · Inline validation                        │ ✓ Pureline · Named type guard
+function readPort(input: unknown): number {  │ function readPort(input: unknown): number {
+    if (typeof input !== "number"            │     if (!isPort(input)) {
+        || !Number.isInteger(input)          │         throw new InvalidPortError();
+        || input < 1 || input > 65535) {     │     }
+        throw new InvalidPortError();        │
+    }                                        │     return input;
+                                             │ }
+    return input;                            │
+}                                            │ function isPort(value: unknown): value is number {
+                                             │     return typeof value === "number"
+                                             │         && Number.isInteger(value)
+                                             │         && value >= 1 && value <= 65535;
+                                             │ }
 ```
 
 ### PL-TS-002 — Używaj typów świadomie {#pl-ts-002--use-types-deliberately}
@@ -132,3 +145,9 @@ session/state/
 session/transport/
 session/storage/
 ```
+
+### PL-TS-008 — Narzędzia {#pl-ts-008--tooling}
+
+- W CI uruchamiaj `tsc --noEmit` z włączonym `strict: true` dla nowych i aktywnie rozwijanych projektów.
+- Łącz sprawdzanie typów z `typescript-eslint` (lub Biome) oraz Prettier (lub Biome) do formatowania.
+- Nigdy nie używaj `@ts-ignore` bez wyjaśnienia; preferuj naprawienie typu lub, gdy jest to naprawdę nieuniknione, użyj `@ts-expect-error` z konkretnym powodem.

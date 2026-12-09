@@ -1,6 +1,6 @@
 # GDScript-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. GDScript 4 is een getypeerde scripttaal die aan nodes in scènes is gekoppeld. Lees eerst de [kernprincipes](../core/principles.md); de onderstaande regels passen ze toe op nodes, signals en scènes.
 
@@ -16,6 +16,14 @@ var target_position: Vector2 = Vector2.ZERO
 
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
+```
+
+Geef de voorkeur aan `:=` voor lokale variabelen wanneer de initializer het statische type duidelijk maakt.
+
+```text
+Explicit annotation                 │ ✓ Pureline
+var speed: float = 240.0            │ var speed := 240.0
+var direction: Vector2 = Vector2.UP │ var direction := Vector2.UP
 ```
 
 ### PL-GD-002 — Exporteer waarden voor ontwerpers {#pl-gd-002--export-designer-facing-values}

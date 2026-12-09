@@ -1,6 +1,6 @@
 # GDScript Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. GDScript 4 to typowany język skryptowy przypisany do węzłów w scenach. Najpierw przeczytaj [zasady podstawowe](../core/principles.md); poniższe reguły stosują je do węzłów, sygnałów i scen.
 
@@ -16,6 +16,14 @@ var target_position: Vector2 = Vector2.ZERO
 
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
+```
+
+Preferuj `:=` dla zmiennych lokalnych, gdy inicjalizator czyni typ statyczny oczywistym.
+
+```text
+Explicit annotation                 │ ✓ Pureline
+var speed: float = 240.0            │ var speed := 240.0
+var direction: Vector2 = Vector2.UP │ var direction := Vector2.UP
 ```
 
 ### PL-GD-002 — Eksportuj wartości przeznaczone dla projektanta {#pl-gd-002--export-designer-facing-values}

@@ -1,6 +1,6 @@
 # Crystal Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -138,3 +138,9 @@ Ein Crystal-Quell- oder Namespace-Ordner darf standardmäßig höchstens **10 pr
 Specs, generierte Dateien, Bindings und reine Metadaten-Dateien zählen nicht.
 
 Wird das Limit überschritten, teile den Namespace nach Verantwortung auf und bewahre dabei die idiomatische Crystal-Struktur.
+
+### PL-CR-009 — Tooling {#pl-cr-009--tooling}
+
+- Verwende `crystal tool format --check` in der CI als Autorität für die Formatierung; arbeite nicht gegen den kanonischen Crystal-Formatter.
+- Führe in der CI Ameba für statische Analyse und `crystal spec` für automatisierte Tests aus.
+- Halte Lint-Ausnahmen eng gefasst und dokumentiere sie mit einer Begründung.

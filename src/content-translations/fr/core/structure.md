@@ -1,6 +1,6 @@
 # Classes, modules et densité des dossiers
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Classes et modules {#classes-and-modules}
 
@@ -55,16 +55,36 @@ Lorsque la limite est dépassée, découpez le package ou le dossier par respons
 
 #### Limites par défaut {#default-limits}
 
-| Langage | Valeur par défaut de Pureline |
+| Langage / Profil | Valeur par défaut de Pureline |
 |---|---|
 | Java | Au maximum 8 types de premier niveau / fichiers sources de production par package |
 | Emerald | Au maximum 8 fichiers sources `.ems` de production par dossier source/namespace |
 | Emvus | Au maximum 8 fichiers sources `.ev` de production par package/dossier source |
+| Go | Au maximum 12 fichiers `.go` hors tests et hors code généré par répertoire de package |
 | JavaScript | Au maximum 10 modules sources de production par dossier de fonctionnalité/source |
 | TypeScript | Au maximum 10 modules sources de production par dossier de fonctionnalité/source |
-| Go | Au maximum 12 fichiers `.go` hors tests et hors code généré par répertoire de package |
+| React | Au maximum 10 fichiers sources maintenus à la main par dossier de fonctionnalité/composant |
+| Angular | Au maximum 10 fichiers sources maintenus à la main par dossier de fonctionnalité |
+| Vue | Au maximum 10 fichiers sources maintenus à la main par dossier de fonctionnalité |
+| Astro | Au maximum 10 fichiers composants par dossier `src/components/` |
+| CSS | Au maximum 10 feuilles de style par dossier de feuilles de style |
 | Crystal | Au maximum 10 fichiers `.cr` de production par dossier source/namespace |
 | Rust | Au maximum 10 fichiers `.rs` de production maintenus à la main par dossier de fonctionnalité/source |
+| Novus | Au maximum 10 fichiers `.nv` / `.nvh` par dossier de package |
+| Python | Au maximum 10 modules maintenus à la main par package |
+| QML | Au maximum 10 fichiers composants QML par dossier de composants |
+| C# | Au maximum 10 fichiers sources maintenus à la main par dossier d'espace de noms |
+| GDScript | Au maximum 10 fichiers de script maintenus à la main par dossier |
+| C | Au maximum 10 fichiers `.c` et `.h` maintenus à la main par dossier de fonctionnalité |
+| C++ | Au maximum 10 fichiers `.hpp` et `.cpp` maintenus à la main par dossier source |
+| Lua | Au maximum 10 modules Lua maintenus à la main par dossier |
+| Dart | Au maximum 10 fichiers sources maintenus à la main par dossier sous `lib/` |
+| Flutter | Au maximum 10 fichiers sources maintenus à la main par dossier de fonctionnalité |
+| V | Au maximum 10 fichiers sources `.v` maintenus à la main par dossier de module |
+| Swift | Au maximum 10 fichiers `.swift` maintenus à la main par dossier source |
+| Kotlin | Au maximum 10 fichiers `.kt` maintenus à la main par dossier de package |
+
+Les pages HTML suivent l'organisation des routes ou des gabarits du site plutôt qu'un nombre de modules par dossier.
 
 Ces fichiers ne comptent pas dans la limite :
 
@@ -128,9 +148,9 @@ Un projet pourra remplacer ces seuils via un futur fichier de configuration Pure
 
 ## Cohésion avant la taille {#cohesion-over-size}
 
-### PL-STRUCT-003 — Cohésion avant la taille (Zusammengehörigkeit vor Zeilenbegrenzung) {#pl-struct-003--cohesion-over-size-zusammengehörigkeit-vor-zeilenbegrenzung}
+### PL-STRUCT-003 — Cohésion avant la taille {#pl-struct-003--cohesion-over-size}
 
-> **Cohésion avant la taille — Zusammengehörigkeit vor Zeilenbegrenzung.**
+> **Cohésion avant la taille.**
 
 La taille maximale recommandée d'une classe est un **repère, jamais une limite stricte**. Gardez ensemble la logique fortement liée lorsque la séparer rendrait le code plus difficile à lire, à maintenir, à tester ou à raisonner. Une classe cohérente de grande taille vaut mieux que plusieurs classes artificielles reliées par une délégation inutile.
 
@@ -158,4 +178,4 @@ Découpez selon de **véritables frontières de responsabilité**, pas selon le 
 
 **Règle d'outillage :** Pureline Checker et les inspections des IDE peuvent afficher un avis de taille informatif accompagné d'une suggestion de revue de cohésion, en particulier au-delà de 600 lignes. Ils ne doivent pas considérer le nombre de lignes comme une preuve suffisante de violation, ni extraire automatiquement des classes, ni exiger des suppressions uniquement pour préserver une classe cohésive.
 
-Ce principe s'applique à **tous les profils de langage Pureline**, y compris Java, JavaScript, TypeScript, Go, Crystal, Rust, Emerald et Emvus. La syntaxe et les idiomes propres à chaque langage continuent de primer.
+Ce principe s'applique à **tous les profils de langage Pureline**. La syntaxe et les idiomes propres à chaque langage continuent de primer.

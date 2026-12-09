@@ -1,6 +1,6 @@
 # Lua-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Lua is klein en tabelgericht: een bestand is een chunk die één moduletabel opbouwt, en structuur komt voort uit gewone tabellen en functies. Pureline Lua richt zich op **Lua 5.4**.
 
@@ -71,6 +71,17 @@ local function timeout_or_default(config)
     end
     return config.timeout
 end
+```
+
+Gebruik een expliciete `nil`-controle voor een optionele boolean, zodat een expliciete
+`false` de fallback overleeft.
+
+```text
+− Overrides false                          │ ✓ Pureline
+local visible = options.visible or true   │ local visible = options.visible
+                                          │ if visible == nil then
+                                          │     visible = true
+                                          │ end
 ```
 
 ### PL-LUA-005 — Fouten zijn waarden {#pl-lua-005--errors-are-values}

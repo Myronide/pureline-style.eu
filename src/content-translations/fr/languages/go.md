@@ -1,6 +1,6 @@
 # Style de code Go
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Les règles natives du langage et les exceptions explicites du profil ont priorité sur les préférences de syntaxe communes à tous les langages. [Cohésion avant la taille](../core/structure.md) s'applique partout.
 
@@ -24,6 +24,18 @@ return session, nil
 ```
 
 Cela correspond naturellement à la philosophie de Pureline, qui place les guards en premier.
+
+Lorsque l'appelant manquerait autrement du contexte de l'opération, enveloppez
+l'erreur avec `%w` afin de préserver la cause sous-jacente.
+
+```text
+− Without operation context       │ ✓ Pureline
+                                  │
+data, err := os.ReadFile(path)    │ data, err := os.ReadFile(path)
+if err != nil {                   │ if err != nil {
+    return nil, err               │     return nil, fmt.Errorf("load config: %w", err)
+}                                 │ }
+```
 
 ### PL-GO-002 — Éviter `else` après une branche terminale {#pl-go-002--avoid-else-after-terminating-branches}
 
@@ -126,3 +138,13 @@ Une goroutine de longue durée doit gérer clairement l'annulation, la propagati
 ### PL-GO-009 — Éviter l'abstraction prématurée par interface {#pl-go-009--avoid-premature-interface-abstraction}
 
 Ne créez pas une interface simplement parce qu'un type concret pourrait théoriquement avoir une autre implémentation plus tard. Créez des abstractions lorsqu'un vrai besoin côté consommateur existe.
+
+### PL-GO-010 — Densité des packages et des dossiers {#pl-go-010--package-and-folder-density}
+
+Un répertoire de package Go contient au maximum **12 fichiers `.go` hors tests et hors code généré** par défaut (`PL-STRUCT-002`). Les fichiers `_test.go`, le code généré et les bindings ne comptent pas. Lorsqu'un package dépasse ce seuil, découpez-le selon de véritables frontières de responsabilité plutôt que de créer de minuscules packages artificiels.
+
+### PL-GO-011 — Outillage {#pl-go-011--tooling}
+
+- Utilisez `gofmt` (ou `goimports`) comme autorité de mise en forme ; Pureline n'exige pas de mise en forme manuelle que `gofmt` déferait.
+- Exécutez `go vet`, `golangci-lint` et `go test -race ./...` en CI.
+- Documentez chaque directive `//nolint:<linter>` avec une raison concrète et évitez les suppressions globales.

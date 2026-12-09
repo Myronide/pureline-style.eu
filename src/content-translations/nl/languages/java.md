@@ -1,6 +1,6 @@
 # Java-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Vermijd generieke stortplaatsen zoals `util/`, `manager/`, `misc/` of `helper/`, tenzij het package een echt en nauw afgebakend doel heeft.
+
+Een Java-package bevat standaard maximaal **8 top-level typen/bronbestanden voor productie** (`PL-STRUCT-002`). Tests, gegenereerde bronbestanden, `package-info.java` en `module-info.java` tellen niet mee. Splits langs echte verantwoordelijkheidsgrenzen in plaats van op willekeurige aantallen bestanden.
 
 ### PL-JAVA-002 — Naamgeving {#pl-java-002--naming}
 
@@ -133,6 +135,19 @@ streams
 
 Moderne syntaxis moet ruis verminderen, niet nieuwigheid om de nieuwigheid creëren.
 
+Geef de voorkeur aan een `instanceof`-patroon wanneer een guard een type controleert en het
+succespad de waarde als dat type nodig heeft.
+
+```text
+− Separate cast                      │ ✓ Pureline
+if (!(value instanceof String)) {   │ if (!(value instanceof String text)) {
+    return "";                       │     return "";
+}                                    │ }
+                                     │
+String text = (String) value;        │ return text.trim();
+return text.trim();                  │
+```
+
 ### PL-JAVA-007 — Geef de voorkeur aan switch voor echte toestandsvertakking {#pl-java-007--prefer-switch-for-real-state-branching}
 
 Aanbevolen:
@@ -160,3 +175,9 @@ Streams worden aangemoedigd wanneer ze de leesbaarheid verbeteren. Gebruik een l
 ### PL-JAVA-010 — Symmetrie in de levenscyclus {#pl-java-010--lifecycle-symmetry}
 
 Alles wat wordt geopend, geregistreerd, gestart, gealloceerd of geabonneerd, moet een even duidelijk bijbehorend pad hebben om te sluiten, de registratie op te heffen, te stoppen, vrij te geven of het abonnement op te zeggen.
+
+### PL-JAVA-011 — Tooling {#pl-java-011--tooling}
+
+- Dwing opmaak automatisch af in CI met de afgesproken formatter van het project (zoals Spotless met Palantir of google-java-format). Pureline eist geen handmatige opmaak die de formatter weer ongedaan zou maken.
+- Voer statische analyse (Checkstyle, SpotBugs of Error Prone) uit in CI en behandel nieuwe waarschuwingen bewust in plaats van ze stil te leggen met een breed `@SuppressWarnings`.
+- Test normale, ongeldige en foutpaden met JUnit 5, waarbij tests gericht blijven op waarneembaar gedrag.

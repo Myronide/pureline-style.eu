@@ -1,6 +1,6 @@
 # Crystal-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -31,6 +31,17 @@ end
 ```
 
 De regel is niet "vermijd postfix-voorwaarden". De regel is: gebruik de vorm waarin de intentie direct duidelijk blijft.
+
+Geef de voorkeur aan de postfix-vorm voor een enkele korte controle met een directe return.
+
+```text
+Block guard                 │ ✓ Pureline
+if session.closed?          │ return if session.closed?
+  return                    │
+end                         │ session.send(packet)
+                            │
+session.send(packet)        │
+```
 
 ### PL-CR-002 — Vermijd `else` {#pl-cr-002--avoid-else}
 
@@ -127,3 +138,9 @@ Een bron- of namespacemap in Crystal mag standaard maximaal **10 `.cr`-bestanden
 Specs, gegenereerde bestanden, bindings en bestanden met alleen metadata tellen niet mee.
 
 Wanneer de limiet wordt overschreden, splits de namespace dan op verantwoordelijkheid, met behoud van een idiomatische Crystal-structuur.
+
+### PL-CR-009 — Tooling {#pl-cr-009--tooling}
+
+- Gebruik `crystal tool format --check` in CI als opmaakautoriteit; ga niet in tegen de canonieke Crystal-formatter.
+- Voer Ameba uit voor statische analyse en `crystal spec` voor geautomatiseerde tests in CI.
+- Houd lint-uitzonderingen smal en documenteer ze met een reden.

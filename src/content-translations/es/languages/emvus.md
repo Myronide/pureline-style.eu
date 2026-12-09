@@ -1,6 +1,6 @@
 # Estilo de código Emvus
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas propias del lenguaje y las excepciones explícitas del perfil tienen prioridad sobre las preferencias de sintaxis comunes a todos los lenguajes. La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -132,6 +132,17 @@ method showPort(Int port) {
 - `!` provoca un pánico ante un error; resérvalo para invariantes establecidas o comprobaciones de límites de las que realmente no se pueda recuperar.
 - No descartes un `Result` ni ocultes un fallo esperado tras un `panic`.
 - Mantén diferenciados `success`, `fail` y `return` en lugar de envolver cada operación sin necesidad.
+
+Prefiere `?` cuando reenvíes el error sin cambios y el tipo de resultado
+del método contenedor lo acepte.
+
+```text
+Explicit result branches                │ ✓ Pureline
+switch (validatePort(port)) {            │ Int validPort = validatePort(port)?
+    success(value) -> success value     │ success validPort
+    error(problem) -> fail problem      │
+}                                       │
+```
 
 ### PL-EV-008 — Haz visibles los tiempos de vida de los recursos con `scoped` {#pl-ev-008--make-resource-lifetimes-visible-with-scoped}
 

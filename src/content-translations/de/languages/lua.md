@@ -1,6 +1,6 @@
 # Lua Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) mit diesem Profil an. Lua ist klein und tabellenzentriert: Eine Datei ist ein Chunk, der eine Modultabelle aufbaut, und Struktur entsteht aus einfachen Tabellen und Funktionen. Pureline Lua zielt auf **Lua 5.4**.
 

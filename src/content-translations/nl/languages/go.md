@@ -1,6 +1,6 @@
 # Go-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -24,6 +24,18 @@ return session, nil
 ```
 
 Dit sluit van nature aan bij de guard-first-filosofie van Pureline.
+
+Wanneer de aanroeper anders de context van de bewerking zou missen, verpak de
+fout dan met `%w` om de onderliggende oorzaak te behouden.
+
+```text
+− Without operation context       │ ✓ Pureline
+                                  │
+data, err := os.ReadFile(path)    │ data, err := os.ReadFile(path)
+if err != nil {                   │ if err != nil {
+    return nil, err               │     return nil, fmt.Errorf("load config: %w", err)
+}                                 │ }
+```
 
 ### PL-GO-002 — Vermijd `else` na afsluitende takken {#pl-go-002--avoid-else-after-terminating-branches}
 
@@ -126,3 +138,13 @@ Een langlevende goroutine moet een duidelijke afhandeling hebben voor annulering
 ### PL-GO-009 — Vermijd voorbarige interface-abstractie {#pl-go-009--avoid-premature-interface-abstraction}
 
 Maak geen interface alleen omdat een concreet type theoretisch later een andere implementatie zou kunnen krijgen. Maak abstracties wanneer er een echte behoefte bij de consument is.
+
+### PL-GO-010 — Dichtheid van packages en mappen {#pl-go-010--package-and-folder-density}
+
+Een Go-packagemap bevat standaard maximaal **12 `.go`-bestanden, exclusief tests en gegenereerde bestanden** (`PL-STRUCT-002`). `_test.go`-bestanden, gegenereerde code en bindings tellen niet mee. Wanneer een package voorbij die drempel groeit, splits dan langs echte verantwoordelijkheidsgrenzen in plaats van kleine, kunstmatige packages te maken.
+
+### PL-GO-011 — Tooling {#pl-go-011--tooling}
+
+- Gebruik `gofmt` (of `goimports`) als opmaakautoriteit; Pureline vereist geen handmatige opmaak die `gofmt` weer ongedaan zou maken.
+- Voer in CI `go vet`, `golangci-lint` en `go test -race ./...` uit.
+- Documenteer elke `//nolint:<linter>`-directive met een concrete reden en vermijd brede onderdrukkingen.

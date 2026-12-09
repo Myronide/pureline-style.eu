@@ -1,6 +1,6 @@
 # Style de code Crystal
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. Les règles natives du langage et les exceptions explicites du profil ont priorité sur les préférences de syntaxe communes à tous les langages. [Cohésion avant la taille](../core/structure.md) s'applique partout.
 
@@ -31,6 +31,17 @@ end
 ```
 
 La règle n'est pas « évitez les conditions postfixes ». La règle est : utilisez la forme qui garde l'intention immédiatement évidente.
+
+Préférez la forme postfixe pour une seule vérification courte avec retour immédiat.
+
+```text
+Block guard                 │ ✓ Pureline
+if session.closed?          │ return if session.closed?
+  return                    │
+end                         │ session.send(packet)
+                            │
+session.send(packet)        │
+```
 
 ### PL-CR-002 — Éviter `else` {#pl-cr-002--avoid-else}
 
@@ -127,3 +138,9 @@ Un dossier source ou de namespace Crystal peut contenir au maximum **10 fichiers
 Les specs, les fichiers générés, les bindings et les fichiers contenant uniquement des métadonnées ne comptent pas.
 
 Lorsque la limite est dépassée, découpez le namespace par responsabilité tout en préservant une structure Crystal idiomatique.
+
+### PL-CR-009 — Outillage {#pl-cr-009--tooling}
+
+- Utilisez `crystal tool format --check` en CI comme autorité de mise en forme ; ne luttez pas contre le formateur canonique de Crystal.
+- Exécutez Ameba pour l'analyse statique et `crystal spec` pour les tests automatisés en CI.
+- Gardez les exceptions de lint étroites et documentées avec une raison.

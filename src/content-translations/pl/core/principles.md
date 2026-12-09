@@ -1,6 +1,6 @@
 # Zasady podstawowe
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Rdzeń Pureline {#pureline-core}
 
@@ -30,3 +30,6 @@ Poniższe reguły dotyczą wszystkich obsługiwanych języków, o ile język poz
 | PL-CORE-020 | Optymalizuj gorące ścieżki świadomie, nie przypadkiem |
 | PL-CORE-021 | Utrzymuj pakiety i foldery źródłowe na tyle małe, by dało się je ogarnąć jednym spojrzeniem |
 | PL-CORE-022 | Spójność ponad rozmiar: preferuj jedną spójną odpowiedzialność zamiast dowolnych limitów linii w klasie |
+| PL-CORE-023 | Kanoniczne formattery języka mają pierwszeństwo przed ręcznym zawijaniem linii |
+| PL-CORE-024 | Testuj obserwowalne zachowanie w ścieżkach normalnych, nieprawidłowych i błędnych |
+| PL-CORE-025 | Waliduj niezaufane dane wejściowe na granicach systemu oraz trzymaj sekrety z dala od kodu i logów |

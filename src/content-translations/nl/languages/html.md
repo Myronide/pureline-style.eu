@@ -1,6 +1,6 @@
 # HTML-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. HTML is de structuur van een document. Pureline HTML gebruikt **semantische elementen**, houdt presentatie in CSS en gedrag in JavaScript. Pureline HTML richt zich op documenten volgens de **HTML Living Standard** en op de frameworktemplates die ze produceren (Astro; JSX-templates uitgezonderd: zie de frameworkprofielen).
 
@@ -27,6 +27,18 @@ Gebruik element- en attribuutnamen in kleine letters, dubbele aanhalingstekens v
 ### PL-HTML-004 — Formulieren hebben labels {#pl-html-004--forms-have-labels}
 
 Elk invoerveld heeft een zichtbaar `<label>` dat met `for` en `id` is gekoppeld, of dat het invoerveld omsluit. Plaatsvervangende tekst is geen label. Groepeer gerelateerde besturingselementen met `<fieldset>` en `<legend>`.
+
+Geef de voorkeur aan een omsluitend label wanneer de labeltekst en het invoerveld in
+de markup bij elkaar horen. Gebruik een expliciete `for`- en `id`-koppeling wanneer ze
+gescheiden moeten staan.
+
+```text
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
+```
 
 ### PL-HTML-005 — Afbeeldingen en media hebben tekstalternatieven {#pl-html-005--images-and-media-have-text-alternatives}
 

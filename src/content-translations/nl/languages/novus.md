@@ -1,6 +1,6 @@
 # Novus-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Novus is een zelfhostende taal die compileert naar draagbare C, met dynamisch getypeerde waarden, optionele statische typering, server-side gerenderde `.nvh`-componenten en `.nvmd`-Markdown-inhoud via [nvh-markdown](https://github.com/ezTxmMC/nvh-markdown). Het profiel volgt de Novus-voorbeelden, de standaardbibliotheek en de regels die de Novus-taalserver controleert wanneer Pureline-stijldiagnostiek is ingeschakeld (`novus.pureline.enabled`). [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -77,6 +77,12 @@ method retry(string url): integer {
     }
     return attempts
 }
+```
+
+```text
+Explicit local type         │ ✓ Pureline
+integer attempts = 0        │ var attempts = 0
+attempts = attempts + 1     │ attempts = attempts + 1
 ```
 
 ### PL-NV-004 — Constructie en objectliteralen {#pl-nv-004--construction-and-object-literals}

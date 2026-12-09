@@ -1,6 +1,6 @@
 # C-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -65,6 +65,23 @@ cleanup:
     }
     return result;
 }
+```
+
+Voor één resource met twee eenvoudige retourpaden geef je de voorkeur aan direct sluiten
+bij elke return. Een gedeeld opruimlabel is nuttig zodra het opruimen groeit.
+
+```text
+Shared cleanup label              │ ✓ Pureline
+int status = read_header(file);   │ int status = read_header(file);
+if (status != OK) {               │ if (status != OK) {
+    goto cleanup;                 │     fclose(file);
+}                                 │     return status;
+                                  │ }
+status = read_body(file);         │
+                                  │ status = read_body(file);
+cleanup:                          │ fclose(file);
+    fclose(file);                 │ return status;
+    return status;                │
 ```
 
 ### PL-C-005 — Const-correctheid en expliciete toestand {#pl-c-005--const-correctness-and-explicit-state}

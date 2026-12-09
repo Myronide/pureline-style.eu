@@ -1,6 +1,6 @@
 # Flutter Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Das Flutter-Profil zielt auf **Dart 3 mit Flutter 3.x** und Sound Null Safety. Darunter gelten die Sprachregeln für Dart: standardmäßig `final` und Sealed Types dort, wo sie eine geschlossene Menge von Zuständen modellieren. Ein Widget ist eine Funktion seiner Konfiguration und seines Zustands: Konfiguration hinein, Guards, abgeleitete Werte, Widget-Baum heraus.
 

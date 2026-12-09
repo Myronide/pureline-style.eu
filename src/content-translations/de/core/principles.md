@@ -1,6 +1,6 @@
 # Grundprinzipien
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Pureline Core {#pureline-core}
 
@@ -30,3 +30,6 @@ Diese Regeln gelten für alle unterstützten Sprachen, soweit die Sprache sie na
 | PL-CORE-020 | Hot Paths gezielt statt zufällig optimieren |
 | PL-CORE-021 | Pakete und Quellordner klein genug halten, um sie auf einen Blick zu überschauen |
 | PL-CORE-022 | Kohäsion vor Größe: eine kohärente Verantwortung ist willkürlichen Zeilenlimits für Klassen vorzuziehen |
+| PL-CORE-023 | Kanonische Sprach-Formatter haben Vorrang vor manuellem Zeilenumbruch |
+| PL-CORE-024 | Beobachtbares Verhalten über normale, ungültige und fehlerhafte Pfade hinweg testen |
+| PL-CORE-025 | Nicht vertrauenswürdige Eingaben an Systemgrenzen validieren und Geheimnisse aus Code und Logs heraushalten |

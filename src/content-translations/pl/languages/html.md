@@ -1,6 +1,6 @@
 # HTML Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. HTML to struktura dokumentu. Pureline HTML używa **elementów semantycznych**, trzyma prezentację w CSS, a zachowanie w JavaScript. Pureline HTML dotyczy dokumentów **HTML Living Standard** oraz szablonów frameworków, które je tworzą (Astro; szablony JSX są wyłączone: zobacz profile frameworków).
 
@@ -27,6 +27,18 @@ Używaj nazw elementów i atrybutów pisanych małymi literami, podwójnych cudz
 ### PL-HTML-004 — Formularze mają etykiety {#pl-html-004--forms-have-labels}
 
 Każde pole ma widoczny `<label>` powiązany przez `for` i `id` albo obejmujący pole. Tekst zastępczy (placeholder) nie jest etykietą. Powiązane kontrolki grupuj za pomocą `<fieldset>` i `<legend>`.
+
+Preferuj obejmujący element label, gdy tekst etykiety i pole należą do siebie
+w markupie. Użyj jawnego powiązania `for` i `id`, gdy muszą być
+rozdzielone.
+
+```text
+Explicit association                         │ ✓ Pureline
+<label for="email">Email</label>             │ <label>
+<input id="email" name="email" type="email"> │     Email
+                                             │     <input name="email" type="email">
+                                             │ </label>
+```
 
 ### PL-HTML-005 — Obrazy i media mają alternatywy tekstowe {#pl-html-005--images-and-media-have-text-alternatives}
 

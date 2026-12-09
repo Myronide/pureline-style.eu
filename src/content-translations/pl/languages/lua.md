@@ -1,6 +1,6 @@
 # Lua Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Lua jest mała i skoncentrowana na tablicach: plik to chunk, który buduje jedną tablicę modułu, a struktura wynika ze zwykłych tablic i funkcji. Pureline Lua dotyczy **Lua 5.4**.
 
@@ -71,6 +71,17 @@ local function timeout_or_default(config)
     end
     return config.timeout
 end
+```
+
+Używaj jawnego sprawdzenia `nil` dla opcjonalnej wartości logicznej, aby jawne
+`false` przetrwało wartość zapasową.
+
+```text
+− Overrides false                          │ ✓ Pureline
+local visible = options.visible or true   │ local visible = options.visible
+                                          │ if visible == nil then
+                                          │     visible = true
+                                          │ end
 ```
 
 ### PL-LUA-005 — Błędy są wartościami {#pl-lua-005--errors-are-values}

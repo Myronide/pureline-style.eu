@@ -1,6 +1,6 @@
 # Crystal Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -31,6 +31,17 @@ end
 ```
 
 Reguła nie brzmi „unikaj warunków przyrostkowych”. Reguła brzmi: używaj formy, która sprawia, że zamiar jest od razu oczywisty.
+
+Preferuj formę przyrostkową dla pojedynczego krótkiego sprawdzenia z natychmiastowym powrotem.
+
+```text
+Block guard                 │ ✓ Pureline
+if session.closed?          │ return if session.closed?
+  return                    │
+end                         │ session.send(packet)
+                            │
+session.send(packet)        │
+```
 
 ### PL-CR-002 — Unikaj `else` {#pl-cr-002--avoid-else}
 
@@ -127,3 +138,9 @@ Folder źródłowy lub przestrzeni nazw w Crystal może domyślnie zawierać co 
 Specyfikacje, pliki generowane, bindingi i pliki zawierające wyłącznie metadane nie są wliczane.
 
 Po przekroczeniu limitu podziel przestrzeń nazw według odpowiedzialności, zachowując idiomatyczną strukturę Crystal.
+
+### PL-CR-009 — Narzędzia {#pl-cr-009--tooling}
+
+- Używaj `crystal tool format --check` w CI jako autorytetu w kwestii formatowania; nie walcz z kanonicznym formatterem Crystal.
+- Uruchamiaj Ameba do analizy statycznej oraz `crystal spec` do automatycznych testów w CI.
+- Utrzymuj wyjątki lintera wąskie i udokumentowane uzasadnieniem.

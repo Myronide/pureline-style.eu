@@ -1,6 +1,6 @@
 # Style de code QML
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Appliquez les [règles communes du noyau](../README.md#shared-rules) avec ce profil. QML est déclaratif : un fichier décrit un arbre d'objets, ses propriétés et ses bindings. Le JavaScript à l'intérieur de QML sert aux petites expressions et aux gestionnaires, et le [profil JavaScript](javascript.md) s'applique à chacun de ses blocs. Pureline QML cible **Qt 6** avec Qt Quick.
 
@@ -64,6 +64,24 @@ function submit() {
 ### PL-QML-006 — Garder les expressions petites {#pl-qml-006--keep-expressions-small}
 
 Un binding contient une seule expression, avec au plus une condition et un appel court. Déplacez la logique plus longue dans une fonction nommée ou dans un objet backend C++ / Python. Les ternaires imbriqués ne sont pas du Pureline.
+
+Gardez un binding court directement sur la propriété qui l'utilise. Nommez la condition
+lorsque plusieurs contrôles la partagent.
+
+```text
+Named property                          │ ✓ Pureline
+Item {                                  │ Item {
+    id: root                            │     id: root
+                                        │
+    readonly property bool canSave:     │     Button {
+        form.valid && !form.saving      │         text: qsTr("Save")
+                                        │         enabled: form.valid
+    Button {                            │             && !form.saving
+        text: qsTr("Save")              │     }
+        enabled: root.canSave           │ }
+    }                                   │
+}                                       │
+```
 
 ### PL-QML-007 — L'ordre des propriétés regroupe l'objet {#pl-qml-007--property-order-groups-the-object}
 

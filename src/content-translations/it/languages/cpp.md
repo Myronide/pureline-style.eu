@@ -1,6 +1,6 @@
 # Stile del codice C++
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -69,6 +69,16 @@ int count_long(const std::vector<std::string>& names) {
     }
     return count;
 }
+```
+
+Preferisci `const auto&` per l'iterazione in sola lettura quando il tipo dell'elemento è
+chiaro dal codice circostante.
+
+```text
+− Explicit element type           │ ✓ Pureline
+for (const User& user : users) {  │ for (const auto& user : users) {
+    print(user.name);             │     print(user.name);
+}                                 │ }
 ```
 
 ### PL-CPP-005 — Classi piccole con una sola responsabilità {#pl-cpp-005--small-classes-with-one-responsibility}

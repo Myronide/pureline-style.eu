@@ -1,6 +1,6 @@
 # Estilo de código Kotlin
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas propias del lenguaje y las excepciones explícitas del perfil tienen prioridad sobre las preferencias de sintaxis comunes a todos los lenguajes. La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -43,13 +43,18 @@ fun describe(state: ConnectionState): String = when (state) {
 
 ### PL-KT-004 — Null safety sin !! {#pl-kt-004--null-safety-without}
 
-Usa `?.` para el acceso opcional y `?:` para los valores alternativos o las salidas tempranas. No uses nunca `!!` fuera de los tests; convierte una comprobación de nulos en un fallo en tiempo de ejecución.
+Usa `?.` para el acceso opcional y `?:` para valores de respaldo. Prefiere una
+guarda de nulo separada cuando un valor ausente provoque un retorno temprano. No uses nunca
+`!!` fuera de los tests.
 
-```kotlin
-fun greet(name: String?): String {
-    val safeName = name ?: return "Hello, guest"
-    return "Hello, $safeName"
-}
+```text
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Las funciones de ámbito solo cuando se leen con claridad {#pl-kt-005--scope-functions-only-when-they-read-clearly}
@@ -84,8 +89,14 @@ Rechaza primero las entradas inválidas y retorna de inmediato, para que el cami
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

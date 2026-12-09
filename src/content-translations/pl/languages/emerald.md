@@ -1,6 +1,6 @@
 # Emerald Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -93,6 +93,16 @@ public data class Coordinate(Int x, Int y);
 ```
 
 Generowanie klas danych w Emerald obejmuje konstruktor, `equals`, `toString`, `copy` oraz metody `withX`, tam gdzie ma to zastosowanie. Nie zakładaj, że funkcje klas danych dostępne tylko w Emvus, takie jak `copy` z argumentami nazwanymi, generowane `hashCode` czy destrukturyzacja Emvus, są już częścią Emerald.
+
+Używaj literałów bezpośrednio, gdy konstruktor i argumenty sprawiają, że wartość
+jest od razu jasna, jak w przypadku punktu początkowego.
+
+```text
+Intermediate values                                 │ ✓ Pureline
+Int originX = 0;                                    │ Coordinate origin = Coordinate(0, 0);
+Int originY = 0;                                    │
+Coordinate origin = Coordinate(originX, originY);   │
+```
 
 ### PL-EMS-008 — Używaj makr tylko dla prawdziwych abstrakcji czasu kompilacji {#pl-ems-008--use-macros-only-for-genuine-compile-time-abstractions}
 

@@ -1,6 +1,6 @@
 # CSS Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem, a dla stylizowanego markupu [profil HTML](html.md). CSS jest deklaratywny: reguła mówi, jak wygląda element, a nie jak przeglądarka ma to obliczyć. Pureline CSS korzysta z nowoczesnego języka: właściwości własnych, warstw kaskady, zagnieżdżania, właściwości logicznych i zapytań kontenerowych. Narzędzia użytkowe Tailwind CSS podlegają tym samym zasadom, gdy projekt z nich korzysta.
 
@@ -39,6 +39,20 @@ Kolejność warstw deklaruj raz: `@layer reset, base, components, utilities;`. R
 ### PL-CSS-003 — Utrzymuj niską specyficzność {#pl-css-003--keep-specificity-low}
 
 Stylizuj pojedynczymi klasami. Nie stylizuj łańcuchami elementów (`div section ul li a`) ani identyfikatorami. Specyficzność rosnąca wraz z markupem sprawia, że późniejsze zmiany są kosztowne. Selektor głębszy niż dwa poziomy jest uwagą w przeglądzie.
+
+Preferuj dedykowaną klasę, gdy styl elementu powinien działać niezależnie
+od jego położenia w komponencie.
+
+```text
+− Descendant selector                  │ ✓ Pureline
+.card .title {                         │ .card-title {
+    font-weight: 600;                  │     font-weight: 600;
+}                                      │ }
+                                       │
+<div class="card">                     │ <div class="card">
+    <h2 class="title">Profil</h2>       │     <h2 class="card-title">Profil</h2>
+</div>                                 │ </div>
+```
 
 ### PL-CSS-004 — Bez `!important` poza klasami użytkowymi {#pl-css-004--no-important-outside-utilities}
 

@@ -1,6 +1,6 @@
-# Outillage et identifiants de règle stables
+# Outillage, sévérité et identifiants de règle stables
 
-[Guide de style de code](README.md) · [Spécification originale 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](README.md) · [Spécification originale 1.8](../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Modèle d'outillage {#tooling-model}
 
@@ -33,10 +33,56 @@ Remove the else block and continue with the happy path.
 
 Cela permet au site web, à la CLI, au formateur, au linter et aux intégrations IDE de rester cohérents.
 
-**Outillage Novus :** le serveur de langage Novus signale déjà `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` et `PL-NAME-001` sous la source `pureline` lorsque `novus.pureline.enabled` est activé. Les pages `.nvmd` sont vérifiées à travers le `.nvh` qu'elles génèrent, et le générateur signale les erreurs à la ligne du `.nvmd`. Ses seuils (30/50 lignes par méthode, 200 lignes par fichier, 10 fichiers par dossier) sont des valeurs par défaut que les projets peuvent ajuster ; l'exemption `// pureline:allow-else <reason>` doit comporter une raison.
+## Sévérité des règles et mise en application {#rule-severity-and-enforcement}
+
+Les règles Pureline se répartissent en trois classes de sévérité afin que l'outillage applique strictement les vrais défauts tout en gardant les recommandations de conception pragmatiques :
+
+| Classe | Signification | Comportement de l'outillage | Exemples |
+|---|---|---|---|
+| `required` | Règle claire de correction, de sûreté ou de style de base | Fait échouer la CI / les vérifications de build | `PL-JS-003` (pas de `var`), `PL-PY-004` (pas de `except` nu), `PL-ERR-003` (pas d'erreur ignorée silencieusement), `PL-SEC-002` (pas de secrets en dur) |
+| `recommended` | Convention Pureline par défaut | Avertit ou échoue sauf suppression accompagnée d'une raison documentée | `PL-CF-002` (éviter `else`), `PL-STRUCT-002` (valeurs par défaut de densité des dossiers), `PL-TS-001` (éviter `any`) |
+| `heuristic` | Signal de revue sur la conception et la cohésion | Avis informatif uniquement ; **jamais** une violation stricte ni un refactoring automatique | `PL-STRUCT-003` (Cohésion avant la taille), `PL-FN-001` (fourchettes de lignes par fonction) |
+
+Chaque règle est appliquée via le mécanisme le plus léger et fiable pour le langage :
+
+- `formatter` : formateur canonique du langage (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `typechecker` : compilateur ou vérificateur de types statique (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
+- `linter` : linter de l'écosystème (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `ast-check` : inspection AST Pureline consciente du langage
+- `review` : revue de code humaine ou assistée par IA
+
+## Standard de suppression transversal aux langages {#cross-language-suppression-standard}
+
+Lorsqu'une exception à une règle `recommended` ou `required` est réellement justifiée, supprimez uniquement cet identifiant de règle précis à la portée la plus étroite et incluez toujours une courte raison :
+
+```text
+pureline-ignore <RULE-ID>: <mandatory reason>
+```
+
+Exemples selon différentes syntaxes de commentaires :
+
+```ts
+// pureline-ignore PL-CF-002: symmetric state transition branch
+```
+
+```python
+# pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
+```
+
+```lua
+-- pureline-ignore PL-LUA-003: external C host provides this global handle
+```
+
+```css
+/* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
+```
+
+Les suppressions sans identifiant de règle ou sans raison sont invalides. Les suppressions globales à l'échelle d'un fichier doivent être rejetées en revue. Pour assurer la rétrocompatibilité, Novus continue de prendre en charge `// pureline:allow-else <reason>` aux côtés de `pureline-ignore`.
+
+## Notes d'outillage propres aux langages {#language-specific-tooling-notes}
+
+**Outillage Novus :** le serveur de langage Novus signale `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` et `PL-NAME-001` sous la source `pureline` lorsque `novus.pureline.enabled` est activé. Les pages `.nvmd` sont vérifiées à travers le `.nvh` qu'elles génèrent, et le générateur signale les erreurs à la ligne du `.nvmd`. Ses seuils (30/50 lignes par méthode, 200 lignes par fichier, 10 fichiers par dossier) sont des valeurs par défaut que les projets peuvent ajuster ; l'exemption `// pureline:allow-else <reason>` doit comporter une raison.
 
 **Exigence d'outillage pour Emerald et Emvus :** utilisez des grammaires distinctes pour `.ems` et `.ev`. Le vérificateur doit distinguer la vraie syntaxe et les constructions AST résolues des faux-semblants textuels ; les déclarations générées par macro, les formes de tuple/liste inférées, les parenthèses facultatives dans les déclarations de méthode et les points-virgules facultatifs d'Emvus exigent un traitement conscient du langage. Les identifiants de profil existants et nouvellement ajoutés doivent produire des diagnostics cohérents d'un outil à l'autre.
 
-**Versionnement :** les règles Rust utilisent des identifiants `PL-RS-*` stables ; les règles Novus, React, Python, QML, Astro, HTML, CSS, Emerald et Emvus utilisent les identifiants `PL-NV-*`, `PL-REACT-*`, `PL-PY-*`, `PL-QML-*`, `PL-AS-*`, `PL-HTML-*`, `PL-CSS-*`, `PL-EMS-*` et `PL-EV-*`. Les identifiants établis `PL-CORE-*`, `PL-CF-*`, `PL-JAVA-*`, `PL-JS-*`, `PL-TS-*`, `PL-GO-*` et `PL-CR-*` ne sont pas renumérotés. La version 1.4 a ajouté `PL-CORE-022` et `PL-STRUCT-003` ; la version 1.5 a ajouté `PL-RS-001`–`PL-RS-020` ; la version 1.6 a ajouté `PL-NV-001`–`PL-NV-013`, `PL-REACT-001`–`PL-REACT-014` et `PL-RS-021`–`PL-RS-024` ; la version 1.7 ajoute `PL-PY-001`–`PL-PY-012`, `PL-QML-001`–`PL-QML-011`, `PL-AS-001`–`PL-AS-009`, `PL-HTML-001`–`PL-HTML-009` et `PL-CSS-001`–`PL-CSS-012`, sans renuméroter les règles existantes.
-
-**Langages de la version 1.7 :** la version 1.7 ajoute également les profils C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) et Kotlin (`PL-KT-001`–`PL-KT-011`), sans renuméroter les règles existantes.
+**Versionnement :** les identifiants de règle existants ne sont jamais renumérotés. Voir [CHANGELOG.md](../../CHANGELOG.md) pour l'historique complet des versions de 1.4 à 1.8.

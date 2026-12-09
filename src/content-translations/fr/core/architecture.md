@@ -1,6 +1,6 @@
 # Abstractions, architecture et dépendances
 
-[Guide de style de code](../README.md) · [Spécification originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guide de style de code](../README.md) · [Spécification originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Règles d'abstraction {#abstraction-rules}
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Architecture {#architecture}
+
+### PL-ARCH-002 — Sens de dépendance clair {#pl-arch-002--clear-dependency-direction}
 
 Pureline privilégie un sens de dépendance clair.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Dépendances {#dependencies}
+
+### PL-ARCH-003 — Dépendances explicites {#pl-arch-003--explicit-dependencies}
 
 Les dépendances doivent être visibles dans les constructeurs, les paramètres de fonction ou un câblage de modules explicite.
 

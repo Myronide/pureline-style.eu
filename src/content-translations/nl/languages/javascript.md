@@ -1,6 +1,6 @@
 # JavaScript-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -49,6 +49,18 @@ count++;
 ```
 
 Gebruik geen `var`.
+
+Geef de voorkeur aan `??` wanneer alleen `null` en `undefined` een standaardwaarde moeten activeren.
+Waarden zoals `0`, `false` en `""` blijven behouden.
+
+```text
+− Noisy                                │ ✓ Pureline
+                                       │
+let timeout = options.timeout;         │ const timeout = options.timeout ?? DEFAULT_TIMEOUT;
+if (timeout == null) {                 │
+    timeout = DEFAULT_TIMEOUT;         │
+}                                      │
+```
 
 ### PL-JS-004 — Geef de voorkeur aan `async` / `await` {#pl-js-004--prefer-async--await}
 
@@ -105,3 +117,9 @@ Een feature- of bronmap in JavaScript mag standaard maximaal **10 bronmodules vo
 Barrel-bestanden zoals `index.js`, tests, gegenereerde bestanden en bestanden met alleen metadata tellen niet mee.
 
 Als de map de limiet overschrijdt, splits die dan op verantwoordelijkheid en niet op een willekeurig aantal bestanden.
+
+### PL-JS-008 — Tooling {#pl-js-008--tooling}
+
+- Formatteer met Prettier of Biome en dwing opmaak af in CI; Pureline eist geen handmatige indeling die de formatter weer ongedaan zou maken.
+- Lint met ESLint of Biome in CI, en houd regels in lijn met `PL-JS-001`–`PL-JS-006` (accolades, puntkomma's, `prefer-const`, `no-var`).
+- Vermijd brede `// eslint-disable`-opmerkingen; onderdruk alleen een specifieke regel met een korte reden.

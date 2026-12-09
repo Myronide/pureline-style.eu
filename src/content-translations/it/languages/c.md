@@ -1,6 +1,6 @@
 # Stile del codice C
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -65,6 +65,23 @@ cleanup:
     }
     return result;
 }
+```
+
+Per una singola risorsa con due semplici percorsi di ritorno, preferisci chiuderla
+direttamente a ogni ritorno. Un'etichetta condivisa di cleanup è utile man mano che la pulizia cresce.
+
+```text
+Shared cleanup label              │ ✓ Pureline
+int status = read_header(file);   │ int status = read_header(file);
+if (status != OK) {               │ if (status != OK) {
+    goto cleanup;                 │     fclose(file);
+}                                 │     return status;
+                                  │ }
+status = read_body(file);         │
+                                  │ status = read_body(file);
+cleanup:                          │ fclose(file);
+    fclose(file);                 │ return status;
+    return status;                │
 ```
 
 ### PL-C-005 — Correttezza di const e stato esplicito {#pl-c-005--const-correctness-and-explicit-state}

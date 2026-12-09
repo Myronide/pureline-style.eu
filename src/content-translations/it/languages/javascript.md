@@ -1,6 +1,6 @@
 # Stile del codice JavaScript
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -49,6 +49,18 @@ count++;
 ```
 
 Non usare `var`.
+
+Preferisci `??` quando solo `null` e `undefined` devono attivare un valore predefinito.
+Valori come `0`, `false` e `""` vengono preservati.
+
+```text
+− Noisy                                │ ✓ Pureline
+                                       │
+let timeout = options.timeout;         │ const timeout = options.timeout ?? DEFAULT_TIMEOUT;
+if (timeout == null) {                 │
+    timeout = DEFAULT_TIMEOUT;         │
+}                                      │
+```
 
 ### PL-JS-004 — Preferire `async` / `await` {#pl-js-004--prefer-async--await}
 
@@ -105,3 +117,9 @@ Una cartella di funzionalità/sorgenti JavaScript può contenere al massimo **10
 I barrel file come `index.js`, i test, i file generati e i file con soli metadati non contano.
 
 Se la cartella supera il limite, dividila per responsabilità e non in base a un numero arbitrario di file.
+
+### PL-JS-008 — Strumenti {#pl-js-008--tooling}
+
+- Formatta con Prettier o Biome e applica la formattazione in CI; Pureline non richiede impaginazioni manuali che il formatter annullerebbe.
+- Esegui il linting con ESLint o Biome in CI, mantenendo le regole allineate con `PL-JS-001`–`PL-JS-006` (parentesi graffe, punti e virgola, `prefer-const`, `no-var`).
+- Evita commenti generici `// eslint-disable`; sopprimi solo una regola specifica con un breve motivo.

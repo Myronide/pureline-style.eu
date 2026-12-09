@@ -1,6 +1,6 @@
 # Estilo de código Go
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Aplica las [reglas básicas compartidas](../README.md#shared-rules) junto con este perfil. Las reglas propias del lenguaje y las excepciones explícitas del perfil tienen prioridad sobre las preferencias de sintaxis comunes a todos los lenguajes. La [cohesión antes que tamaño](../core/structure.md) rige en todo momento.
 
@@ -24,6 +24,18 @@ return session, nil
 ```
 
 Esto encaja de forma natural con la filosofía de Pureline de empezar por las guardas.
+
+Cuando el llamador carecería de otro modo del contexto de la operación, envuelve
+el error con `%w` para conservar la causa subyacente.
+
+```text
+− Without operation context       │ ✓ Pureline
+                                  │
+data, err := os.ReadFile(path)    │ data, err := os.ReadFile(path)
+if err != nil {                   │ if err != nil {
+    return nil, err               │     return nil, fmt.Errorf("load config: %w", err)
+}                                 │ }
+```
 
 ### PL-GO-002 — Evita `else` después de ramas que terminan {#pl-go-002--avoid-else-after-terminating-branches}
 
@@ -126,3 +138,13 @@ Una goroutine de larga duración debe tener un tratamiento claro de la cancelaci
 ### PL-GO-009 — Evita la abstracción prematura con interfaces {#pl-go-009--avoid-premature-interface-abstraction}
 
 No crees una interfaz solo porque un tipo concreto pudiera, en teoría, tener otra implementación más adelante. Crea abstracciones cuando exista una necesidad real de un consumidor.
+
+### PL-GO-010 — Densidad de paquetes y carpetas {#pl-go-010--package-and-folder-density}
+
+Un directorio de paquete de Go contiene como máximo **12 archivos `.go` que no sean de test ni generados** por defecto (`PL-STRUCT-002`). Los archivos `_test.go`, el código generado y los bindings no cuentan. Cuando un paquete supera ese umbral, divídelo siguiendo límites reales de responsabilidad en lugar de crear paquetes minúsculos y artificiales.
+
+### PL-GO-011 — Herramientas {#pl-go-011--tooling}
+
+- Usa `gofmt` (o `goimports`) como autoridad de formato; Pureline no exige formato manual que `gofmt` desharía.
+- Ejecuta `go vet`, `golangci-lint` y `go test -race ./...` en la CI.
+- Documenta cada directiva `//nolint:<linter>` con un motivo concreto y evita las supresiones generales.

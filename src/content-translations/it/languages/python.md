@@ -1,6 +1,6 @@
 # Stile del codice Python
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Python si basa sull'indentazione, quindi le regole sulle parentesi graffe del [profilo JavaScript](javascript.md) non si applicano. Pureline Python segue **PEP 8**, i **type hint di PEP 484** e il formatter usato dal progetto ([ruff](https://docs.astral.sh/ruff/) o black). [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -17,23 +17,18 @@ Applica le [regole condivise del core](../README.md#shared-rules) insieme a ques
 
 Valida per prima cosa, ritorna o solleva un'eccezione subito, e mantieni il percorso di successo all'indentazione di base.
 
-```python
-def open_session(request: Request) -> Session:
-    if not request.is_valid():
-        raise InvalidRequestError(request)
-
-    user = request.user
-    if user is None:
-        raise MissingUserError()
-
-    return Session.open(user)
+```text
+− Noisy                                      │ ✓ Pureline
+                                             │
+def display_name(user: User | None) -> str:   │ def display_name(user: User | None) -> str:
+    if user is not None:                     │     if user is None or not user.active:
+        if user.active:                      │         return "Guest"
+            return user.name                 │
+                                             │     return user.name
+    return "Guest"                           │
 ```
 
 Una guardia su una riga è ammessa quando il corpo è un singolo `return` o `raise`. Non usare corpi su una riga per istruzioni con effetti collaterali.
-
-```python
-if user is None: raise MissingUserError()   # not Pureline: the body is hidden on the header line
-```
 
 ### PL-PY-003 — Type hint ai confini {#pl-py-003--type-hints-at-boundaries}
 

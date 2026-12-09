@@ -1,6 +1,6 @@
 # Rust Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -41,6 +41,18 @@ let Some(session) = sessions.get(&id) else {
 };
 
 session.start()
+```
+
+```text
+− Noisy                                       │ ✓ Pureline
+                                              │
+fn display_name(user: Option<&User>) -> &str { │ fn display_name(user: Option<&User>) -> &str {
+    match user {                              │     let Some(user) = user else {
+        Some(user) => user.name.as_str(),     │         return "Guest";
+        None => "Guest",                      │     };
+    }                                         │
+}                                             │     user.name.as_str()
+                                              │ }
 ```
 
 ### PL-RS-003 — Preferuj `Result`, `Option` i `?` {#pl-rs-003--prefer-result-option-and}

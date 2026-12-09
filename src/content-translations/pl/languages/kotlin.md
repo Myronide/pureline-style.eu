@@ -1,6 +1,6 @@
 # Kotlin Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -43,13 +43,18 @@ fun describe(state: ConnectionState): String = when (state) {
 
 ### PL-KT-004 — Null safety bez !! {#pl-kt-004--null-safety-without}
 
-Używaj `?.` do opcjonalnego dostępu oraz `?:` do wartości zapasowych lub wczesnych wyjść. Nigdy nie używaj `!!` poza testami; zamienia sprawdzenie null w awarię w czasie wykonania.
+Używaj `?.` do opcjonalnego dostępu oraz `?:` do wartości zapasowych. Preferuj
+osobny guard null, gdy brakująca wartość powoduje wczesny powrót. Nigdy nie używaj
+`!!` poza testami.
 
-```kotlin
-fun greet(name: String?): String {
-    val safeName = name ?: return "Hello, guest"
-    return "Hello, $safeName"
-}
+```text
+− Elvis with early return               │ ✓ Pureline
+val user = users[id] ?: return "Guest"  │ val user = users[id]
+                                        │ if (user == null) {
+return user.name                        │     return "Guest"
+                                        │ }
+                                        │
+                                        │ return user.name
 ```
 
 ### PL-KT-005 — Funkcje zakresu tylko wtedy, gdy czyta się je jasno {#pl-kt-005--scope-functions-only-when-they-read-clearly}
@@ -84,8 +89,14 @@ Niepoprawne dane wejściowe odrzucaj najpierw i wracaj natychmiast, aby ścieżk
 
 ```kotlin
 fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) return "guest"
-    if (!isActive) return "inactive"
+    if (name == null) {
+        return "guest"
+    }
+
+    if (!isActive) {
+        return "inactive"
+    }
+
     return name
 }
 ```

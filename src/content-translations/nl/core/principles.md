@@ -1,6 +1,6 @@
 # Kernprincipes
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Pureline-kern {#pureline-core}
 
@@ -30,3 +30,6 @@ Deze regels gelden voor alle ondersteunde talen, voor zover de taal ze op een na
 | PL-CORE-020 | Optimaliseer hot paths bewust, niet per ongeluk |
 | PL-CORE-021 | Houd packages en bronmappen klein genoeg om in één oogopslag te overzien |
 | PL-CORE-022 | Samenhang boven omvang: geef de voorkeur aan één samenhangende verantwoordelijkheid boven willekeurige regellimieten voor klassen |
+| PL-CORE-023 | Canonieke taalformatters hebben voorrang boven handmatig afbreken van regels |
+| PL-CORE-024 | Test waarneembaar gedrag over normale, ongeldige en foutpaden |
+| PL-CORE-025 | Valideer onvertrouwde invoer aan systeemgrenzen en houd geheimen buiten code en logs |

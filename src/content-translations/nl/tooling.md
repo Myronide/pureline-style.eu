@@ -1,6 +1,6 @@
-# Tooling en vaste regel-ID's
+# Tooling, ernst en vaste regel-ID's
 
-[Codestijlgids](README.md) · [Oorspronkelijke specificatie 1.7](../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](README.md) · [Oorspronkelijke specificatie 1.8](../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Toolingmodel {#tooling-model}
 
@@ -33,10 +33,56 @@ Remove the else block and continue with the happy path.
 
 Zo blijven de website, de CLI, de formatter, de linter en de IDE-integraties consistent.
 
-**Novus-tooling:** de Novus-taalserver meldt `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` en `PL-NAME-001` al onder de bron `pureline` wanneer `novus.pureline.enabled` is ingesteld. `.nvmd`-pagina's worden gecontroleerd via de `.nvh` die ze genereren, en de generator meldt fouten op de regel in het `.nvmd`-bestand. De drempelwaarden (30/50 regels per methode, 200 regels per bestand, 10 bestanden per map) zijn standaardwaarden die projecten kunnen aanpassen; de vrijstelling `// pureline:allow-else <reason>` moet een reden bevatten.
+## Regelernst en handhaving {#rule-severity-and-enforcement}
+
+Pureline-regels vallen in drie ernstklassen, zodat tooling echte fouten strikt afdwingt terwijl ontwerprichtlijnen pragmatisch blijven:
+
+| Klasse | Betekenis | Toolinggedrag | Voorbeelden |
+|---|---|---|---|
+| `required` | Duidelijke correctheids-, veiligheids- of basisstijlregel | Laat CI- / buildcontroles falen | `PL-JS-003` (geen `var`), `PL-PY-004` (geen kale `except`), `PL-ERR-003` (geen stilzwijgend negeren van fouten), `PL-SEC-002` (geen hardgecodeerde geheimen) |
+| `recommended` | Standaard Pureline-conventie | Waarschuwt of faalt tenzij onderdrukt met een gedocumenteerde reden | `PL-CF-002` (vermijd `else`), `PL-STRUCT-002` (standaardwaarden voor mapdichtheid), `PL-TS-001` (vermijd `any`) |
+| `heuristic` | Reviewsignaal voor ontwerp en samenhang | Alleen informatief; **nooit** een harde overtreding of automatische refactor | `PL-STRUCT-003` (Samenhang boven omvang), `PL-FN-001` (regelbereiken voor functies) |
+
+Elke regel wordt afgedwongen via het lichtste betrouwbare mechanisme voor de taal:
+
+- `formatter`: canonieke taalformatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `typechecker`: compiler of statische typechecker (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
+- `linter`: ecosysteem-linter (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `ast-check`: taalbewuste Pureline-AST-inspectie
+- `review`: menselijke of AI-ondersteunde codereview
+
+## Taaloverstijgende onderdrukkingsstandaard {#cross-language-suppression-standard}
+
+Wanneer een uitzondering op een `recommended`- of `required`-regel echt gerechtvaardigd is, onderdruk dan alleen dat specifieke regel-ID op het kleinst mogelijke bereik en vermeld altijd een korte reden:
+
+```text
+pureline-ignore <RULE-ID>: <mandatory reason>
+```
+
+Voorbeelden in verschillende opmerkingssyntaxen:
+
+```ts
+// pureline-ignore PL-CF-002: symmetric state transition branch
+```
+
+```python
+# pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
+```
+
+```lua
+-- pureline-ignore PL-LUA-003: external C host provides this global handle
+```
+
+```css
+/* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
+```
+
+Onderdrukkingen zonder regel-ID of zonder reden zijn ongeldig. Brede bestandsbrede onderdrukkingen moeten tijdens review worden afgewezen. Voor achterwaartse compatibiliteit blijft Novus `// pureline:allow-else <reason>` ondersteunen naast `pureline-ignore`.
+
+## Taalspecifieke toolingnotities {#language-specific-tooling-notes}
+
+**Novus-tooling:** de Novus-taalserver meldt `PL-CF-002`, `PL-FN-001`, `PL-STRUCT-001`, `PL-STRUCT-002` en `PL-NAME-001` onder de bron `pureline` wanneer `novus.pureline.enabled` is ingesteld. `.nvmd`-pagina's worden gecontroleerd via de `.nvh` die ze genereren, en de generator meldt fouten op de regel in het `.nvmd`-bestand. De drempelwaarden (30/50 regels per methode, 200 regels per bestand, 10 bestanden per map) zijn standaardwaarden die projecten kunnen aanpassen; de vrijstelling `// pureline:allow-else <reason>` moet een reden bevatten.
 
 **Toolingvereiste voor Emerald en Emvus:** gebruik aparte grammatica's voor `.ems` en `.ev`. De checker moet echte syntaxis en geresolveerde AST-constructies kunnen onderscheiden van tekstuele lookalikes; door macro's gegenereerde declaraties, afgeleide tuple- en lijstvormen, optionele haakjes bij methodedeclaraties en optionele puntkomma's in Emvus vereisen taalbewuste verwerking. Bestaande en nieuw toegevoegde profiel-ID's moeten in alle tools tot consistente diagnostiek leiden.
 
-**Versiebeheer:** Rust-regels gebruiken vaste `PL-RS-*`-ID's; regels voor Novus, React, Python, QML, Astro, HTML, CSS, Emerald en Emvus gebruiken respectievelijk de ID's `PL-NV-*`, `PL-REACT-*`, `PL-PY-*`, `PL-QML-*`, `PL-AS-*`, `PL-HTML-*`, `PL-CSS-*`, `PL-EMS-*` en `PL-EV-*`. De gevestigde ID's `PL-CORE-*`, `PL-CF-*`, `PL-JAVA-*`, `PL-JS-*`, `PL-TS-*`, `PL-GO-*` en `PL-CR-*` worden niet hernummerd. Versie 1.4 voegde `PL-CORE-022` en `PL-STRUCT-003` toe; versie 1.5 voegde `PL-RS-001`–`PL-RS-020` toe; versie 1.6 voegde `PL-NV-001`–`PL-NV-013`, `PL-REACT-001`–`PL-REACT-014` en `PL-RS-021`–`PL-RS-024` toe; versie 1.7 voegt `PL-PY-001`–`PL-PY-012`, `PL-QML-001`–`PL-QML-011`, `PL-AS-001`–`PL-AS-009`, `PL-HTML-001`–`PL-HTML-009` en `PL-CSS-001`–`PL-CSS-012` toe, zonder bestaande regels te hernummeren.
-
-**Talen in versie 1.7:** versie 1.7 voegt ook de profielen C# (`PL-CS-001`–`PL-CS-009`), Angular (`PL-NG-001`–`PL-NG-009`), Vue (`PL-VUE-001`–`PL-VUE-010`), GDScript (`PL-GD-001`–`PL-GD-010`), C (`PL-C-001`–`PL-C-009`), C++ (`PL-CPP-001`–`PL-CPP-008`), Lua (`PL-LUA-001`–`PL-LUA-012`), Dart (`PL-DART-001`–`PL-DART-012`), Flutter (`PL-FLUT-001`–`PL-FLUT-010`), V (`PL-V-001`–`PL-V-010`), Swift (`PL-SW-001`–`PL-SW-011`) en Kotlin (`PL-KT-001`–`PL-KT-011`) toe, zonder bestaande regels te hernummeren.
+**Versiebeheer:** bestaande regel-ID's worden nooit hernummerd. Zie [CHANGELOG.md](../../CHANGELOG.md) voor de volledige versiegeschiedenis van 1.4 tot en met 1.8.

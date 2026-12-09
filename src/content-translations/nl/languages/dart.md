@@ -1,6 +1,6 @@
 # Dart-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -48,6 +48,20 @@ final class Session {
 
 - Benoemde argumenten maken aanroepen expliciet (PL-CORE-007).
 - Gebruik positionele parameters alleen voor vanzelfsprekende hulpfuncties met één waarde.
+
+Benoemde parameters onderscheiden argumenten van hetzelfde type op de aanroepplaats.
+
+```text
+− Positional parameters                │ ✓ Pureline
+void resize(int width, int height) {   │ void resize({
+  // …                                 │   required int width,
+}                                      │   required int height,
+                                       │ }) {
+resize(1920, 1080);                    │   // …
+                                       │ }
+                                       │
+                                       │ resize(width: 1920, height: 1080);
+```
 
 ### PL-DART-004 — Async-code gebruikt `Future` en `Stream` voor hun eigen doel {#pl-dart-004--async-code-uses-future-and-stream-for-their-purpose}
 

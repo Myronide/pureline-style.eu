@@ -1,6 +1,6 @@
 # Swift Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachnative Regeln und ausdrückliche Profilausnahmen haben Vorrang vor sprachübergreifenden Syntaxpräferenzen. [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 
@@ -53,10 +53,10 @@ der ausgepackte Wert im Erfolgspfad gebraucht wird.
 ```text
 − if let                              │ ✓ Pureline
 if let user = users[id] {             │ guard let user = users[id] else {
-    return user.name                  │     return "Gast"
+    return user.name                  │     return "Guest"
 }                                     │ }
                                       │
-return "Gast"                         │ return user.name
+return "Guest"                        │ return user.name
 ```
 
 ### PL-SW-005 — Optionals werden sicher entpackt {#pl-sw-005--optionals-are-unwrapped-safely}

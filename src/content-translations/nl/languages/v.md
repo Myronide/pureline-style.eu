@@ -1,6 +1,6 @@
 # V-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -41,6 +41,18 @@ fn show_user() {
 	user := load_user(42) or { return }
 	println(user.name)
 }
+```
+
+Geef in een functie die een resultaat retourneert de voorkeur aan `!` om een ongewijzigde
+fout door te geven. Gebruik een `or`-blok wanneer het foutpad extra afhandeling nodig heeft.
+
+```text
+Explicit propagation                  │ ✓ Pureline
+config := load_config(path) or {      │ config := load_config(path)!
+    return err                        │ start(config)
+}                                     │
+                                      │
+start(config)                         │
 ```
 
 ### PL-V-004 — Gebruik optietypen voor afwezige waarden {#pl-v-004--use-option-types-for-absent-values}

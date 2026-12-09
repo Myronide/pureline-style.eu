@@ -1,6 +1,6 @@
 # TypeScript-codestijl
 
-[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Codestijlgids](../README.md) · [Oorspronkelijke specificatie 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Pas de [gedeelde kernregels](../README.md#shared-rules) samen met dit profiel toe. Taaleigen regels en expliciete profielvrijstellingen gaan voor op voorkeuren voor syntaxis die voor alle talen gelden. [Samenhang boven omvang](../core/structure.md) geldt overal.
 
@@ -26,11 +26,24 @@ function load(value: UserId): User {
 }
 ```
 
-Gebruik `unknown` voor werkelijk onbekende data:
+Gebruik `unknown` voor onvertrouwde invoer. Geef de voorkeur aan een benoemde type guard
+wanneer de validatie een domeinconcept beschrijft, zoals een geldige poort.
 
-```ts
-function parse(input: unknown): Config {
-}
+```text
+A · Inline validation                        │ ✓ Pureline · Named type guard
+function readPort(input: unknown): number {  │ function readPort(input: unknown): number {
+    if (typeof input !== "number"            │     if (!isPort(input)) {
+        || !Number.isInteger(input)          │         throw new InvalidPortError();
+        || input < 1 || input > 65535) {     │     }
+        throw new InvalidPortError();        │
+    }                                        │     return input;
+                                             │ }
+    return input;                            │
+}                                            │ function isPort(value: unknown): value is number {
+                                             │     return typeof value === "number"
+                                             │         && Number.isInteger(value)
+                                             │         && value >= 1 && value <= 65535;
+                                             │ }
 ```
 
 ### PL-TS-002 — Gebruik typen bewust {#pl-ts-002--use-types-deliberately}
@@ -132,3 +145,9 @@ session/state/
 session/transport/
 session/storage/
 ```
+
+### PL-TS-008 — Tooling {#pl-ts-008--tooling}
+
+- Voer in CI `tsc --noEmit` uit met `strict: true` ingeschakeld voor nieuwe en actief onderhouden projecten.
+- Combineer typecontrole met `typescript-eslint` (of Biome) en Prettier (of Biome) voor opmaak.
+- Gebruik nooit `@ts-ignore` zonder toelichting; geef de voorkeur aan het corrigeren van het type of gebruik, wanneer echt onvermijdelijk, `@ts-expect-error` met een specifieke reden.

@@ -1,6 +1,6 @@
 # Formato
 
-[Guía de estilo de código](../README.md) · [Especificación original 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guía de estilo de código](../README.md) · [Especificación original 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Formato {#formatting}
 
@@ -38,3 +38,9 @@ var server = Server.builder()
 ```
 
 Pureline distingue entre la expansión vertical innecesaria y la agrupación semántica con sentido.
+
+### PL-FMT-002 — Los formateadores canónicos tienen prioridad {#pl-fmt-002--canonical-formatters-take-precedence}
+
+Cuando un lenguaje dispone de un formateador oficial o estándar del proyecto (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`, `swift-format`, `ktlint`, `crystal tool format`, `v fmt`), ese formateador es la autoridad de formato.
+
+Pureline nunca exige ajustes manuales de líneas ni alineaciones que el formateador del proyecto desharía. Prefiere una estructura de expresiones clara en lugar de directivas de formato que luchen contra el formateador.

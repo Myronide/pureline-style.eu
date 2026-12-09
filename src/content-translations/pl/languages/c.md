@@ -1,6 +1,6 @@
 # C Code Style
 
-[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Przewodnik po stylu kodu](../README.md) · [Oryginalna specyfikacja 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Stosuj [reguły wspólne](../README.md#shared-rules) razem z tym profilem. Reguły natywne dla języka i jawne wyjątki profilu mają pierwszeństwo przed preferencjami składniowymi obowiązującymi we wszystkich językach. [Spójność ponad rozmiar](../core/structure.md) obowiązuje w całym profilu.
 
@@ -65,6 +65,23 @@ cleanup:
     }
     return result;
 }
+```
+
+Dla pojedynczego zasobu z dwiema prostymi ścieżkami powrotu preferuj zamykanie go
+bezpośrednio przed każdym powrotem. Wspólna etykieta czyszczenia przydaje się, gdy sprzątanie rośnie.
+
+```text
+Shared cleanup label              │ ✓ Pureline
+int status = read_header(file);   │ int status = read_header(file);
+if (status != OK) {               │ if (status != OK) {
+    goto cleanup;                 │     fclose(file);
+}                                 │     return status;
+                                  │ }
+status = read_body(file);         │
+                                  │ status = read_body(file);
+cleanup:                          │ fclose(file);
+    fclose(file);                 │ return status;
+    return status;                │
 ```
 
 ### PL-C-005 — Poprawność const i jawny stan {#pl-c-005--const-correctness-and-explicit-state}

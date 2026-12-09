@@ -1,6 +1,6 @@
 # Abstraktionen, Architektur und Abhängigkeiten
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 ## Regeln für Abstraktionen {#abstraction-rules}
 
@@ -28,6 +28,8 @@ shared domain contracts
 ---
 
 ## Architektur {#architecture}
+
+### PL-ARCH-002 — Klare Abhängigkeitsrichtung {#pl-arch-002--clear-dependency-direction}
 
 Pureline bevorzugt eine klare Abhängigkeitsrichtung.
 
@@ -61,6 +63,8 @@ network → session → storage → network
 ---
 
 ## Abhängigkeiten {#dependencies}
+
+### PL-ARCH-003 — Explizite Abhängigkeiten {#pl-arch-003--explicit-dependencies}
 
 Abhängigkeiten sollen in Konstruktoren, Funktionsparametern oder explizit verdrahteten Modulen sichtbar sein.
 

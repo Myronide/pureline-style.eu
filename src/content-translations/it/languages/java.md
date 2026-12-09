@@ -1,6 +1,6 @@
 # Stile del codice Java
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules) insieme a questo profilo. Le regole native del linguaggio e le eccezioni esplicite del profilo hanno la precedenza sulle preferenze di sintassi valide tra i linguaggi. [Coesione prima della dimensione](../core/structure.md) vale in ogni caso.
 
@@ -22,6 +22,8 @@ src/main/java/
 ```
 
 Evita le discariche generiche come `util/`, `manager/`, `misc/` o `helper/`, a meno che il pacchetto non abbia uno scopo reale e circoscritto.
+
+Un pacchetto Java contiene al massimo **8 tipi di primo livello / file sorgente di produzione** per impostazione predefinita (`PL-STRUCT-002`). I test, i sorgenti generati, `package-info.java` e `module-info.java` non contano. Dividi lungo confini di responsabilità reali piuttosto che per numeri arbitrari di file.
 
 ### PL-JAVA-002 — Nomi {#pl-java-002--naming}
 
@@ -133,6 +135,19 @@ streams
 
 La sintassi moderna dovrebbe ridurre il rumore, non introdurre novità fine a sé stesse.
 
+Preferisci un pattern `instanceof` quando una guardia controlla un tipo e il percorso
+di successo ha bisogno del valore con quel tipo.
+
+```text
+− Separate cast                      │ ✓ Pureline
+if (!(value instanceof String)) {   │ if (!(value instanceof String text)) {
+    return "";                       │     return "";
+}                                    │ }
+                                     │
+String text = (String) value;        │ return text.trim();
+return text.trim();                  │
+```
+
 ### PL-JAVA-007 — Preferire lo switch per le vere ramificazioni di stato {#pl-java-007--prefer-switch-for-real-state-branching}
 
 Preferito:
@@ -160,3 +175,9 @@ Gli stream sono incoraggiati quando migliorano la leggibilità. Usa un ciclo se 
 ### PL-JAVA-010 — Simmetria del ciclo di vita {#pl-java-010--lifecycle-symmetry}
 
 Tutto ciò che viene aperto, registrato, avviato, allocato o sottoscritto deve avere un percorso corrispondente altrettanto chiaro per chiudere, annullare la registrazione, fermare, rilasciare o annullare la sottoscrizione.
+
+### PL-JAVA-011 — Strumenti {#pl-java-011--tooling}
+
+- Applica la formattazione automaticamente in CI con il formatter concordato dal progetto (come Spotless con Palantir o google-java-format). Pureline non richiede formattazioni manuali che il formatter annullerebbe.
+- Esegui l'analisi statica (Checkstyle, SpotBugs o Error Prone) in CI e tratta i nuovi avvisi in modo intenzionale anziché silenziarli con `@SuppressWarnings` generici.
+- Testa i percorsi normali, non validi e di errore con JUnit 5, mantenendo i test concentrati sul comportamento osservabile.

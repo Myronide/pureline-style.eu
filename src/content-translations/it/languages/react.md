@@ -1,6 +1,6 @@
 # Stile del codice React
 
-[Guida allo stile del codice](../README.md) · [Specifica originale 1.7](../../../PURELINE_SPECIFICATION_1.7.md)
+[Guida allo stile del codice](../README.md) · [Specifica originale 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
 
 Applica le [regole condivise del core](../README.md#shared-rules), il [profilo JavaScript](javascript.md) e il [profilo TypeScript](typescript.md) insieme a questo profilo. Il profilo React ha come obiettivo **React 19 con TypeScript in modalità strict**, con bundling tramite Vite e routing con react-router. I componenti sono funzioni. Pureline legge un componente come una piccola pipeline: props in ingresso, guardie, valori derivati, markup in uscita.
 
@@ -51,6 +51,17 @@ export function UserPanel({ query }: UserPanelProps) {
 ```
 
 Evita i ternari annidati nel JSX. Calcola il ramo in una costante con nome oppure ritornalo da una guardia. È ammesso un singolo ternario per una semplice scelta tra due alternative dentro il JSX.
+
+```text
+− Conditional JSX                            │ ✓ Pureline
+function Profile({ user }: ProfileProps) {   │ function Profile({ user }: ProfileProps) {
+    return user === null                     │     if (user === null) {
+        ? <SignInPrompt />                   │         return <SignInPrompt />;
+        : <ProfileCard user={user} />;       │     }
+}                                            │
+                                             │     return <ProfileCard user={user} />;
+                                             │ }
+```
 
 ### PL-REACT-003 — Gli hook sono incondizionati e di primo livello {#pl-react-003--hooks-are-unconditional-and-top-level}
 
@@ -148,3 +159,9 @@ Gli effetti collaterali appartengono ai gestori di eventi e agli effetti ([PL-RE
 ### PL-REACT-014 — Il routing è un confine {#pl-react-014--routing-is-a-boundary}
 
 Le route associano gli URL alle schermate. Tieni le definizioni delle route in un solo posto. Un componente di route recupera o riceve i propri dati al confine e passa props semplici ai componenti di presentazione. I componenti di presentazione non leggono essi stessi l'URL.
+
+### PL-REACT-015 — Strumenti {#pl-react-015--tooling}
+
+- Esegui `tsc --noEmit` in modalità strict, ESLint con `eslint-plugin-react-hooks` (o le regole equivalenti di Biome) e i controlli di formattazione con Prettier o Biome in CI.
+- Tratta le violazioni di `rules-of-hooks` come errori di build e gestisci in modo intenzionale gli avvisi di `exhaustive-deps` con un motivo documentato quando soppressi.
+- Testa il comportamento dei componenti visibile all'utente (percorsi di caricamento, errore, stato vuoto e interazione) piuttosto che i dettagli dello stato interno.
