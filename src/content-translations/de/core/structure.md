@@ -1,6 +1,6 @@
 # Klassen, Module und Ordnerdichte
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Klassen und Module {#classes-and-modules}
 
@@ -64,7 +64,6 @@ Wird das Limit überschritten, teile das Paket oder den Ordner nach Verantwortun
 | JavaScript | Höchstens 10 produktive Quellmodule pro Feature-/Quellordner |
 | TypeScript | Höchstens 10 produktive Quellmodule pro Feature-/Quellordner |
 | React | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-/Komponentenordner |
-| Angular | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
 | Vue | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
 | Astro | Höchstens 10 Komponentendateien pro `src/components/`-Ordner |
 | CSS | Höchstens 10 Stylesheets pro Stylesheet-Ordner |
@@ -72,17 +71,10 @@ Wird das Limit überschritten, teile das Paket oder den Ordner nach Verantwortun
 | Rust | Höchstens 10 von Hand gepflegte produktive `.rs`-Dateien pro Feature-/Quellordner |
 | Novus | Höchstens 10 `.nv`- / `.nvh`-Dateien pro Paketordner |
 | Python | Höchstens 10 von Hand gepflegte Module pro Paket |
-| QML | Höchstens 10 QML-Komponentendateien pro Komponentenordner |
-| C# | Höchstens 10 von Hand gepflegte Quelldateien pro Namespace-Ordner |
-| GDScript | Höchstens 10 von Hand gepflegte Skriptdateien pro Ordner |
 | C | Höchstens 10 von Hand gepflegte `.c`- und `.h`-Dateien pro Feature-Ordner |
 | C++ | Höchstens 10 von Hand gepflegte `.hpp`- und `.cpp`-Dateien pro Quellordner |
-| Lua | Höchstens 10 von Hand gepflegte Lua-Module pro Ordner |
 | Dart | Höchstens 10 von Hand gepflegte Quelldateien pro Ordner unter `lib/` |
 | Flutter | Höchstens 10 von Hand gepflegte Quelldateien pro Feature-Ordner |
-| V | Höchstens 10 von Hand gepflegte `.v`-Quelldateien pro Modulordner |
-| Swift | Höchstens 10 von Hand gepflegte `.swift`-Dateien pro Quellordner |
-| Kotlin | Höchstens 10 von Hand gepflegte `.kt`-Quelldateien pro Paketordner |
 
 HTML-Seiten folgen der Routen- oder Template-Struktur der Website statt einer Modulanzahl pro Ordner.
 

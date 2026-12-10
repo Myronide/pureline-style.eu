@@ -144,4 +144,42 @@ function handleEverything(request) {
     Config::default()
 }
 `,
+  emerald: `namespace App::Orders;
+
+use App::Model::Order;
+
+public class OrderService {
+    public Receipt submit(Order order) {
+        if (order != null) {
+            if (order.active()) {
+                Int tmp = order.total();
+                if (tmp > 0) {
+                    return pay(order, tmp);
+                } else {
+                    throw new InvalidOrderError();
+                }
+            }
+        }
+        return null;
+    }
+}
+`,
+  novus: `package orders
+
+define class OrderService {
+    method submit(Order order): Receipt {
+        if (order != null) {
+            if (order.active()) {
+                var tmp = order.total()
+                if (tmp > 0) {
+                    return pay(order, tmp)
+                } else {
+                    return null
+                }
+            }
+        }
+        return null
+    }
+}
+`,
 };

@@ -1,6 +1,6 @@
 # Error Handling
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Error Handling
 
@@ -26,7 +26,7 @@ except json.JSONDecodeError as error:
 
 ### PL-ERR-002 — Distinguish Expected Failures from Bugs
 
-Model expected, recoverable failures with the language's explicit error mechanism: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typed exceptions in Java/Python/C#, or discriminated unions in TypeScript.
+Model expected, recoverable failures with the language's explicit error mechanism: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typed exceptions in Java/Python, or discriminated unions in TypeScript.
 
 Reserve panics, fatal aborts, and unchecked exceptions for broken invariants or unrecoverable startup errors—never for routine invalid user input or missing remote records.
 

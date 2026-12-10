@@ -10,7 +10,13 @@ import { NotFound } from "./NotFound";
 
 function DocNav() {
   const { t, locale } = useI18n();
-  const groupLabel: Record<string, Parameters<typeof t>[0]> = { Start: "docs.nav.start", "Core rules": "docs.nav.core", Languages: "docs.nav.languages", Reference: "docs.nav.reference" };
+  const groupLabel: Record<string, Parameters<typeof t>[0]> = {
+    Start: "docs.nav.start",
+    "Core rules": "docs.nav.core",
+    Languages: "docs.nav.languages",
+    "More languages": "docs.nav.moreLanguages",
+    Reference: "docs.nav.reference",
+  };
   return (
     <>
       {nav.map((g) => (
@@ -22,7 +28,7 @@ function DocNav() {
                 <NavLink
                   to={docPath(d.slug)}
                   end
-                  className={({ isActive }) => `-ml-px block rounded-r-md border-l py-1.5 pl-4 text-sm leading-snug transition-colors ${isActive ? "border-accent bg-raised text-fg" : "border-transparent text-muted hover:border-line hover:bg-raised/50 hover:text-fg"}`}
+                  className={({ isActive }) => `-ml-px block rounded-r-md border-l py-1.5 pl-4 text-sm leading-snug transition-all duration-200 ${isActive ? "border-accent bg-raised text-fg" : "border-transparent text-muted hover:border-line hover:bg-raised/50 hover:pl-4.5 hover:text-fg"}`}
                 >
                   <span className="flex items-center gap-2.5">
                     <LanguageLogo slug={d.slug} className="size-4 shrink-0" />
@@ -39,13 +45,44 @@ function DocNav() {
 }
 
 function Toc({ items }: { items: { id: string; text: string; level: number }[] }) {
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
+
+  useEffect(() => {
+    setActiveId(items[0]?.id ?? "");
+    const elements = items.map((h) => document.getElementById(h.id)).filter((el): el is HTMLElement => !!el);
+    if (!elements.length || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-80px 0px -65% 0px", threshold: 0 },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [items]);
+
   return (
     <ul className="space-y-1.5 border-l border-line text-sm">
-      {items.map((h) => (
-        <li key={h.id}>
-          <a href={`#${h.id}`} className={`-ml-px block border-l border-transparent text-muted transition-colors hover:border-accent hover:text-fg ${h.level === 3 ? "pl-6 text-[13px] leading-snug" : "pl-3"}`}>{h.text}</a>
-        </li>
-      ))}
+      {items.map((h) => {
+        const active = h.id === activeId;
+        return (
+          <li key={h.id}>
+            <a
+              href={`#${h.id}`}
+              className={`-ml-px block border-l transition-colors duration-200 ${active ? "border-accent font-medium text-fg" : "border-transparent text-muted hover:border-line hover:text-fg"} ${h.level === 3 ? "pl-6 text-[13px] leading-snug" : "pl-3"}`}
+            >
+              {h.text}
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -111,6 +148,12 @@ export function Docs() {
     localStorage.setItem("pureline-machine", on ? "1" : "0");
     setShowMachine(on);
   };
+  useEffect(() => {
+    if (doc) {
+      document.title = `${docTitle(doc, locale)} · Pureline Style`;
+    }
+  }, [doc, locale]);
+
   if (!doc) {
     return <NotFound />;
   }
@@ -165,12 +208,24 @@ export function Docs() {
         {machine && !manual && <LiveTranslateBar docKey={docKey} locale={locale} slug={slug} body={base} onDone={setLive} />}
         <div className="doc prose prose-invert max-w-none"><Markdown slug={slug}>{body}</Markdown></div>
         <div className="mt-20 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm">
-          {prev ? <Link to={docPath(prev.slug)} className="flex items-center gap-2 text-muted hover:text-fg"><Icon name="lucide:arrow-left" />{docTitle(prev, locale)}</Link> : <span />}
-          {next ? <Link to={docPath(next.slug)} className="flex items-center gap-2 text-muted hover:text-fg">{docTitle(next, locale)}<Icon name="lucide:arrow-right" /></Link> : <span />}
+          {prev ? <Link to={docPath(prev.slug)} className="group flex items-center gap-2 text-muted transition-colors duration-200 hover:text-fg"><Icon name="lucide:arrow-left" className="transition-transform duration-200 group-hover:-translate-x-0.5" />{docTitle(prev, locale)}</Link> : <span />}
+          {next ? <Link to={docPath(next.slug)} className="group flex items-center gap-2 text-muted transition-colors duration-200 hover:text-fg">{docTitle(next, locale)}<Icon name="lucide:arrow-right" className="transition-transform duration-200 group-hover:translate-x-0.5" /></Link> : <span />}
         </div>
-        <a href={`${repoUrl}/blob/HEAD/${slug.startsWith("PURELINE") ? slug : `docs/code-style/${slug}`}.md`} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg">
-          <Icon name="lucide:pencil" className="size-3.5" /> {t("docs.viewSource")}
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+          <a href={`${repoUrl}/blob/HEAD/${slug.startsWith("PURELINE") ? slug : `docs/code-style/${slug}`}.md`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-fg">
+            <Icon name="lucide:pencil" className="size-3.5" /> {t("docs.viewSource")}
+          </a>
+          {slug.startsWith("languages/") && slug !== "languages/README" && specVersion && (
+            <a
+              href={`${import.meta.env.BASE_URL}pureline-${specVersion}-${slug.slice("languages/".length)}.md`}
+              download={`pureline-${specVersion}-${slug.slice("languages/".length)}.md`}
+              className="inline-flex items-center gap-1.5 text-accent transition-opacity hover:opacity-80"
+            >
+              <Icon name="lucide:download" className="size-3.5" />
+              {t("docs.downloadBundle", { file: `pureline-${specVersion}-${slug.slice("languages/".length)}.md` })}
+            </a>
+          )}
+        </div>
       </article>
 
       {toc.length > 1 && (

@@ -1,6 +1,6 @@
 # Python Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules) zusammen mit diesem Profil an. Python ist einrückungsbasiert, daher gelten die Klammerregeln des [JavaScript-Profils](javascript.md) nicht. Pureline Python folgt **PEP 8**, den **Typannotationen nach PEP 484** und dem Formatter, den das Projekt verwendet ([ruff](https://docs.astral.sh/ruff/) oder black). [Kohäsion vor Größe](../core/structure.md) gilt durchgängig.
 

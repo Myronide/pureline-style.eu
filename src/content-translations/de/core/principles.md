@@ -1,6 +1,6 @@
 # Grundprinzipien
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Pureline Core {#pureline-core}
 

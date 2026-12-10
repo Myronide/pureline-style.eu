@@ -1,6 +1,6 @@
 # Lebenszyklus und Nebenläufigkeit
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Lebenszyklus und Nebenläufigkeit {#lifecycle-and-concurrency}
 
@@ -10,7 +10,7 @@ Ressourcen und Hintergrundarbeit brauchen sichtbare Eigentümer. Pureline bevorz
 
 Jede Ressource, die geöffnet, angefordert, allokiert, registriert oder abonniert wird, braucht einen ebenso sichtbaren Gegenpfad zum Schließen, Freigeben, Entfernen, Abmelden oder Kündigen.
 
-Bevorzuge sprachnative lexikalische Scopes gegenüber manuellem Aufräumen, wann immer verfügbar: RAII/`Drop` in Rust und C++, `with` in Python, `using` in C#, `try-with-resources` in Java, `defer` in Go und `scoped` in Emvus.
+Bevorzuge sprachnative lexikalische Scopes gegenüber manuellem Aufräumen, wann immer verfügbar: RAII/`Drop` in Rust und C++, `with` in Python, `try-with-resources` in Java, `defer` in Go und `scoped` in Emvus.
 
 ```python
 with open(path, encoding="utf-8") as handle:

@@ -1,8 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 150 1215 950">
-  <polygon fill="#8a1cff" points="35,160 295,160 625,490 450,672 35,220"/>
-  <polygon fill="#5b0fe0" points="35,220 300,510 35,770"/>
-  <polygon fill="#4a12d0" points="35,770 300,510 340,560 340,1090 35,1090"/>
-  <polygon fill="#2f7bff" points="955,160 1220,160 1220,220 915,555 625,870 450,672 625,490"/>
-  <polygon fill="#0a6cf0" points="1220,220 955,510 1220,775"/>
-  <polygon fill="#0a82ff" points="1220,775 955,510 915,555 915,1090 1220,1090"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="pl-grad" x1="35" y1="50" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b3dff"/>
+      <stop offset="55%" stop-color="#3b6bff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f0f18" stroke="#232337" stroke-width="2"/>
+  <path
+    fill="#e8e8f2"
+    fill-rule="evenodd"
+    d="M12 15H23C27.8 15 31 18.1 31 22.7C31 27.3 27.8 30.4 23 30.4H18V43H12ZM18 20V25.4H22.5C24.5 25.4 25.6 24.3 25.6 22.7C25.6 21.1 24.5 20 22.5 20Z"
+  />
+  <path fill="#e8e8f2" d="M35 15H41V37.4H52V43H35Z"/>
+  <rect x="35" y="47.5" width="17" height="4.5" rx="2.25" fill="url(#pl-grad)"/>
 </svg>

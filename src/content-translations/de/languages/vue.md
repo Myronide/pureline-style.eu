@@ -1,6 +1,6 @@
 # Vue Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules), das [JavaScript-Profil](javascript.md) und das [TypeScript-Profil](typescript.md) zusammen mit diesem Profil an. Das Vue-Profil zielt auf **Vue 3 mit der Composition API, `<script setup>` und TypeScript im Strict-Modus**. Eine Komponente liest sich wie eine kleine Pipeline: typisierte Eingaben, wiederverwendbare Logik, abgeleitete Werte, Markup.
 

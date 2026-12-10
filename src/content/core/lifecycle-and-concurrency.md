@@ -1,6 +1,6 @@
 # Lifecycle and Concurrency
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Lifecycle and Concurrency
 
@@ -10,7 +10,7 @@ Resources and background work must have visible owners. Pureline prefers scoped 
 
 Every resource that is opened, acquired, allocated, registered, or subscribed must have an equally visible close, release, free, unregister, or unsubscribe path.
 
-Prefer language-native lexical scoping over manual cleanup whenever available: RAII/`Drop` in Rust and C++, `with` in Python, `using` in C#, `try-with-resources` in Java, `defer` in Go, and `scoped` in Emvus.
+Prefer language-native lexical scoping over manual cleanup whenever available: RAII/`Drop` in Rust and C++, `with` in Python, `try-with-resources` in Java, `defer` in Go, and `scoped` in Emvus.
 
 ```python
 with open(path, encoding="utf-8") as handle:

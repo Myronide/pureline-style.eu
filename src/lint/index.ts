@@ -39,8 +39,58 @@ export const rules: Rule[] = [
   preferUnion,
 ];
 
-/** Doc slug that explains a rule, e.g. `core/control-flow`. */
-export const docsFor = (rule: string) => rules.find((r) => r.id === rule)?.docs ?? "";
+const RULE_DOCS_PREFIX: [RegExp, string][] = [
+  [/^PL-TS-/, "languages/typescript"],
+  [/^PL-JS-/, "languages/javascript"],
+  [/^PL-JAVA-/, "languages/java"],
+  [/^PL-RS-/, "languages/rust"],
+  [/^PL-PY-/, "languages/python"],
+  [/^PL-GO-/, "languages/go"],
+  [/^PL-CR-/, "languages/crystal"],
+  [/^PL-EMS-/, "languages/emerald"],
+  [/^PL-EV-/, "languages/emvus"],
+  [/^PL-NV-/, "languages/novus"],
+  [/^PL-ASTRO-/, "languages/astro"],
+  [/^PL-HTML-/, "languages/html"],
+  [/^PL-CSS-/, "languages/css"],
+  [/^PL-CF-/, "core/control-flow"],
+  [/^PL-NAME-/, "core/naming"],
+  [/^PL-FN-/, "core/functions"],
+  [/^PL-FMT-/, "core/formatting"],
+  [/^PL-CMT-/, "core/comments"],
+  [/^PL-STRUCT-/, "core/structure"],
+  [/^PL-ERR-/, "core/error-handling"],
+  [/^PL-CORE-/, "core/principles"],
+];
+
+/** Doc slug that explains a rule, e.g. `core/control-flow` or `languages/rust`. */
+export const docsFor = (rule: string) =>
+  rules.find((r) => r.id === rule)?.docs ?? RULE_DOCS_PREFIX.find(([re]) => re.test(rule))?.[1] ?? "overview";
+
+/** Filters out issues explicitly suppressed via `pureline-ignore <RULE-ID>: <reason>` on the same or previous line. */
+function applyIgnores(code: string, issues: Issue[]): Issue[] {
+  if (!issues.length || !code.includes("pureline-ignore")) {
+    return issues;
+  }
+  const lines = code.split("\n");
+  const suppressed = new Map<number, Set<string>>();
+  const add = (lineNum: number, ruleId: string) => {
+    let set = suppressed.get(lineNum);
+    if (!set) {
+      set = new Set();
+      suppressed.set(lineNum, set);
+    }
+    set.add(ruleId);
+  };
+  lines.forEach((line, idx) => {
+    const match = /pureline-ignore\s+(PL-[A-Z0-9-]+)\s*:\s*\S/.exec(line);
+    if (!match) return;
+    const lineNum = idx + 1;
+    add(lineNum, match[1]!);
+    add(lineNum + 1, match[1]!);
+  });
+  return issues.filter((issue) => !suppressed.get(issue.line)?.has(issue.rule));
+}
 
 const MAX_PASSES = 40;
 
@@ -60,21 +110,25 @@ function withPositions(code: string, issues: Issue[]): Issue[] {
 }
 
 export function analyze(code: string, lang: Lang): Issue[] {
-  if (lang === "python") return withPositions(code, analyzePython(code));
-  if (lang === "rust") return withPositions(code, analyzeRust(code));
-  if (lang === "go") return withPositions(code, analyzeGo(code));
-  if (lang === "crystal") return withPositions(code, analyzeCrystal(code));
-  if (lang === "emvus") return withPositions(code, analyzeEmvus(code));
-  if (lang === "emerald") return withPositions(code, analyzeEmerald(code));
-  if (lang === "novus") return withPositions(code, analyzeNovus(code));
-  if (lang === "qml") return withPositions(code, analyzeQml(code));
-  if (lang === "astro") return withPositions(code, analyzeAstro(code, (inner) => analyze(inner, "typescript")));
-  if (lang === "html") return withPositions(code, analyzeHtml(code));
-  if (lang === "css") return withPositions(code, analyzeCss(code));
-  const { findings, position } = collect(code, lang);
-  return findings
-    .map((f) => ({ ...f, ...position(f.start), fixable: !!f.edits?.length }))
-    .sort((a, b) => a.start - b.start || a.rule.localeCompare(b.rule));
+  let result: Issue[];
+  if (lang === "python") result = withPositions(code, analyzePython(code));
+  else if (lang === "rust") result = withPositions(code, analyzeRust(code));
+  else if (lang === "go") result = withPositions(code, analyzeGo(code));
+  else if (lang === "crystal") result = withPositions(code, analyzeCrystal(code));
+  else if (lang === "emvus") result = withPositions(code, analyzeEmvus(code));
+  else if (lang === "emerald") result = withPositions(code, analyzeEmerald(code));
+  else if (lang === "novus") result = withPositions(code, analyzeNovus(code));
+  else if (lang === "qml") result = withPositions(code, analyzeQml(code));
+  else if (lang === "astro") result = withPositions(code, analyzeAstro(code, (inner) => analyze(inner, "typescript")));
+  else if (lang === "html") result = withPositions(code, analyzeHtml(code));
+  else if (lang === "css") result = withPositions(code, analyzeCss(code));
+  else {
+    const { findings, position } = collect(code, lang);
+    result = findings
+      .map((f) => ({ ...f, ...position(f.start), fixable: !!f.edits?.length }))
+      .sort((a, b) => a.start - b.start || a.rule.localeCompare(b.rule));
+  }
+  return applyIgnores(code, result);
 }
 
 export function applyEdits(code: string, edits: Edit[]): string {

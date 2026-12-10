@@ -10,7 +10,7 @@ export interface Missing {
   tokens: Record<string, string>;
 }
 
-export const LIVE_LOCALES = ["de", "es", "fr", "it", "nl"] as const;
+export const LIVE_LOCALES = ["de"] as const;
 export type LiveLocale = (typeof LIVE_LOCALES)[number];
 
 const missingFiles = import.meta.glob<Record<string, Missing[]>>("../content-i18n/*/_missing.json", { import: "default" });

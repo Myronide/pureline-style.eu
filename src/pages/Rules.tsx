@@ -53,9 +53,9 @@ export function Rules() {
             role="switch"
             aria-checked={automated}
             onClick={() => setAutomated(!automated)}
-            className={`inline-flex shrink-0 items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm transition-colors ${automated ? "border-accent/50 bg-accent/10 text-accent" : "border-line text-muted hover:text-fg"}`}
+            className={`btn-smooth inline-flex shrink-0 items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm ${automated ? "border-accent/50 bg-accent/10 text-accent shadow-[0_0_20px_-8px_rgb(34_211_238/0.5)]" : "border-line text-muted hover:text-fg"}`}
           >
-            <span className={`size-2 rounded-full ${automated ? "bg-accent" : "bg-muted/50"}`} />
+            <span className={`size-2 rounded-full transition-colors duration-200 ${automated ? "bg-accent" : "bg-muted/50"}`} />
             {t("rules.automated")}
           </button>
         </div>
@@ -69,7 +69,7 @@ export function Rules() {
                 type="button"
                 onClick={() => setProfile(name)}
                 aria-pressed={active}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm transition-colors ${active ? "bg-fg text-bg" : "text-muted hover:bg-raised hover:text-fg"}`}
+                className={`btn-smooth whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm ${active ? "bg-fg text-bg shadow-sm" : "text-muted hover:bg-raised hover:text-fg"}`}
               >
                 {name === "All" ? t("rules.all") : label(name)}
               </button>

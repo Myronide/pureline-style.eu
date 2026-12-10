@@ -1,6 +1,6 @@
 # Tooling, Schweregrade und stabile Regel-IDs
 
-[Code-Style-Leitfaden](README.md) · [Originalspezifikation 1.8](../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](README.md) · [Originalspezifikation 2.0](../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Tooling-Modell {#tooling-model}
 
@@ -45,9 +45,9 @@ Pureline-Regeln fallen in drei Schweregradklassen, damit das Tooling echte Fehle
 
 Jede Regel wird über den leichtgewichtigsten verlässlichen Mechanismus der jeweiligen Sprache durchgesetzt:
 
-- `formatter`: kanonischer Sprach-Formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `formatter`: kanonischer Sprach-Formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`)
 - `typechecker`: Compiler oder statischer Typchecker (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
-- `linter`: Linter aus dem Ökosystem (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `linter`: Linter aus dem Ökosystem (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`)
 - `ast-check`: sprachbewusste AST-Prüfung durch Pureline
 - `review`: menschliches oder KI-gestütztes Code-Review
 
@@ -69,10 +69,6 @@ Beispiele für verschiedene Kommentarsyntaxen:
 # pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
 ```
 
-```lua
--- pureline-ignore PL-LUA-003: external C host provides this global handle
-```
-
 ```css
 /* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
 ```
@@ -85,4 +81,4 @@ Unterdrückungen ohne Regel-ID oder ohne Begründung sind ungültig. Pauschale d
 
 **Tooling-Anforderung für Emerald und Emvus:** Verwende getrennte Grammatiken für `.ems` und `.ev`. Der Checker muss echte Syntax und aufgelöste AST-Konstrukte von textuellen Doppelgängern unterscheiden; makrogenerierte Deklarationen, inferierte Tupel-/Listenformen, optionale Klammern bei Methodendeklarationen und optionale Emvus-Semikolons erfordern sprachbewusste Verarbeitung. Bestehende und neu hinzugefügte Profil-IDs müssen in allen Werkzeugen konsistente Diagnosen erzeugen.
 
-**Versionierung:** Bestehende Regel-IDs werden niemals neu nummeriert. Siehe [CHANGELOG.md](../../CHANGELOG.md) für die vollständige Versionshistorie von 1.4 bis 1.8.
+**Versionierung:** Bestehende Regel-IDs werden niemals neu nummeriert. Siehe [CHANGELOG.md](../../CHANGELOG.md) für die vollständige Versionshistorie von 1.4 bis 2.0.

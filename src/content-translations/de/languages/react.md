@@ -1,6 +1,6 @@
 # React Code Style
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wende die [gemeinsamen Kernregeln](../README.md#shared-rules), das [JavaScript-Profil](javascript.md) und das [TypeScript-Profil](typescript.md) zusammen mit diesem Profil an. Das React-Profil zielt auf **React 19 mit TypeScript im Strict-Modus**, gebündelt mit Vite und geroutet mit react-router. Komponenten sind Funktionen. Pureline liest eine Komponente als kleine Pipeline: Props hinein, Guards, abgeleitete Werte, Markup heraus.
 

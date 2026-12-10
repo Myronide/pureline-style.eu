@@ -1,4 +1,4 @@
-// Translates the guide (src/content, without the specification) into German, Spanish, French, Italian and Dutch.
+// Translates the guide (src/content, without the specification) into German.
 // Runs once at build time with local Helsinki-NLP models (Xenova ONNX builds). No API key, no external service.
 // Results go to src/content-i18n/<locale>/ and a sentence cache in scripts/translation-cache/ keeps reruns fast.
 // The deploy only runs it with --cache-only (instant); the slow model run lives in .github/workflows/translate.yml.
@@ -14,10 +14,6 @@ const CACHE = join(ROOT, "scripts/translation-cache");
 
 const MODELS = {
   de: "Xenova/opus-mt-en-de",
-  es: "Xenova/opus-mt-en-es",
-  fr: "Xenova/opus-mt-en-fr",
-  it: "Xenova/opus-mt-en-it",
-  nl: "Xenova/opus-mt-en-nl",
 };
 
 const BATCH = 8;

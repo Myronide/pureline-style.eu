@@ -118,6 +118,253 @@
   background-image: linear-gradient(100deg, var(--color-violet), var(--color-blue) 55%, var(--color-accent));
 }
 
+@utility brand-gradient-animated {
+  background-image: linear-gradient(110deg, var(--color-violet), var(--color-blue) 45%, var(--color-accent) 75%, var(--color-violet));
+  background-size: 220% 220%;
+  animation: gradient-shift 9s ease infinite;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glow-float {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-48%, 10px, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-52%, -6px, 0) scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lang-label-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lang-sweep {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.lang-label-swap {
+  display: inline-block;
+  animation: lang-label-in 0.34s var(--ease-out-expo) both;
+}
+
+.lang-stage {
+  transition:
+    opacity 0.22s var(--ease-out-expo),
+    filter 0.22s var(--ease-out-expo),
+    transform 0.28s var(--ease-out-expo);
+  will-change: opacity, filter, transform;
+}
+
+.lang-stage-switching {
+  opacity: 0.35;
+  filter: blur(5px);
+  transform: translate3d(0, 4px, 0) scale(0.996);
+}
+
+.lang-sweep-bar {
+  animation: lang-sweep 0.45s var(--ease-out-expo) both;
+}
+
+.page-enter {
+  animation: page-in 0.42s var(--ease-out-expo) both;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.animate-glow-float {
+  animation: glow-float 12s var(--ease-in-out-sine) infinite alternate;
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 7s var(--ease-in-out-sine) infinite;
+}
+
+/* Scroll-triggered reveal elements (controlled by Reveal component). */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal.is-visible .rule-line {
+  animation: rule-draw 0.6s var(--ease-out-expo) both;
+  transform-origin: left center;
+}
+
+/* Subtle interactive polish for floating islands and cards. */
+.island-interactive {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s var(--ease-out-expo),
+    transform 0.3s var(--ease-out-expo);
+}
+.island-interactive:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-line));
+  box-shadow: 0 22px 55px -20px rgb(0 0 0 / 0.85), 0 0 28px -12px color-mix(in srgb, var(--color-violet) 28%, transparent);
+}
+
+/* Pointer-aware spotlight on profile cards. */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 12%, transparent),
+    color-mix(in srgb, var(--color-violet) 6%, transparent) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.3s ease;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Smooth button tactile feel. */
+.btn-smooth {
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    color 0.2s ease;
+}
+.btn-smooth:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-smooth:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter,
+  .animate-fade-up,
+  .animate-glow-float,
+  .animate-aura-pulse,
+  .brand-gradient-animated,
+  .lang-label-swap,
+  .lang-sweep-bar,
+  .reveal.is-visible .rule-line {
+    animation: none !important;
+  }
+  .lang-stage,
+  .lang-stage-switching {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-smooth,
+  .island-interactive,
+  .spotlight-card::before {
+    transition: none !important;
+  }
+  .btn-smooth:hover:not(:disabled),
+  .btn-smooth:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
 .doc {
   --tw-prose-body: #cfcfe0;
   --tw-prose-headings: var(--color-fg);
@@ -158,3 +405,15 @@
   background: transparent !important;
 }
 .shiki-wrap .shiki code { font: inherit; }
+
+.mini-code .shiki-wrap {
+  @apply rounded-xl border-line/70 bg-bg/70;
+}
+.mini-code .shiki-wrap .shiki {
+  @apply p-3.5 text-[12px] leading-[1.6];
+}
+
+/* Prevent double borders when Code is rendered inside Markdown CodeBlock. */
+.code-block .shiki-wrap {
+  @apply rounded-none border-0 bg-transparent;
+}

@@ -29,10 +29,14 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
     setTimeout(() => setCopied(false), 1500);
   };
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-lg border border-line bg-surface">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2 text-xs text-muted">
+    <div className="code-block not-prose my-6 overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-line/90">
+      <div className="flex items-center justify-between border-b border-line/80 bg-raised/35 px-4 py-2 text-xs text-muted">
         <span className="font-mono uppercase tracking-wider">{lang || "text"}</span>
-        <button onClick={copy} className="flex cursor-pointer items-center gap-1.5 transition-colors hover:text-fg">
+        <button
+          type="button"
+          onClick={copy}
+          className={`flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-0.5 transition-colors ${copied ? "text-accent" : "hover:bg-raised hover:text-fg"}`}
+        >
           <Icon name={copied ? "lucide:check" : "lucide:copy"} className="size-3.5" />
           {copied ? t("code.copied") : t("code.copy")}
         </button>
@@ -74,8 +78,13 @@ export function Markdown({ slug, children }: { slug: string; children: string })
             return <h3 id={id}>{children}</h3>;
           }
           return (
-            <h3 id={id} className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-              <span className="rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent">{rule[1]}</span>
+            <h3 id={id} className="group flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <a
+                href={`#${id}`}
+                className="rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent no-underline transition-colors hover:border-accent/60 hover:bg-accent/15 hover:no-underline"
+              >
+                {rule[1]}
+              </a>
               <span>{rule[2]}</span>
             </h3>
           );

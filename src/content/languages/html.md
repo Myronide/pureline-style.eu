@@ -1,6 +1,6 @@
 # HTML Code Style
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile. HTML is the structure of a document. Pureline HTML uses **semantic elements**, keeps presentation in CSS, and keeps behaviour in JavaScript. Pureline HTML targets **HTML Living Standard** documents and the framework templates that produce them (Astro, JSX templates excluded: see the framework profiles).
 

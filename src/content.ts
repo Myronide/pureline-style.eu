@@ -36,14 +36,33 @@ const SPEC_SLUG = /^PURELINE_SPECIFICATION_(\d+(?:\.\d+)*)$/;
 const specSlug = [...docs.keys()].find((s) => SPEC_SLUG.test(s));
 export const specVersion = specSlug?.match(SPEC_SLUG)?.[1] ?? "";
 
+/** Primary languages in priority order: Java first, closely followed by Rust, TypeScript, Emerald, and Novus. */
+export const PRIMARY_LANGUAGE_SLUGS = [
+  "languages/java",
+  "languages/rust",
+  "languages/typescript",
+  "languages/emerald",
+  "languages/novus",
+] as const;
+
+const primarySet = new Set<string>(PRIMARY_LANGUAGE_SLUGS);
+const primaryRank = (slug: string) => {
+  const index = PRIMARY_LANGUAGE_SLUGS.indexOf(slug as (typeof PRIMARY_LANGUAGE_SLUGS)[number]);
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+};
+
+export const primaryLanguageDocs = PRIMARY_LANGUAGE_SLUGS.map((s) => docs.get(s)).filter((d): d is Doc => !!d);
+export const otherLanguageDocs = pick("languages/").filter((d) => !primarySet.has(d.slug));
+export const languageDocs = [...primaryLanguageDocs, ...otherLanguageDocs];
+
 export const nav: NavGroup[] = [
   { label: "Start", docs: named(INDEX_SLUG, "overview") },
   { label: "Core rules", docs: pick("core/") },
-  { label: "Languages", docs: [...named("languages/README"), ...pick("languages/")] },
+  { label: "Languages", docs: [...named("languages/README"), ...primaryLanguageDocs] },
+  { label: "More languages", docs: otherLanguageDocs },
   { label: "Reference", docs: named("tooling", ...(specSlug ? [specSlug] : [])) },
 ];
 
-export const languageDocs = pick("languages/");
 export const shortTitle = (d: Doc) => d.title.replace(/ Code Style$/, "").replace(/^Pureline /, "");
 
 /** Number of rule headings (`### PL-…`) in a profile. */
@@ -123,7 +142,13 @@ export const rules: Rule[] = (() => {
       byId.set(id, { id, title, profile, profileSlug, href: docPath(doc.slug) + anchor });
     }
   }
-  return [...byId.values()].sort((a, b) => (a.profile === b.profile ? a.id.localeCompare(b.id) : a.profile === "Core" ? -1 : b.profile === "Core" ? 1 : a.profile.localeCompare(b.profile)));
+  return [...byId.values()].sort((a, b) => {
+    if (a.profile === b.profile) return a.id.localeCompare(b.id);
+    if (a.profile === "Core") return -1;
+    if (b.profile === "Core") return 1;
+    const rankDiff = primaryRank(a.profileSlug) - primaryRank(b.profileSlug);
+    return rankDiff !== 0 ? rankDiff : a.profile.localeCompare(b.profile);
+  });
 })();
 
 /** Profiles in the order they appear in the rule index. */

@@ -1,6 +1,6 @@
 # Classes, Modules, and Folder Density
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Classes and Modules
 
@@ -64,7 +64,6 @@ When the limit is exceeded, split the package or folder by responsibility instea
 | JavaScript | Maximum 10 production source modules per feature/source folder |
 | TypeScript | Maximum 10 production source modules per feature/source folder |
 | React | Maximum 10 hand-maintained source files per feature/component folder |
-| Angular | Maximum 10 hand-maintained source files per feature folder |
 | Vue | Maximum 10 hand-maintained source files per feature folder |
 | Astro | Maximum 10 component files per `src/components/` folder |
 | CSS | Maximum 10 stylesheets per stylesheet folder |
@@ -72,17 +71,10 @@ When the limit is exceeded, split the package or folder by responsibility instea
 | Rust | Maximum 10 hand-maintained production `.rs` files per feature/source folder |
 | Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
 | Python | Maximum 10 hand-maintained modules per package |
-| QML | Maximum 10 QML component files per component folder |
-| C# | Maximum 10 hand-maintained source files per namespace folder |
-| GDScript | Maximum 10 hand-maintained script files per folder |
 | C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
 | C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
-| Lua | Maximum 10 hand-maintained Lua modules per folder |
 | Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
 | Flutter | Maximum 10 hand-maintained source files per feature folder |
-| V | Maximum 10 hand-maintained `.v` source files per module folder |
-| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
-| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
 
 HTML pages follow the site's route or template layout rather than a per-folder module count.
 

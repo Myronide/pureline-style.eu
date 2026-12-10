@@ -1,6 +1,6 @@
-# Pureline Code Style 1.8
+# Pureline Code Style 2.0
 
-[Code-Style-Leitfaden](README.md) · [Originalspezifikation 1.8](../../PURELINE_SPECIFICATION_1.8.md) · [Änderungsprotokoll](../../CHANGELOG.md)
+[Code-Style-Leitfaden](README.md) · [Originalspezifikation 2.0](../../PURELINE_SPECIFICATION_2.0.md) · [Änderungsprotokoll](../../CHANGELOG.md)
 
 ## Definition {#definition}
 
@@ -37,7 +37,7 @@ Die zentralen Pureline-Prinzipien lauten:
 
 > **Linearer Fluss. Explizite Absicht. Minimaler Lärm. Kleine Einheiten. Klare Verantwortung. Kohäsion vor Größe.**
 
-**Version 1.8:** Vervollständigt die Kernregel-IDs (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`, `PL-CORE-023`–`PL-CORE-025`), ergänzt eigene Kernleitfäden für Fehlerbehandlung (`PL-ERR-*`), Lebenszyklus und Nebenläufigkeit (`PL-LIFE-*`), Tests (`PL-TEST-*`) sowie Sicherheitsgrenzen (`PL-SEC-*`), definiert Schweregradklassen und das sprachübergreifende Unterdrückungsformat `pureline-ignore <RULE-ID>: <reason>` und etabliert `docs/code-style/` als Single Source of Truth für die generierte Spezifikation. Alle bestehenden Regel-IDs und das Prinzip Kohäsion vor Größe bleiben erhalten. Siehe [CHANGELOG.md](../../CHANGELOG.md) für frühere Versionen.
+**Version 2.0:** Fokussiert den Standard auf 19 aktiv gepflegte Sprach- und Framework-Profile, indem die Profile für Angular (`PL-NG-*`), C# (`PL-CS-*`), GDScript (`PL-GD-*`), Kotlin (`PL-KT-*`), Lua (`PL-LUA-*`), QML (`PL-QML-*`), Swift (`PL-SW-*`) und V (`PL-V-*`) sowie ihre Verweise in den Kern- und Tooling-Leitfäden entfernt werden. Alle verbleibenden Regel-IDs und das Prinzip Kohäsion vor Größe bleiben erhalten. Siehe [CHANGELOG.md](../../CHANGELOG.md) für frühere Versionen.
 
 ---
 

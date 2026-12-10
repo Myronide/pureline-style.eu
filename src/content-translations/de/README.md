@@ -1,6 +1,6 @@
 # Pureline Code Style
 
-Der Coding-Standard Pureline 1.8, gegliedert nach Thema und Sprache. Beginne mit der [Übersicht](overview.md), lies die gemeinsamen Kernregeln und wende dann die passenden Sprach- und Framework-Profile an.
+Der Coding-Standard Pureline 2.0, gegliedert nach Thema und Sprache. Beginne mit der [Übersicht](overview.md), lies die gemeinsamen Kernregeln und wende dann die passenden Sprach- und Framework-Profile an.
 
 **Linearer Fluss. Explizite Absicht. Minimaler Lärm. Kleine Einheiten. Klare Verantwortung. Kohäsion vor Größe.**
 
@@ -8,7 +8,7 @@ Der Coding-Standard Pureline 1.8, gegliedert nach Thema und Sprache. Beginne mit
 
 - Die gemeinsamen Kernregeln gelten überall dort, wo die Sprache sie natürlich unterstützt.
 - Sprachnative Syntax, kanonische Sprach-Formatter (`PL-FMT-002`) und ausdrückliche Profilausnahmen haben Vorrang. Crystal erlaubt zum Beispiel einfache nachgestellte Guards, Rust erlaubt `let ... else` und folgt `rustfmt`, und Emvus erlaubt optionale Semikolons.
-- Aufeinander aufbauende Profile erben ihre Basisprofile explizit (zum Beispiel erweitert TypeScript JavaScript; React, Angular und Vue erweitern TypeScript und JavaScript; Flutter erweitert Dart).
+- Aufeinander aufbauende Profile erben ihre Basisprofile explizit (zum Beispiel erweitert TypeScript JavaScript; React und Vue erweitern TypeScript und JavaScript; Flutter erweitert Dart).
 - Größenangaben für Funktionen und Klassen sind Review-Heuristiken (Schweregrad `heuristic`). Zusammengehörige Logik bleibt zusammen; die Zeilenzahl allein ist kein Verstoß.
 - Behalte stabile Regel-IDs in Reviews, Diagnosen und Unterdrückungen mit `pureline-ignore <RULE-ID>: <reason>` bei. Siehe [Tooling und Schweregrade](tooling.md).
 
@@ -44,15 +44,9 @@ Der Coding-Standard Pureline 1.8, gegliedert nach Thema und Sprache. Beginne mit
 | [Crystal](languages/crystal.md) | `PL-CR-001`–`PL-CR-009` | Core | Nachgestellte Guards, `snake_case`, Typinferenz, nil-Behandlung, Makros, Tooling |
 | [Rust](languages/rust.md) | `PL-RS-001`–`PL-RS-024` | Core | Ownership, Result/Option, Pattern Matching, `rustfmt`, RAII, async und FFI, Fehlertypen, zentrale Lints, Cancellation Safety, Platzierung von Tests |
 | [Python](languages/python.md) | `PL-PY-001`–`PL-PY-012` | Core | PEP-8-Benennung, Guard Clauses, Typannotationen, spezifische Ausnahmen, Dataclasses, `ruff` und Typchecker |
-| [C#](languages/csharp.md) | `PL-CS-001`–`PL-CS-009` | Core | .NET-Benennung, Nullable Reference Types, Records, `using`, async mit Task, LINQ, `dotnet format` |
 | [C](languages/c.md) | `PL-C-001`–`PL-C-009` | Core | Explizite Heap-Ownership, Fehlercodes, Guard Clauses, `clang-format` und `clang-tidy` |
 | [C++](languages/cpp.md) | `PL-CPP-001`–`PL-CPP-008` | Core | RAII, eindeutige Ownership, standardmäßig `const`, `std::expected`, Header-Aufteilung |
-| [Kotlin](languages/kotlin.md) | `PL-KT-001`–`PL-KT-011` | Core | `val` statt `var`, Data Classes, Sealed Types, Null Safety, `ktlint` und `detekt` |
-| [Swift](languages/swift.md) | `PL-SW-001`–`PL-SW-011` | Core | `let` statt `var`, `guard let`, Werttypen, Zugriffskontrolle, `swift-format` und SwiftLint |
 | [Dart](languages/dart.md) | `PL-DART-001`–`PL-DART-012` | Core | `final` und `const`, Sound Null Safety, benannte Parameter, Sealed Types |
-| [Lua](languages/lua.md) | `PL-LUA-001`–`PL-LUA-012` | Core | Standardmäßig local, Modultabellen, explizite nil-Prüfungen, `luacheck` und StyLua |
-| [GDScript](languages/gdscript.md) | `PL-GD-001`–`PL-GD-010` | Core | Statische Typisierung, `@export`, `@onready`, Signale, `gdformat` und `gdlint` |
-| [V](languages/v.md) | `PL-V-001`–`PL-V-010` | Core | Standardmäßig unveränderlich, Result-Typen, `or {}`, Option-Typen, `v fmt` |
 
 ### Web- und UI-Markup {#web-and-ui-markup}
 
@@ -60,14 +54,12 @@ Der Coding-Standard Pureline 1.8, gegliedert nach Thema und Sprache. Beginne mit
 |---|---|---|---|
 | [HTML](languages/html.md) | `PL-HTML-001`–`PL-HTML-009` | Core | Semantische Elemente, eine Überschriftenstruktur, Labels, Alternativtexte, Dokumentkopf, Validierung |
 | [CSS](languages/css.md) | `PL-CSS-001`–`PL-CSS-012` | Core | Tokens, Cascade Layers, niedrige Spezifität, kein `!important`, logische Eigenschaften, reduzierte Bewegung |
-| [QML](languages/qml.md) | `PL-QML-001`–`PL-QML-011` | Core | Qt-6-Komponenten, `required property`, Bindings, Theme-Tokens, Layouts, `qmllint` |
 
 ### Frameworks {#frameworks}
 
 | Profil | Regel-IDs | Erweitert | Besonderheiten |
 |---|---|---|---|
 | [React](languages/react.md) | `PL-REACT-001`–`PL-REACT-015` | Core, JavaScript, TypeScript | React 19 mit striktem TypeScript: Guards, Hooks, Effekte, Props, Context, Keys, reines Rendering, Routing, Tooling |
-| [Angular](languages/angular.md) | `PL-NG-001`–`PL-NG-009` | Core, JavaScript, TypeScript | Standalone-Komponenten, Signals, OnPush, typisierte Formulare, `ng lint` |
 | [Vue](languages/vue.md) | `PL-VUE-001`–`PL-VUE-010` | Core, JavaScript, TypeScript | `<script setup lang="ts">`, typisierte Props, computed, Composables, Pinia |
 | [Astro](languages/astro.md) | `PL-AS-001`–`PL-AS-009` | Core, HTML, CSS, TypeScript | Typisiertes Frontmatter, standardmäßig statisch, explizite Islands, scoped Styles, Content Collections |
 | [Flutter](languages/flutter.md) | `PL-FLUT-001`–`PL-FLUT-010` | Core, Dart | Kleine Build-Methoden, `const`-Widgets, ein Ansatz für State, `mounted`-Prüfungen |
@@ -84,7 +76,7 @@ Siehe auch die [Übersicht der Sprachprofile](languages/README.md), [Tooling und
 
 ## Spezifikation und Pflege {#specification-and-maintenance}
 
-Diese Themendateien in `docs/code-style/` sind die **Single Source of Truth** für den Pureline-Coding-Standard. Die versionierte monolithische Referenz [Pureline-Spezifikation 1.8](../../PURELINE_SPECIFICATION_1.8.md) wird direkt aus diesen Dateien erzeugt, sodass beide Ansichten strikt synchron bleiben.
+Diese Themendateien in `docs/code-style/` sind die **Single Source of Truth** für den Pureline-Coding-Standard. Die versionierte monolithische Referenz [Pureline-Spezifikation 2.0](../../PURELINE_SPECIFICATION_2.0.md) wird direkt aus diesen Dateien erzeugt, sodass beide Ansichten strikt synchron bleiben.
 
 Wenn du die Vorgaben überarbeitest, bearbeite die Themen- oder Profildatei in `docs/code-style/` und führe anschließend aus:
 

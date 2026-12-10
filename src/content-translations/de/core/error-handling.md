@@ -1,6 +1,6 @@
 # Fehlerbehandlung
 
-[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code-Style-Leitfaden](../README.md) · [Originalspezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Fehlerbehandlung {#error-handling}
 
@@ -26,7 +26,7 @@ except json.JSONDecodeError as error:
 
 ### PL-ERR-002 — Erwartete Fehler von Bugs unterscheiden {#pl-err-002--distinguish-expected-failures-from-bugs}
 
-Modelliere erwartete, behebbare Fehler mit dem expliziten Fehlermechanismus der Sprache: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typisierte Ausnahmen in Java/Python/C# oder Discriminated Unions in TypeScript.
+Modelliere erwartete, behebbare Fehler mit dem expliziten Fehlermechanismus der Sprache: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typisierte Ausnahmen in Java/Python oder Discriminated Unions in TypeScript.
 
 Behalte Panics, fatale Abbrüche und ungeprüfte Ausnahmen verletzten Invarianten oder unbehebbaren Startfehlern vor — niemals gewöhnlichen ungültigen Benutzereingaben oder fehlenden entfernten Datensätzen.
 
