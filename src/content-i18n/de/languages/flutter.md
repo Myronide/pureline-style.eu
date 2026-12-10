@@ -1,6 +1,6 @@
 # Codestil für den FATter-Code
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Das Profil von Flutter zielt auf **Dart 3 mit dem Flutter 3.x** und Sound null Sicherheit. Die Dart-Sprachenregeln gelten darunter: `final` standardmäßig und versiegelte Typen, bei denen sie einen geschlossenen Satz von Zuständen modellieren. Ein Widget ist eine Funktion seiner Konfiguration und Zustand: Konfiguration in, Wachen, abgeleitete Werte, Widget Baum aus.
 

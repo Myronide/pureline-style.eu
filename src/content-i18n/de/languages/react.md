@@ -1,6 +1,6 @@
 # Codestil reagieren
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules), das [JavaScript profile](javascript.md) und das [TypeScript profile](typescript.md) zusammen mit diesem Profil an. Das React-Profil zielt auf **React 19 mit TypeScript im strengen Modus**, gebündelt mit Vite und mit React-Router geroutet. Komponenten sind Funktionen. Pureline liest eine Komponente als kleine Pipeline: Requisiten in, Wachen, abgeleitete Werte, Markup..
 

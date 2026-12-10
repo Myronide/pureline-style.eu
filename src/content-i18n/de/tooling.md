@@ -1,6 +1,6 @@
 # Tooling, Severity, and Stable Rule IDs
 
-[Code style guide](README.md) · [Original specification 1.8](../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](README.md) · [Original specification 2.0](../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Tooling Model
 
@@ -45,9 +45,9 @@ Pureline rules fall into three severity classes so tooling enforces real defects
 
 Each rule is enforced through the lightest reliable mechanism for the language:
 
-- `formatter`: canonical language formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `formatter`: canonical language formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`)
 - `typechecker`: compiler or static type checker (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
-- `linter`: ecosystem linter (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `linter`: ecosystem linter (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`)
 - `ast-check`: Pureline language-aware AST inspection
 - `review`: human or AI-assisted code review
 
@@ -69,10 +69,6 @@ Examples across comment syntaxes:
 # pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
 ```
 
-```lua
--- pureline-ignore PL-LUA-003: external C host provides this global handle
-```
-
 ```css
 /* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
 ```
@@ -85,4 +81,4 @@ Suppressions without a rule ID or without a reason are invalid. Blanket file-wid
 
 **Emerald and Emvus tooling requirement:** use separate grammars for `.ems` and `.ev`. The checker must distinguish real syntax and resolved AST constructs from textual lookalikes; macro-generated declarations, inferred tuple/list forms, optional method-declaration parentheses, and optional Emvus semicolons require language-aware handling. Existing and newly added profile IDs must produce consistent diagnostics across tools.
 
-**Versioning:** Existing rule IDs are never renumbered. See [CHANGELOG.md](../../CHANGELOG.md) for the complete version history from 1.4 through 1.8.
+**Versioning:** Existing rule IDs are never renumbered. See [CHANGELOG.md](../../CHANGELOG.md) for the complete version history from 1.4 through 2.0.

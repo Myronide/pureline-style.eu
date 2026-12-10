@@ -1,6 +1,6 @@
 # Nebenwirkungen und Unwandelbarkeit
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Nebenwirkungen
 
@@ -38,7 +38,7 @@ Bevorzugen Sie standardmäßig unveränderliche Werte.
 
 Die Navigation sollte absichtlich, lokal und leicht zu identifizieren sein.
 
-Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `val` in Kotlin, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
+Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
 
 ```ts
 interface SessionSummary {

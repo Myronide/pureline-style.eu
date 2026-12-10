@@ -1,6 +1,6 @@
 # Klassen, Module und Ordnerdichte
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Klassen und Module
 
@@ -64,7 +64,6 @@ Wenn die Grenze überschritten wird, teilen Sie das Paket oder die Mappe durch V
 |JavaScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
 |TypScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
 | React | Maximum 10 hand-maintained source files per feature/component folder |
-| Angular | Maximum 10 hand-maintained source files per feature folder |
 | Vue | Maximum 10 hand-maintained source files per feature folder |
 | Astro | Maximum 10 component files per `src/components/` folder |
 | CSS | Maximum 10 stylesheets per stylesheet folder |
@@ -72,17 +71,10 @@ Wenn die Grenze überschritten wird, teilen Sie das Paket oder die Mappe durch V
 |Rost|Maximal 10 handgepflegte Produktion `.rs`-Dateien pro Feature/Source-Ordner|
 | Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
 | Python | Maximum 10 hand-maintained modules per package |
-| QML | Maximum 10 QML component files per component folder |
-| C# | Maximum 10 hand-maintained source files per namespace folder |
-| GDScript | Maximum 10 hand-maintained script files per folder |
 | C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
 | C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
-| Lua | Maximum 10 hand-maintained Lua modules per folder |
 | Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
 | Flutter | Maximum 10 hand-maintained source files per feature folder |
-| V | Maximum 10 hand-maintained `.v` source files per module folder |
-| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
-| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
 
 HTML pages follow the site's route or template layout rather than a per-folder module count.
 

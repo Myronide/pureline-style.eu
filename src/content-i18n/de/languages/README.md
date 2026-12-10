@@ -1,8 +1,8 @@
 # Language Profiles
 
-[Code style guide](../README.md) · [Original specification 1.8](../../../PURELINE_SPECIFICATION_1.8.md)
+[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
-Choose your language profile from the [guide index](../README.md#language-specific-rules). TypeScript inherits JavaScript as well as the shared core; React, Angular, and Vue sit on top of TypeScript and JavaScript; Flutter sits on top of Dart. Keep Emerald and Emvus profiles separate.
+Choose your language profile from the [guide index](../README.md#language-specific-rules). TypeScript inherits JavaScript as well as the shared core; React and Vue sit on top of TypeScript and JavaScript; Flutter sits on top of Dart. Keep Emerald and Emvus profiles separate.
 
 ## Language Profiles
 
@@ -35,12 +35,6 @@ Pureline Core
 │   ├── hooks, derived state, effects
 │   ├── pure render, typed props
 │   └── React Hooks lint and strict type checks
-│
-├── Pureline Angular (on JavaScript + TypeScript)
-│   ├── standalone components and OnPush
-│   ├── signals for local and derived state
-│   ├── typed reactive forms
-│   └── ng lint and strict templates
 │
 ├── Pureline Vue (on JavaScript + TypeScript)
 │   ├── <script setup lang="ts">
@@ -94,12 +88,6 @@ Pureline Core
 │   ├── structured async TaskGroup
 │   └── ruff and strict type checking
 │
-├── Pureline C#
-│   ├── .NET naming and nullable reference types
-│   ├── records and using declarations
-│   ├── async all the way with CancellationToken
-│   └── dotnet format and Roslyn analyzers
-│
 ├── Pureline C
 │   ├── guard clauses and checked error codes
 │   ├── explicit heap ownership and single cleanup exit
@@ -112,18 +100,6 @@ Pureline Core
 │   ├── std::expected and clean header split
 │   └── clang-format, clang-tidy, -Wall -Wextra -Werror
 │
-├── Pureline Kotlin
-│   ├── val over var, data classes, sealed types
-│   ├── null safety without !!
-│   ├── named arguments and narrow extensions
-│   └── ktlint and detekt
-│
-├── Pureline Swift
-│   ├── let over var and explicit access control
-│   ├── guard let and safe optional unwrapping
-│   ├── value types by default, exhaustive switch
-│   └── swift-format and SwiftLint
-│
 ├── Pureline Dart
 │   ├── final and const by default
 │   ├── sound null safety without !
@@ -135,30 +111,6 @@ Pureline Core
 │   ├── const widget classes over helper methods
 │   ├── one state management approach, mounted checks
 │   └── flutter analyze and widget tests
-│
-├── Pureline QML
-│   ├── Qt 6 components, one root object per file
-│   ├── required properties and declarative bindings
-│   ├── Theme tokens and layouts
-│   └── qmllint
-│
-├── Pureline Lua
-│   ├── local by default and module tables
-│   ├── explicit nil checks and guard clauses
-│   ├── shallow tables and clear error returns
-│   └── StyLua and luacheck
-│
-├── Pureline GDScript
-│   ├── static typing everywhere
-│   ├── @export, @onready, and typed signals
-│   ├── shallow scene paths and small node scripts
-│   └── gdformat and gdlint
-│
-├── Pureline V
-│   ├── immutable by default
-│   ├── Result / Option types with or {} guards
-│   ├── explicit struct initialization
-│   └── v fmt and v vet
 │
 ├── Pureline Novus (.nv / .nvh / .nvmd)
 │   ├── final / var / explicit types
