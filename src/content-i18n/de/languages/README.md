@@ -1,8 +1,8 @@
 # Language Profiles
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
-Choose your language profile from the [guide index](../README.md#language-specific-rules). TypeScript inherits JavaScript as well as the shared core; React and Vue sit on top of TypeScript and JavaScript; Flutter sits on top of Dart. Keep Emerald and Emvus profiles separate.
+Choose your language profile from the [guide index](../README.md#language-specific-rules). TypeScript erbt JavaScript sowie den gemeinsamen Kern; React und Vue sitzen auf TypeScript und JavaScript; Flutter sitzt auf Dart. Keep Emerald and Emvus profiles separate.
 
 ## Language Profiles
 

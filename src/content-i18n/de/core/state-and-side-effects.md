@@ -1,6 +1,6 @@
 # Nebenwirkungen und Unwandelbarkeit
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Nebenwirkungen
 
@@ -32,13 +32,13 @@ Pureline erfordert nicht die Entlarvung jedes internen Betriebs. Es erfordert, d
 
 ## Unumkehrbarkeit
 
-### PL-STATE-002 — Prefer Immutable Values by Default
+### PL-STATE-002 — Vorzugsweise unveränderliche Werte nach Standard
 
 Bevorzugen Sie standardmäßig unveränderliche Werte.
 
 Die Navigation sollte absichtlich, lokal und leicht zu identifizieren sein.
 
-Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
+Bevorzugte Beispiele sind Java-Datensätze, TypeScript `readonly` Daten, `const` in JavaScript, `let` (ohne `mut`) in Rust, `@dataclass(frozen=True)` in Python und kurzlebiger mutierbarer Lokalzustand.
 
 ```ts
 interface SessionSummary {

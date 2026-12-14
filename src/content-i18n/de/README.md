@@ -1,84 +1,84 @@
 # Pureline-Codestil
 
-The Pureline 2.0 coding standard, organized by topic and language. Start with the [overview](overview.md), read the shared core rules, then apply the relevant language and framework profiles.
+Der Pureline 2.0-Code-Standard, nach Thema und Sprache organisiert. Beginnen Sie mit der [Übersicht](overview.md), lesen Sie die geteilten Kernregeln, dann wenden Sie die entsprechende Sprache und Rahmenprofile an.
 
 **Linear Flow. Explicit Intent. Minimal Noise. Small Units. Clear Ownership. Kohäsion über Größe.**
 
 ## How to apply this guide
 
-- Shared core rules apply wherever the language supports them naturally.
-- Language-native syntax, canonical language formatters (`PL-FMT-002`), and explicit profile exceptions take precedence. For example, Crystal allows simple postfix guards, Rust allows `let ... else` and follows `rustfmt`, and Emvus allows optional semicolons.
-- Layered profiles inherit their base profiles explicitly (for example, TypeScript extends JavaScript; React and Vue extend TypeScript and JavaScript; Flutter extends Dart).
-- Function and class size ranges are review heuristics (`heuristic` severity). Halten Sie die Logik zusammen; Linienzählung allein ist keine Verletzung.
-- Preserve stable rule IDs in reviews, diagnostics, and `pureline-ignore <RULE-ID>: <reason>` suppressions. See [tooling and severity](tooling.md).
+- Gemeinsame Kernregeln gelten überall dort, wo die Sprache sie natürlich unterstützt.
+- Sprachen-native Syntax, kanonischen Sprachformatierern (`PL-FMT-002`) und expliziten Profilausnahmen haben Vorrang. Zum Beispiel ermöglicht Crystal einfache Nachfix-Bewacher, Rust erlaubt `let ... else` und folgt `rustfmt`, und Emvus ermöglicht optionale Semikolons.
+- Layered Profile erben ihre Basisprofile explizit (z.B. TypeScript erweitert JavaScript; React und Vue erweitern TypeScript und JavaScript; Flutter erweitert Dart).
+- Funktion und Klassengrößenbereiche sind Review-Heuristiken (`heuristic` Schwere). Halten Sie die Logik zusammen; Linienzählung allein ist keine Verletzung.
+- Preserve stabile Regel-IDs in Reviews, Diagnosen und `pureline-ignore <RULE-ID>: <reason>`-Suppressionen. Siehe [Werkzeugierung und Schwere](tooling.md).
 
 ## Gemeinsame Regeln
 
 |Leitfaden|Regel-IDs|Inhalt|
 |---|---|---|
-|[Kore-Prinzipien](core/principles.md)| `PL-CORE-001`–`PL-CORE-025` | Cross-language principles and invariants |
-|[Kontrollstrom](core/control-flow.md)| `PL-CF-001`–`PL-CF-003` | Guard clauses, avoiding unnecessary `else`, explicit blocks |
+|[Kore-Prinzipien](core/principles.md)| `PL-CORE-001`–`PL-CORE-025` |übergreifende Grundsätze und Invarianten|
+|[Kontrollstrom](core/control-flow.md)| `PL-CF-001`–`PL-CF-003` |Schutzklauseln, Vermeidung unnötiger `else`, explizite Blöcke|
 | [Naming](core/naming.md) | `PL-NAME-001` |Sinnvolle Namen und lokale Kongresse|
-|[Funktionen](core/functions.md)| `PL-FN-001` | One responsibility and size heuristics |
+|[Funktionen](core/functions.md)| `PL-FN-001` |Eine Verantwortung und Größe heuristics|
 |[Klassen und Module](core/structure.md)| `PL-STRUCT-001`–`PL-STRUCT-003` |Verantwortung Grenzen, Ordnerdichte, Kohäsion über Größe|
-| [Formatting](core/formatting.md) | `PL-FMT-001`–`PL-FMT-002` | Compact calls, semantic grouping, canonical formatter precedence |
-|[Deine Meinung](core/comments.md)| `PL-DOC-001` | Explain why unusual behaviour is necessary |
+| [Formatting](core/formatting.md) | `PL-FMT-001`–`PL-FMT-002` |Kompakte Anrufe, semantische Gruppierung, kanonischen Formsache Vorrang|
+|[Deine Meinung](core/comments.md)| `PL-DOC-001` |Erklären Sie, warum ungewöhnliches Verhalten notwendig ist|
 |[Architektur](core/architecture.md)| `PL-ARCH-001`–`PL-ARCH-003` |Berechtigte Abstraktionen, Abhängigkeitsrichtung, explizite Abhängigkeiten|
-|[Zustand und Nebenwirkungen](core/state-and-side-effects.md)| `PL-STATE-001`–`PL-STATE-002` | Visible side effects and immutability by default |
-| [Error handling](core/error-handling.md) | `PL-ERR-001`–`PL-ERR-003` | Fail early with context, expected failures vs. bugs, never discard errors |
-| [Lifecycle and concurrency](core/lifecycle-and-concurrency.md) | `PL-LIFE-001`–`PL-LIFE-003` | Resource symmetry, structured concurrency, non-blocking executors |
-| [Testing](core/testing.md) | `PL-TEST-001`–`PL-TEST-002` | Behaviour-focused tests, clear test names and fixtures |
-| [Security boundaries](core/security-boundaries.md) | `PL-SEC-001`–`PL-SEC-002` | Boundary input validation, keeping secrets out of code and logs |
-|[Aufführung](core/performance.md).| `PL-PERF-001` | Deliberate, measured optimization of hot paths |
+|[Zustand und Nebenwirkungen](core/state-and-side-effects.md)| `PL-STATE-001`–`PL-STATE-002` |Sichtbare Nebenwirkungen und Unveränderlichkeit per Standard|
+|[Errorbehandlung](core/error-handling.md)| `PL-ERR-001`–`PL-ERR-003` |Fehler frühzeitig mit Kontext, erwartete Fehler vs. Fehler, nie Fehler wegwerfen|
+|[Lebenszyklus und Übereinstimmung](core/lifecycle-and-concurrency.md)| `PL-LIFE-001`–`PL-LIFE-003` |Ressourcensymmetrie, strukturierte Übereinstimmung, nicht blockierende Executoren|
+|[Testen](core/testing.md)| `PL-TEST-001`–`PL-TEST-002` |Verhaltensorientierte Tests, klare Prüfnamen und Vorrichtungen|
+|[Sicherheitsgrenzen](core/security-boundaries.md)| `PL-SEC-001`–`PL-SEC-002` |Boundary Input Validierung, Geheimnisse aus Code und Protokollen zu halten|
+|[Aufführung](core/performance.md).| `PL-PERF-001` |Deliberat, gemessene Optimierung von Heißwegen|
 
 ## Sprachenspezifische Regeln
 
-### Programming languages
+### Programmiersprachen
 
-|Profil|Regel-IDs| Extends |Besondere Leitlinien|
+|Profil|Regel-IDs|Erweitert|Besondere Leitlinien|
 |---|---|---|---|
-|[Java](languages/java.md).| `PL-JAVA-001`–`PL-JAVA-011` | Core | Records, `I`-prefixed interfaces, null handling, concurrency, lifecycle symmetry, tooling |
-| [JavaScript](languages/javascript.md) | `PL-JS-001`–`PL-JS-008` | Core | Braces, semicolons, `const`, async/await, callbacks, tooling |
-| [TypeScript](languages/typescript.md) | `PL-TS-001`–`PL-TS-008` | Core, JavaScript | Explicit or inferred types, `unknown`, interfaces and unions, tooling |
-| [Go](languages/go.md) | `PL-GO-001`–`PL-GO-011` | Core | Error guards, idiomatic naming, small consumer interfaces, `defer`, goroutines, density, tooling |
-| [Crystal](languages/crystal.md) | `PL-CR-001`–`PL-CR-009` | Core | Postfix guards, `snake_case`, inference, nil handling, macros, tooling |
-| [Rust](languages/rust.md) | `PL-RS-001`–`PL-RS-024` | Core | Ownership, Result/Option, pattern matching, `rustfmt`, RAII, async and FFI, error types, central lints, cancellation safety, test placement |
-|[Python](languages/python.md)| `PL-PY-001`–`PL-PY-012` | Core | PEP 8 naming, guard clauses, type hints, specific exceptions, dataclasses, `ruff` and type checkers |
-| [C](languages/c.md) | `PL-C-001`–`PL-C-009` | Core | Explicit heap ownership, error codes, guard clauses, `clang-format` and `clang-tidy` |
-| [C++](languages/cpp.md) | `PL-CPP-001`–`PL-CPP-008` | Core | RAII, unique ownership, `const` by default, `std::expected`, header split |
-| [Dart](languages/dart.md) | `PL-DART-001`–`PL-DART-012` | Core | `final` and `const`, sound null safety, named parameters, sealed types |
+|[Java](languages/java.md).| `PL-JAVA-001`–`PL-JAVA-011` |Kern|Aufzeichnungen, `I`-voreingestellte Schnittstellen, null Handhabung, Übereinstimmung, Lebenszyklussymmetrie, Werkzeug|
+| [JavaScript](languages/javascript.md) | `PL-JS-001`–`PL-JS-008` |Kern|Klammern, Semikolone, `const`, async/await, Rückrufe, Werkzeug|
+| [TypeScript](languages/typescript.md) | `PL-TS-001`–`PL-TS-008` |Kern, JavaScript|Explizite oder abgeleitete Typen, `unknown`, Schnittstellen und Verbindungen, Werkzeugbau|
+| [Go](languages/go.md) | `PL-GO-001`–`PL-GO-011` |Kern|Fehlerschutz, idiomatische Namensgebung, kleine Verbraucherschnittstellen, `defer`, Goroutinen, Dichte, Werkzeug|
+| [Crystal](languages/crystal.md) | `PL-CR-001`–`PL-CR-009` |Kern|Postfix-Schutz, `snake_case`, Rückschlüsse, Nullhandhabung, Makros, Werkzeug|
+| [Rust](languages/rust.md) | `PL-RS-001`–`PL-RS-024` |Kern|Eigentum, Ergebnis/Option, Musterabgleich, `rustfmt`, RAII, async und FFI, Fehlertypen, zentrale Fugen, Absagesicherheit, Testplatzierung|
+|[Python](languages/python.md)| `PL-PY-001`–`PL-PY-012` |Kern|PEP 8 Namensgebung, Schutzklauseln, Typ-Hinweise, spezifische Ausnahmen, Datenklassen, `ruff` und Typ-Checker|
+| [C](languages/c.md) | `PL-C-001`–`PL-C-009` |Kern|Explizites Heap-Eigentum, Fehlercodes, Schutzklauseln, `clang-format` und `clang-tidy`|
+| [C++](languages/cpp.md) | `PL-CPP-001`–`PL-CPP-008` |Kern|RAII, eindeutiges Eigentum, `const` standardmäßig, `std::expected`, Kopfteil|
+| [Dart](languages/dart.md) | `PL-DART-001`–`PL-DART-012` |Kern| `final` and `const`, sound null safety, named parameters, sealed types |
 
-### Web and UI markup
+### Web und UI Markup
 
-|Profil|Regel-IDs| Extends |Besondere Leitlinien|
+|Profil|Regel-IDs|Erweitert|Besondere Leitlinien|
 |---|---|---|---|
-|(HTML) (languages/html.md)| `PL-HTML-001`–`PL-HTML-009` | Core |Semantische Elemente, eine Überschrift Struktur, Etiketten, Alttext, Dokumentenkopf, Validierung|
-|[CSS](languages/css.md)...| `PL-CSS-001`–`PL-CSS-012` | Core |Token, Kaskadenschichten, geringe Spezifität, kein `!important`, logische Eigenschaften, reduzierte Bewegung|
+|(HTML) (languages/html.md)| `PL-HTML-001`–`PL-HTML-009` |Kern|Semantische Elemente, eine Überschrift Struktur, Etiketten, Alttext, Dokumentenkopf, Validierung|
+|[CSS](languages/css.md)...| `PL-CSS-001`–`PL-CSS-012` |Kern|Token, Kaskadenschichten, geringe Spezifität, kein `!important`, logische Eigenschaften, reduzierte Bewegung|
 
-### Frameworks
+### Rahmen
 
-|Profil|Regel-IDs| Extends |Besondere Leitlinien|
+|Profil|Regel-IDs|Erweitert|Besondere Leitlinien|
 |---|---|---|---|
-|[Reagieren](languages/react.md)...| `PL-REACT-001`–`PL-REACT-015` | Core, JavaScript, TypeScript |Reagieren Sie 19 mit strengem TypeScript: guards, hooks, effects, props, context, keys, pure render, routing, tooling |
-| [Vue](languages/vue.md) | `PL-VUE-001`–`PL-VUE-010` | Core, JavaScript, TypeScript | `<script setup lang="ts">`, typed props, computed, composables, Pinia |
-|(Astro) (languages/astro.md)| `PL-AS-001`–`PL-AS-009` | Core, HTML, CSS, TypeScript |Typierte Frontmaterie, statische Standardeinstellung, explizite Inseln, scoped Stile, Inhaltssammlungen|
-| [Flutter](languages/flutter.md) | `PL-FLUT-001`–`PL-FLUT-010` | Core, Dart | Small build methods, `const` widgets, one state approach, `mounted` checks |
+|[Reagieren](languages/react.md)...| `PL-REACT-001`–`PL-REACT-015` |Kern, JavaScript, TypeScript|Reagieren Sie 19 mit strengem TypeScript: Wärter, Haken, Effekte, Requisiten, Kontext, Tasten, reines Rendern, Routing, Werkzeug|
+| [Vue](languages/vue.md) | `PL-VUE-001`–`PL-VUE-010` |Kern, JavaScript, TypeScript| `<script setup lang="ts">`, typed props, computed, composables, Pinia |
+|(Astro) (languages/astro.md)| `PL-AS-001`–`PL-AS-009` |Kern, HTML, CSS, TypeScript|Typierte Frontmaterie, statische Standardeinstellung, explizite Inseln, scoped Stile, Inhaltssammlungen|
+| [Flutter](languages/flutter.md) | `PL-FLUT-001`–`PL-FLUT-010` |Kern, Dart|Kleine Baumethoden, `const` Widgets, ein Zustand Ansatz, `mounted` Kontrollen|
 
-### Incubating languages
+### Sprachen inkubieren
 
-|Profil|Regel-IDs| Status |Besondere Leitlinien|
+|Profil|Regel-IDs|Status|Besondere Leitlinien|
 |---|---|---|---|
-| [Emerald](languages/emerald.md) | `PL-EMS-001`–`PL-EMS-012` | Incubating | `.ems`, `namespace`/`use`, semicolons, data classes, AST macros, Flow |
-| [Emvus](languages/emvus.md) | `PL-EV-001`–`PL-EV-018` | Intended design | `.ev`, `method<Type>`, `where`, Result, `scoped`, task lifecycles |
-| [Novus](languages/novus.md) | `PL-NV-001`–`PL-NV-013` | Incubating | `.nv` / `.nvh`, `final`/`var`, `construct()`, `pureline:allow-else`, packages and imports, `.nvh` components, `.nvmd` Markdown content |
+| [Emerald](languages/emerald.md) | `PL-EMS-001`–`PL-EMS-012` |Inkubieren| `.ems`, `namespace`/`use`, semicolons, data classes, AST macros, Flow |
+| [Emvus](languages/emvus.md) | `PL-EV-001`–`PL-EV-018` |Vorgesehene Konstruktion|`.ev`, `method<Type>`, `where`, Ergebnis, `scoped`, Aufgabenlebenszyklen|
+| [Novus](languages/novus.md) | `PL-NV-001`–`PL-NV-013` |Inkubieren| `.nv` / `.nvh`, `final`/`var`, `construct()`, `pureline:allow-else`, packages and imports, `.nvh` components, `.nvmd` Markdown content |
 
-See also the [language profile overview](languages/README.md), [tooling and severity](tooling.md), and [CHANGELOG.md](../../CHANGELOG.md).
+Siehe auch die [Sprachenprofilübersicht](languages/README.md), [Werkzeugierung und Schwere](tooling.md) und [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Spezifikation und Wartung
 
-These topic files in `docs/code-style/` are the **single source of truth** for the Pureline coding standard. The versioned monolithic reference [Pureline Specification 2.0](../../PURELINE_SPECIFICATION_2.0.md) is generated directly from these files so both views stay strictly in sync.
+Diese Themendateien in `docs/code-style/` sind die **single Source of Truth** für den Pureline-Code-Standard. Die versionierte monolistische Referenz [Pureline Specification 2.0](../../PURELINE_SPECIFICATION_2.0.md) wird direkt aus diesen Dateien generiert, so dass beide Ansichten streng synchron bleiben.
 
-When revising guidance, edit the topic or profile file in `docs/code-style/`, then run:
+Wenn Sie die Anleitung ändern, bearbeiten Sie das Thema oder die Profildatei in `docs/code-style/` und führen Sie dann aus:
 
 ```bash
 python3 scripts/pureline_spec.py build

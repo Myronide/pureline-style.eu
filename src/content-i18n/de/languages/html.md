@@ -1,6 +1,6 @@
 # HTML-Codestil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) mit diesem Profil an. HTML ist die Struktur eines Dokuments.. Pureline HTML verwendet **semantische Elemente**, hält die Präsentation in CSS und hält das Verhalten in JavaScript. Pureline HTML-Ziele **HTML Living Standard**-Dokumente und die Rahmenvorlagen, die sie erzeugen (Astro, JSX-Vorlagen ausgeschlossen: siehe die Rahmenprofile).
 

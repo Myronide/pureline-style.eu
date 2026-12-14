@@ -1,6 +1,6 @@
 # Abstraktionen, Architektur und Abhängigkeiten
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Abstractionsregeln
 
@@ -29,7 +29,7 @@ shared domain contracts
 
 ## Architektur
 
-### PL-ARCH-002 — Clear Dependency Direction
+### PL-ARCH-002 — Abhängig keitsrichtung klar ablesen
 
 Pureline bevorzugt klare Abhängigkeitsrichtung.
 

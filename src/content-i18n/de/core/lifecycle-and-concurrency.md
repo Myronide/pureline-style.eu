@@ -1,31 +1,31 @@
 # Lifecycle and Concurrency
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Lifecycle and Concurrency
 
-Resources and background work must have visible owners. Pureline prefers scoped lifecycles and structured concurrency so cleanup and shutdown remain predictable.
+Resources and background work must have visible owners. Pureline bevorzugt scoped Lebenszyklus und strukturierte Übereinstimmung, so dass Bereinigung und Abschaltung vorhersagbar bleiben.
 
-### PL-LIFE-001 — Resource Lifecycle Symmetry
+### PL-LIFE-001 — Ressourcenlebenszyklussymmetrie
 
-Every resource that is opened, acquired, allocated, registered, or subscribed must have an equally visible close, release, free, unregister, or unsubscribe path.
+Jede Ressource, die geöffnet, erworben, zugewiesen, registriert oder abonniert wird, muss einen ebenso sichtbaren Pfad haben, der sich schließen, freigeben, nicht registrieren oder abmelden lässt.
 
-Prefer language-native lexical scoping over manual cleanup whenever available: RAII/`Drop` in Rust and C++, `with` in Python, `try-with-resources` in Java, `defer` in Go, and `scoped` in Emvus.
+Bevorzugen Sie sprach-natives lexikalisches Scoping über manuelles Aufräumen, wenn verfügbar: RAII/`Drop` in Rust und C++, `with` in Python, `try-with-resources` in Java, `defer` in Go und `scoped` in Emvus.
 
 ```python
 with open(path, encoding="utf-8") as handle:
     return handle.read()
 ```
 
-### PL-LIFE-002 — Structured Concurrency and Task Ownership
+### PL-LIFE-002 — Strukturierte Übereinstimmung und Aufgabenstellung
 
-Every background task, thread, goroutine, or fiber doing work the application depends on must have a clear owner responsible for:
+Jede Hintergrundaufgabe, jedes Thread, jede Goroutine oder jede Faser, die die Anwendung bearbeitet, muss einen klaren Besitzer haben, der verantwortlich ist für:
 
-- cancellation or timeout
-- error propagation
-- orderly shutdown
+- Kündigung oder Zeitablauf
+- Fehlerausbreitung
+- geordnete Abschaltung
 
-Avoid hidden fire-and-forget tasks. Prefer structured scopes (such as `asyncio.TaskGroup`, `errgroup`, `JoinSet`, or `StructuredTaskScope`) so child tasks cannot silently outlive their parent.
+Vermeiden Sie versteckte Feuer-und-Vergessen-Aufgaben. Bevorzugen Sie strukturierte Reichweiten (z.B. `asyncio.TaskGroup`, `errgroup`, `JoinSet` oder `StructuredTaskScope`), so dass Kinderaufgaben nicht stillschweigend ihren Elternteil überstehen können.
 
 ```python
 async with asyncio.TaskGroup() as group:
@@ -33,6 +33,6 @@ async with asyncio.TaskGroup() as group:
     roles_task = group.create_task(load_roles(user_id))
 ```
 
-### PL-LIFE-003 — Do Not Block Event Loops or Executors
+### PL-LIFE-003 — Eventschleifen oder -vollstrecker nicht blockieren
 
-Never run blocking network I/O, filesystem I/O, or long-running synchronous CPU work on a UI thread, game tick thread, or async executor thread. Move blocking work to a dedicated worker pool, blocking executor, or virtual thread so the scheduler stays responsive.
+Führen Sie niemals blockierende Netzwerk-I/O, Dateisystem-I/O oder langlaufende synchrone CPU-Arbeiten auf einem UI-Thread, einem Game-Tick-Thread oder einem Async-Executor-Thread aus. Verschieben Sie Blockierungsarbeit zu einem dedizierten Worker Pool, Blockierung Vollstrecker, oder virtuelle Thread, so dass der Scheduler reagiert bleibt.

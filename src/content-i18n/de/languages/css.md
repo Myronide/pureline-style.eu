@@ -1,6 +1,6 @@
 # CSS-Codestil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) mit diesem Profil an, und das [HTML profile](html.md) für die Markup-Stile. CSS ist deklarativ: eine Regel sagt, wie ein Element aussieht, nicht wie der Browser es berechnen sollte. Pureline CSS verwendet die moderne Sprache: Benutzerdefinierte Eigenschaften, Kaskadenschichten, Nesting, logische Eigenschaften und Containerabfragen. Tailwind CSS-Dienstprogramme folgen den gleichen Prinzipien, wenn ein Projekt sie verwendet.
 

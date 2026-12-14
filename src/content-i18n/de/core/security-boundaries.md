@@ -1,12 +1,12 @@
-# Security Boundaries
+# Sicherheits- und Sicherheitsmaßnahmen
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
-## Security Boundaries
+## Sicherheits- und Sicherheitsmaßnahmen
 
-Pureline treats security hygiene as part of explicit intent: untrusted input is narrowed at the edge, and sensitive data never leaks casually into source control, logs, or error output.
+Pureline behandelt Sicherheitshygiene als Teil expliziter Absicht: untrusted Input wird am Rand eingeengt, und sensible Daten leaks nie zufällig in die Quellsteuerung, Protokolle oder Fehlerausgabe.
 
-### PL-SEC-001 — Validate Untrusted Input at Boundaries
+### PL-SEC-001 — Untrusted Input bei den Boundaries bestätigen
 
 Treat HTTP payloads, CLI arguments, environment variables, files, and external messages as untrusted until validated. Parse and validate them once at the system boundary into narrow, domain-typed values so inner logic does not repeat defensive checks or operate on raw strings.
 

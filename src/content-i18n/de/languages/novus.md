@@ -1,6 +1,6 @@
 # Novus-Codestil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Novus is a self-hosting language that compiles to portable C, with dynamically typed values, optional static typing, `.nvh` server-rendered components, and `.nvmd` Markdown content through [nvh-markdown](https://github.com/ezTxmMC/nvh-markdown). Das Profil folgt den Novus-Beispielen, der Standardbibliothek und den Regeln, die der Novus-Sprachserver überprüft, wenn Pureline-Stildiagnosen aktiviert sind (`novus.pureline.enabled`). [Cohesion over Size](../core/structure.md) applies throughout.
 

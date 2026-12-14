@@ -1,6 +1,6 @@
 # JavaScript-Code-Stil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -121,5 +121,5 @@ Wenn der Ordner die Grenze überschreitet, teilen Sie ihn durch Verantwortung un
 ### PL-JS-008 — Werkzeugbau
 
 - Format with Prettier or Biome and enforce formatting in CI; Pureline does not demand manual layout that the formatter would undo.
-- Lint with ESLint or Biome in CI, keeping rules aligned with `PL-JS-001`–`PL-JS-006` (braces, semicolons, `prefer-const`, `no-var`).
-- Avoid blanket `// eslint-disable` comments; suppress only a specific rule with a short reason.
+- Lint mit ESLint oder Biome in CI, wobei die Regeln mit `PL-JS-001`–`PL-JS-006` (Bremsen, Semikolone, `prefer-const`, `no-var`) abgestimmt sind.
+- Vermeiden Sie die decke `// eslint-disable` Kommentare; unterdrücken Sie nur eine bestimmte Regel mit einem kurzen Grund.

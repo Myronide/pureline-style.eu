@@ -1,6 +1,6 @@
 # Codestil der Vue-Code-Stil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules), das [JavaScript profile](javascript.md) und das [TypeScript profile](typescript.md) zusammen mit diesem Profil an. Das Vue-Profil zielt auf **Vue 3 mit der Composition API, `<script setup>` und TypeScript im strengen Modus**. A component reads as a small pipeline: Typisierte Eingaben, wiederverwendbare Logik, abgeleitete Werte, Markup.
 

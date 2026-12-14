@@ -1,6 +1,6 @@
 # Kristall-Code-Stil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -141,6 +141,6 @@ Wenn die Grenze überschritten wird, teilen Sie den Namensraum durch Verantwortu
 
 ### PL-CR-009 — Werkzeugbau
 
-- Use `crystal tool format --check` in CI as the formatting authority; do not fight the canonical Crystal formatter.
-- Run Ameba for static analysis and `crystal spec` for automated tests in CI.
-- Keep lint exceptions narrow and documented with a reason.
+- Verwenden Sie `crystal tool format --check` in CI als Formatierungsautorität; bekämpfen Sie nicht die kanonischen Kristallformer.
+- Führen Sie Ameba für statische Analysen und `crystal spec` für automatisierte Tests in CI.
+- Halten Sie die Füßchen-Ausnahmen eng und mit einem Grund dokumentiert.

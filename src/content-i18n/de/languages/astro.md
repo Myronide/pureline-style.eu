@@ -1,6 +1,6 @@
 # Astro Code Style
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Apply the [shared core rules](../README.md#shared-rules) with this profile, and the [TypeScript profile](typescript.md) for the frontmatter script. Astro renders HTML on the server or at build time and ships JavaScript only where it is needed. Pureline Astro hält dieses Modell sichtbar: statischer Standard, interaktiv, wo deklariert. Pureline ist kompatibel mit Astro 5 und höher.
 

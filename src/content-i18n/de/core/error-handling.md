@@ -1,6 +1,6 @@
 # Error Handling
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Error Handling
 
@@ -26,9 +26,9 @@ except json.JSONDecodeError as error:
 
 ### PL-ERR-002 — Distinguish Expected Failures from Bugs
 
-Model expected, recoverable failures with the language's explicit error mechanism: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typed exceptions in Java/Python, or discriminated unions in TypeScript.
+Modell erwartet, wiederherstellbare Fehler mit dem expliziten Fehlermechanismus der Sprache: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, TypeScript-Ausnahmen in Java/Python oder diskriminierte Gewerkschaften.
 
-Reserve panics, fatal aborts, and unchecked exceptions for broken invariants or unrecoverable startup errors—never for routine invalid user input or missing remote records.
+Reserve Paniken, fatale Aborte und unkontrollierte Ausnahmen für gebrochene Invarianten oder unwiederholbare Startfehler – niemals für routinemäßige ungültige Benutzereingaben oder fehlende Remote-Datensätze.
 
 ```rust
 pub enum LoadError {
@@ -37,11 +37,11 @@ pub enum LoadError {
 }
 ```
 
-### PL-ERR-003 — Never Discard Errors Silently
+### PL-ERR-003 — Fehler nie verwerfen
 
-Do not swallow failures with empty `catch` blocks, bare `except: pass`, or ignored return codes and `Result` values. Every error path must do one of four things explicitly:
+Nicht schlucken bei leeren `catch`-Blöcken, bloßem `except: pass` oder ignorierten Rückgabecodes und `Result`-Werten. Jeder Fehlerpfad muss eines von vier Dingen explizit tun:
 
-- propagate the failure to the caller
-- recover with a well-defined fallback
+- das Versagen des Anrufers propagieren
+- mit einem genau definierten Fallback erholen
 - log and surface the failure at an application boundary
 - ignore it deliberately with a short comment explaining why failure is safe to ignore

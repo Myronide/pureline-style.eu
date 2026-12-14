@@ -1,6 +1,6 @@
 # Klassen, Module und Ordnerdichte
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 ## Klassen und Module
 
@@ -55,7 +55,7 @@ Wenn die Grenze überschritten wird, teilen Sie das Paket oder die Mappe durch V
 
 #### Standardgrenzen
 
-| Language / Profile |Pureline Standardeinstellung|
+|Sprache / Profil|Pureline Standardeinstellung|
 |---|---|
 |Java|Maximal 8 Produktions-Top-Level-Typen/Quelldateien pro Paket|
 |Emerald|Maximal 8 Produktion `.ems` Quelldateien pro Quell-/Namespace-Ordner|
@@ -63,20 +63,20 @@ Wenn die Grenze überschritten wird, teilen Sie das Paket oder die Mappe durch V
 |Geh.|Maximal 12 nicht getestete, nicht generierte `.go`-Dateien pro Paketverzeichnis|
 |JavaScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
 |TypScript|Maximal 10 Produktionsquellenmodule pro Feature/Source-Ordner|
-| React | Maximum 10 hand-maintained source files per feature/component folder |
-| Vue | Maximum 10 hand-maintained source files per feature folder |
-| Astro | Maximum 10 component files per `src/components/` folder |
-| CSS | Maximum 10 stylesheets per stylesheet folder |
+|Reagieren|Maximal 10 handbetreute Quelldateien pro Feature/Komponenten-Ordner|
+|Vue|Maximal 10 handgepflegerte Quelldateien pro Feature-Ordner|
+|Astro|Maximal 10 Komponentendateien pro `src/components/`-Ordner|
+|CSS|Maximal 10 Stylesheets pro Stylesheet-Ordner|
 |Kristall|Maximal 10 `.cr`-Dateien pro Quell-/Namensraum-Ordner|
 |Rost|Maximal 10 handgepflegte Produktion `.rs`-Dateien pro Feature/Source-Ordner|
-| Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
-| Python | Maximum 10 hand-maintained modules per package |
-| C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
-| C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
-| Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
-| Flutter | Maximum 10 hand-maintained source files per feature folder |
+|Novus|Maximal 10 `.nv` / `.nvh`-Dateien pro Paketordner|
+|Python|Maximal 10 handgepflegte Module pro Paket|
+| C |Maximal 10 handgepflegete `.c`- und `.h`-Dateien pro Feature-Ordner|
+| C++ |Maximal 10 handgepflegte `.hpp`- und `.cpp`-Dateien pro Quellordner|
+|Dart|Maximal 10 handgepflegerte Quelldateien pro Ordner unter `lib/`|
+| Flutter |Maximal 10 handgepflegerte Quelldateien pro Feature-Ordner|
 
-HTML pages follow the site's route or template layout rather than a per-folder module count.
+HTML-Seiten folgen der Route oder Vorlage der Website Layout anstatt einer pro-Ordner-Modul zählen.
 
 Diese Dateien zählen nicht zum Limit:
 
@@ -140,9 +140,9 @@ Ein Projekt kann diese Schwellenwerte über eine zukünftige Pureline-Konfigurat
 
 ## Kohäsion über die Größe
 
-### PL-STRUCT-003 — Cohesion over Size
+### PL-STRUCT-003 — Kohäsion über die Größe
 
-> **Cohesion over Size.**
+> **Kohäsion über Größe.**
 
 Die bevorzugte maximale Klassengröße ist **guidance, nie ein hartes Limit**. Halten Sie stark verwandte Logik zusammen, wenn es den Code zu trennen würde schwerer zu lesen, zu pflegen, zu testen, oder Grund darüber. Eine größere zusammenhängende Klasse ist mehreren künstlichen Klassen vorzuziehen, die durch unnötige Delegation verbunden sind.
 
@@ -170,4 +170,4 @@ Split by **real Verantwortungsgrenzen**, nicht nach Linienzahl. Zu den Indikator
 
 **Tooling-Regel:** Pureline Checker und IDE-Inspektionen können eine Informations-Größenanzeige mit einem Kohäsions-Überprüfungsvorschlag, insbesondere über 600 Zeilen, zeigen. Sie dürfen die Anzahl der Zeilen nicht als ausreichenden Beweis für eine Verletzung behandeln, Klassen automatisch extrahieren oder Unterdrückungen nur verlangen, um eine zusammenhängende Klasse intakt zu halten.
 
-This principle applies to **all Pureline language profiles**. Language-specific syntax and idioms continue to take precedence.
+Dieses Prinzip gilt für **all Pureline Sprachprofile**. Language-specific syntax and idioms continue to take precedence.

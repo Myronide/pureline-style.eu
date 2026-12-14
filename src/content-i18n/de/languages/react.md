@@ -1,6 +1,6 @@
 # Codestil reagieren
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules), das [JavaScript profile](javascript.md) und das [TypeScript profile](typescript.md) zusammen mit diesem Profil an. Das React-Profil zielt auf **React 19 mit TypeScript im strengen Modus**, gebündelt mit Vite und mit React-Router geroutet. Komponenten sind Funktionen. Pureline liest eine Komponente als kleine Pipeline: Requisiten in, Wachen, abgeleitete Werte, Markup..
 
@@ -162,6 +162,6 @@ Routen Karte URLs zu Bildschirmen... Behalten Sie die Routendefinitionen an eine
 
 ### PL-REACT-015 — Werkzeugbau
 
-- Run `tsc --noEmit` in strict mode, ESLint with `eslint-plugin-react-hooks` (or Biome's equivalent rules), and Prettier or Biome formatting checks in CI.
-- Treat `rules-of-hooks` violations as build errors and keep `exhaustive-deps` warnings intentional with a documented reason when suppressed.
-- Test user-visible component behaviour (loading, error, empty, and interaction paths) rather than internal state details.
+- Führen Sie `tsc --noEmit` im strengen Modus, ESLint mit `eslint-plugin-react-hooks` (oder Biome die entsprechenden Regeln) und Prettier oder Biome Formatierungskontrollen in CI.
+- `rules-of-hooks`-Verstöße als Build-Fehler behandeln und `exhaustive-deps`-Warnungen absichtlich mit einem dokumentierten Grund bei Unterdrücken halten.
+- Testen Sie das benutzersichtbare Komponentenverhalten (Lade-, Fehler-, Leer- und Interaktionspfade) anstatt interne Zustandsdetails.

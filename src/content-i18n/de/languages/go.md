@@ -1,6 +1,6 @@
 # Code-Stil gehen
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -139,12 +139,12 @@ Eine langlebige Goroutine sollte eine klare Handhabung für die Löschung, Fehle
 
 Erstellen Sie keine Schnittstelle, nur weil ein konkreter Typ theoretisch später eine weitere Implementierung haben könnte. Schaffen Sie Abstraktionen, wenn es ein echter Verbraucherbedarf...
 
-### PL-GO-010 — Package and Folder Density
+### PL-GO-010 — Paket- und Ordnerdichte
 
-A Go package directory holds at most **12 non-test, non-generated `.go` files** by default (`PL-STRUCT-002`). `_test.go` files, generated code, and bindings do not count. When a package grows beyond that threshold, split along real responsibility boundaries rather than creating tiny, artificial packages.
+Ein Go-Paketverzeichnis enthält standardmäßig höchstens **12 nicht getestete, nicht generierte `.go`-Dateien** (`PL-STRUCT-002`). `_test.go`-Dateien, generierter Code und Bindungen zählen nicht. Wenn ein Paket über diese Schwelle hinaus wächst, dann spaltet es sich entlang der wirklichen Verantwortungsgrenzen, anstatt winzige, künstliche Pakete zu erschaffen.
 
 ### PL-GO-011 — Werkzeugbau
 
-- Use `gofmt` (or `goimports`) as the formatting authority; Pureline does not require manual formatting that `gofmt` would undo.
-- Run `go vet`, `golangci-lint`, and `go test -race ./...` in CI.
-- Document every `//nolint:<linter>` directive with a concrete reason and avoid blanket suppressions.
+- Verwenden Sie `gofmt` (oder `goimports`) als Formatierungsautorität; Pureline erfordert keine manuelle Formatierung, die `gofmt` rückgängig machen würde.
+- Führen Sie `go vet`, `golangci-lint` und `go test -race ./...` in CI aus.
+- Dokumentieren Sie jede `//nolint:<linter>`-Richtlinie mit einem konkreten Grund und vermeiden Sie generelle Unterdrückungen.

@@ -1,6 +1,6 @@
 # TypScript-Codestil
 
-[Code style guide](../README.md) · [Original specification 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
+[Code-Stil-Anleitung](../README.md) · [Original-Spezifikation 2.0](../../../PURELINE_SPECIFICATION_2.0.md)
 
 Wenden Sie die [shared core rules](../README.md#shared-rules) zusammen mit diesem Profil an. Sprachen-native Regeln und explizite Profilausnahmen haben Vorrang vor sprachenübergreifenden Syntaxeinstellungen. [Kohäsion über Größe](../core/structure.md) gilt in allen Bereichen.
 
@@ -148,6 +148,6 @@ session/storage/
 
 ### PL-TS-008 — Werkzeugbau
 
-- Run `tsc --noEmit` in CI with `strict: true` enabled for new and actively maintained projects.
-- Pair type checking with `typescript-eslint` (or Biome) and Prettier (or Biome) for formatting.
-- Never use `@ts-ignore` without explanation; prefer fixing the type or, when truly unavoidable, use `@ts-expect-error` with a specific reason.
+- Führen Sie `tsc --noEmit` in CI mit `strict: true` aktiviert für neue und aktiv betreute Projekte.
+- Paartypprüfung mit `typescript-eslint` (oder Biome) und Prettier (oder Biome) für die Formatierung.
+- Verwenden Sie `@ts-ignore` niemals ohne Erklärung; lieber den Typ oder, wenn wirklich unvermeidbar, verwenden Sie `@ts-expect-error` mit einem bestimmten Grund.
